@@ -1,0 +1,141 @@
+{
+  "method": "csts",
+  "task": "zdt",
+  "train_env": "envA",
+  "test_env": "envA",
+  "window_minutes": 30,
+  "seed": 42,
+  "result": {
+    "metrics": {
+      "auroc": 0.5195389160861783,
+      "f1_at_0p5": 0.14496036240090598,
+      "precision_at_0p5": 0.08060453400503778,
+      "recall_at_0p5": 0.7191011235955056,
+      "tp_at_0p5": 64.0,
+      "fp_at_0p5": 730.0,
+      "tn_at_0p5": 312.0,
+      "fn_at_0p5": 25.0,
+      "best_f1": 0.15097540288379985,
+      "best_f1_threshold": 0.3,
+      "f1": 0.14496036240090598,
+      "precision": 0.08060453400503778,
+      "recall": 0.7191011235955056,
+      "n_train": 2637,
+      "n_test": 1131,
+      "positive_rate_train": 0.06825938566552901,
+      "positive_rate_test": 0.07869142351900972,
+      "model": "logistic_regression_gd_fallback_weighted",
+      "feature_names": [
+        "connects_to_count",
+        "unique_dst_hosts",
+        "two_hop_expansion",
+        "dst_host_rarity_score",
+        "entity_degree",
+        "neighbor_degree_sum",
+        "new_dst_ratio"
+      ]
+    },
+    "diagnostics": {
+      "train_class_distribution": {
+        "positives": 180,
+        "negatives": 2457
+      },
+      "test_class_distribution": {
+        "positives": 89,
+        "negatives": 1042
+      },
+      "predicted_probability_stats": {
+        "min": 0.09382909843175564,
+        "max": 0.6380872598786183,
+        "mean": 0.47232214699445824
+      },
+      "first_10_predictions": [
+        {
+          "idx": 0,
+          "y_true": 0,
+          "logit": -0.39771266964348095,
+          "prob": 0.4018620194249738,
+          "y_pred@0.5": 0
+        },
+        {
+          "idx": 1,
+          "y_true": 0,
+          "logit": 0.048730737176284865,
+          "prob": 0.5121802740302184,
+          "y_pred@0.5": 1
+        },
+        {
+          "idx": 2,
+          "y_true": 0,
+          "logit": 0.04982775553481519,
+          "prob": 0.5124543621773724,
+          "y_pred@0.5": 1
+        },
+        {
+          "idx": 3,
+          "y_true": 0,
+          "logit": 0.5670719115818652,
+          "prob": 0.6380872598786183,
+          "y_pred@0.5": 1
+        },
+        {
+          "idx": 4,
+          "y_true": 0,
+          "logit": 0.051701828563971146,
+          "prob": 0.5129225786796723,
+          "y_pred@0.5": 1
+        },
+        {
+          "idx": 5,
+          "y_true": 0,
+          "logit": 0.04889071902023719,
+          "prob": 0.512220245678473,
+          "y_pred@0.5": 1
+        },
+        {
+          "idx": 6,
+          "y_true": 0,
+          "logit": 0.3047016875000283,
+          "prob": 0.5755914791403692,
+          "y_pred@0.5": 1
+        },
+        {
+          "idx": 7,
+          "y_true": 0,
+          "logit": -0.287035564506601,
+          "prob": 0.42872976435409427,
+          "y_pred@0.5": 0
+        },
+        {
+          "idx": 8,
+          "y_true": 0,
+          "logit": 0.17351657545910978,
+          "prob": 0.5432706322807311,
+          "y_pred@0.5": 1
+        },
+        {
+          "idx": 9,
+          "y_true": 0,
+          "logit": -0.3976316911792582,
+          "prob": 0.401881484286998,
+          "y_pred@0.5": 0
+        }
+      ],
+      "score_diagnostics": {
+        "mean_score_positive": 0.4783647489580505,
+        "mean_score_negative": 0.47180603223941053,
+        "auroc_scores": 0.5195389160861783,
+        "auroc_flipped_scores": 0.48046108391382175,
+        "score_inversion_likely": false
+      },
+      "checks": {
+        "sigmoid_applied_before_threshold": true,
+        "threshold_probability": 0.5,
+        "labels_binary_int_0_1": true,
+        "label_not_in_feature_matrix": true,
+        "training_only_history_features": true,
+        "uses_csts_substrate_only": true
+      }
+    }
+  }
+}

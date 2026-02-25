@@ -1,0 +1,126 @@
+{
+  "level": "P0",
+  "seed": 42,
+  "baseline_critical_columns": {
+    "auth_envB.csv": [
+      "event_time",
+      "acct",
+      "client_ip",
+      "host",
+      "outcome"
+    ],
+    "flow_envB.csv": [
+      "time_seen",
+      "client",
+      "tx_bytes",
+      "rx_bytes"
+    ],
+    "procfile_envB.csv": [
+      "event_ts",
+      "account"
+    ]
+  },
+  "files": {
+    "auth_envB.csv": {
+      "source_file": "auth_envB.csv",
+      "rows": 4000,
+      "config": {
+        "critical_rename": 0.0,
+        "critical_delete": 0.0,
+        "timestamp_shift": 0.0,
+        "nested_json": 0.0,
+        "type_coerce": 0.0
+      },
+      "baseline_critical_columns": [
+        "acct",
+        "client_ip",
+        "event_time",
+        "host",
+        "outcome"
+      ],
+      "required_for_parser": [
+        "acct",
+        "client_ip",
+        "event_time",
+        "host",
+        "outcome",
+        "proto"
+      ],
+      "rename_map": {},
+      "deletion_counts": {
+        "proto": 47,
+        "device_zone": 34
+      }
+    },
+    "flow_envB.csv": {
+      "source_file": "flow_envB.csv",
+      "rows": 3800,
+      "config": {
+        "critical_rename": 0.0,
+        "critical_delete": 0.0,
+        "timestamp_shift": 0.0,
+        "nested_json": 0.0,
+        "type_coerce": 0.0
+      },
+      "baseline_critical_columns": [
+        "client",
+        "rx_bytes",
+        "time_seen",
+        "tx_bytes"
+      ],
+      "required_for_parser": [
+        "client",
+        "dport",
+        "l4",
+        "rx_bytes",
+        "server",
+        "time_seen",
+        "tx_bytes"
+      ],
+      "rename_map": {},
+      "deletion_counts": {
+        "server": 33,
+        "dport": 34,
+        "l4": 35,
+        "conn_state": 32,
+        "segment": 34
+      }
+    },
+    "procfile_envB.csv": {
+      "source_file": "procfile_envB.csv",
+      "rows": 4000,
+      "config": {
+        "critical_rename": 0.0,
+        "critical_delete": 0.0,
+        "timestamp_shift": 0.0,
+        "nested_json": 0.0,
+        "type_coerce": 0.0
+      },
+      "baseline_critical_columns": [
+        "account",
+        "event_ts"
+      ],
+      "required_for_parser": [
+        "account",
+        "action",
+        "event_ts",
+        "file_target",
+        "node",
+        "parent",
+        "proc"
+      ],
+      "rename_map": {},
+      "deletion_counts": {
+        "node": 32,
+        "proc": 42,
+        "parent": 34,
+        "file_target": 50,
+        "action": 50,
+        "size_delta": 35,
+        "shannon": 37,
+        "file_ext": 53,
+        "hash_sha256": 47
+      }
+    }
+  }
+}

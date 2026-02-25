@@ -1,0 +1,141 @@
+{
+  "level": "P3",
+  "seed": 42,
+  "baseline_critical_columns": {
+    "auth_envB.csv": [
+      "event_time",
+      "acct",
+      "client_ip",
+      "host",
+      "outcome"
+    ],
+    "flow_envB.csv": [
+      "time_seen",
+      "client",
+      "tx_bytes",
+      "rx_bytes"
+    ],
+    "procfile_envB.csv": [
+      "event_ts",
+      "account"
+    ]
+  },
+  "files": {
+    "auth_envB.csv": {
+      "source_file": "auth_envB.csv",
+      "rows": 4000,
+      "config": {
+        "critical_rename": 0.6,
+        "critical_delete": 0.6,
+        "timestamp_shift": 0.15,
+        "nested_json": 0.2,
+        "type_coerce": 0.25
+      },
+      "baseline_critical_columns": [
+        "acct",
+        "client_ip",
+        "event_time",
+        "host",
+        "outcome"
+      ],
+      "required_for_parser": [
+        "acct",
+        "client_ip",
+        "event_time",
+        "host",
+        "outcome",
+        "proto"
+      ],
+      "rename_map": {
+        "acct": "principal",
+        "client_ip": "source_ip",
+        "host": "server",
+        "outcome": "auth_result"
+      },
+      "deletion_counts": {
+        "acct": 2381,
+        "client_ip": 2394,
+        "host": 2431,
+        "proto": 32,
+        "outcome": 2459,
+        "device_zone": 56
+      }
+    },
+    "flow_envB.csv": {
+      "source_file": "flow_envB.csv",
+      "rows": 3800,
+      "config": {
+        "critical_rename": 0.6,
+        "critical_delete": 0.6,
+        "timestamp_shift": 0.15,
+        "nested_json": 0.2,
+        "type_coerce": 0.25
+      },
+      "baseline_critical_columns": [
+        "client",
+        "rx_bytes",
+        "time_seen",
+        "tx_bytes"
+      ],
+      "required_for_parser": [
+        "client",
+        "dport",
+        "l4",
+        "rx_bytes",
+        "server",
+        "time_seen",
+        "tx_bytes"
+      ],
+      "rename_map": {
+        "rx_bytes": "recv_bytes"
+      },
+      "deletion_counts": {
+        "client": 2337,
+        "server": 38,
+        "dport": 39,
+        "l4": 34,
+        "tx_bytes": 2256,
+        "rx_bytes": 2269,
+        "conn_state": 37,
+        "segment": 34
+      }
+    },
+    "procfile_envB.csv": {
+      "source_file": "procfile_envB.csv",
+      "rows": 4000,
+      "config": {
+        "critical_rename": 0.6,
+        "critical_delete": 0.6,
+        "timestamp_shift": 0.15,
+        "nested_json": 0.2,
+        "type_coerce": 0.25
+      },
+      "baseline_critical_columns": [
+        "account",
+        "event_ts"
+      ],
+      "required_for_parser": [
+        "account",
+        "action",
+        "event_ts",
+        "file_target",
+        "node",
+        "parent",
+        "proc"
+      ],
+      "rename_map": {},
+      "deletion_counts": {
+        "node": 41,
+        "account": 2385,
+        "proc": 41,
+        "parent": 43,
+        "file_target": 40,
+        "action": 39,
+        "size_delta": 37,
+        "shannon": 41,
+        "file_ext": 21,
+        "hash_sha256": 44
+      }
+    }
+  }
+}

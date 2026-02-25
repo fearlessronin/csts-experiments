@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: csts-experiments
+Version: 0.1.0
+Summary: Minimal CSTS experiments harness
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+
+# csts-experiments
+csts experiments
