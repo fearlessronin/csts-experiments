@@ -1,0 +1,5 @@
+﻿environment_name: local_windows
+storage_mode: local
+base_repo_relative_data_dir: data
+use_s3: false
+log_level: INFO

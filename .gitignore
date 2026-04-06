@@ -1,0 +1,24 @@
+﻿# Local data outputs
+.venv/
+.env
+__pycache__/
+.ipynb_checkpoints/
+*.parquet
+*.feather
+*.arrow
+*.pkl
+*.joblib
+
+# Keep tracked tiny examples if already committed; ignore new real data outputs
+artifacts/
+results/
+data/raw/*
+data/staging/*
+data/csts/*
+data/derived/*
+data/artifacts/*
+!data/raw/.gitkeep
+!data/staging/.gitkeep
+!data/csts/.gitkeep
+!data/derived/.gitkeep
+!data/artifacts/.gitkeep

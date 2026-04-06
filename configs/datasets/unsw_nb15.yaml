@@ -1,0 +1,39 @@
+﻿dataset_name: unsw_nb15
+dataset_family: network_intrusion
+source_mode: local_folder
+source_description: Local manually downloaded UNSW-NB15 dataset
+
+raw_source_root: "C:/Users/fearl/Downloads/UNSW-NB15-data-4-6-2026"
+
+repo_raw_root: "data/raw/unsw_nb15"
+normalized_root: "data/staging/unsw_nb15/normalized"
+csts_root: "data/csts/unsw_nb15"
+derived_root: "data/derived/unsw_nb15"
+artifacts_root: "data/artifacts/unsw_nb15"
+
+required_files:
+  - "UNSW-NB15_1.csv"
+  - "UNSW-NB15_2.csv"
+  - "UNSW-NB15_3.csv"
+  - "UNSW-NB15_4.csv"
+
+optional_files:
+  - "UNSW-NB15_GT.csv"
+  - "UNSW-NB15_LIST_EVENTS.csv"
+  - "UNSW_NB15_training-set.csv"
+  - "UNSW_NB15_testing-set.csv"
+  - "UNSW-NB15_features.csv"
+
+labels:
+  binary_label_candidates: ["label"]
+  class_label_candidates: ["attack_cat"]
+
+time_handling:
+  timestamp_candidates: []
+  use_pseudo_time_if_missing: true
+  pseudo_interval_seconds: 1
+
+output_formats:
+  normalized: parquet
+  csts: parquet
+  derived: parquet

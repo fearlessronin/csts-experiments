@@ -1,0 +1,5 @@
+﻿windowing:
+  mode: pseudo_time
+  deltas_seconds: [30, 60, 300, 900]
+  stride_fraction: 0.5
+  anomaly_overlap_thresholds: [0.05, 0.25, 0.50]

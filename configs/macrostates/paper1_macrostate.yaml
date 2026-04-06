@@ -1,0 +1,43 @@
+﻿macrostate_families:
+  activity:
+    enabled: true
+    features:
+      - total_flows
+      - total_src_bytes
+      - total_dst_bytes
+      - unique_src_count
+      - unique_dst_count
+      - unique_service_count
+
+  disorder:
+    enabled: true
+    features:
+      - shannon_src
+      - shannon_dst
+      - shannon_service
+      - shannon_protocol
+      - shannon_byte_bin
+
+  structure:
+    enabled: true
+    features:
+      - graph_density
+      - src_degree_concentration
+      - dst_degree_concentration
+      - repeated_pair_ratio
+
+  volatility:
+    enabled: true
+    features:
+      - subwindow_flow_burstiness
+      - subwindow_byte_variance
+
+  persistence:
+    enabled: true
+    features:
+      - recurring_src_dst_ratio
+
+  deviation:
+    enabled: true
+    features:
+      - js_to_benign_baseline

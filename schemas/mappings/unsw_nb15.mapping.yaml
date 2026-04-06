@@ -1,0 +1,53 @@
+﻿dataset_name: unsw_nb15
+mapping_version: 1
+
+entities:
+  srcip:
+    target_type: Host
+    id_template: "host::{srcip}"
+  dstip:
+    target_type: Host
+    id_template: "host::{dstip}"
+  flow:
+    target_type: NetworkFlow
+    id_template: "flow::{source_file}::{row_id}"
+
+relationships:
+  src_to_dst:
+    type: CONNECTS_TO
+    source_entity: srcip
+    target_entity: dstip
+  flow_to_src:
+    type: ASSOCIATED_WITH
+    source_entity: flow
+    target_entity: srcip
+  flow_to_dst:
+    type: ASSOCIATED_WITH
+    source_entity: flow
+    target_entity: dstip
+
+events:
+  network_session:
+    event_type: network_session_event
+    focal_entity: flow
+
+attributes:
+  proto: protocol
+  service: service_class
+  sbytes: src_bytes
+  dbytes: dst_bytes
+  spkts: src_packets
+  dpkts: dst_packets
+  dur: duration
+  label: binary_label
+  attack_cat: attack_category
+
+state_updates:
+  host_role:
+    enabled: false
+  internal_external:
+    enabled: false
+
+provenance:
+  source_system: unsw_nb15_csv
+  mapping_profile_version: 1

@@ -1,4 +1,4 @@
-﻿# csts-experiments
+# csts-experiments
 
 Experimental repository for evaluating CSTS-style canonical graph substrates versus event-centric baselines on cross-environment transfer tasks.
 
@@ -322,7 +322,21 @@ The current commit includes generated:
 
 That is helpful for reproducibility/review, but it increases repo size and churn.
 
-### 3) Local temp artifacts are not part of committed outputs
+### 3) External splunk/attack_data LM benchmark is currently a sparse strict benchmark
+The external LM pipeline under experiments/external/lmd/ now supports:
+- pinned splunk/attack_data harvesting (repo-tree only)
+- ordered multi-signal proxy labeling (PROC_REMOTE AND NET_LM AND EFFECT)
+- split selection (technique_disjoint preferred, host_disjoint fallback)
+- robustness perturbations and bootstrap confidence intervals
+However, under the current strict motif on the pinned corpus, positive windows are too sparse to meet the paper viability gates (target >=30 positives per env and >=20 train positives).
+Implication:
+- keep this result as a strict sparse external benchmark with documented ceiling evidence
+- add a second public external corpus with richer LM telemetry/host diversity as the primary viability benchmark
+See:
+- experiments/external/lmd/README.md
+- artifacts/external/lmd/manifests/env_manifest.json
+- artifacts/external/lmd/tables/table_lmd_transfer.csv
+### 4) Local temp artifacts are not part of committed outputs
 Examples left untracked locally (if present):
 - `__pycache__/`
 - `data/perturb/_envB_backup_tmp/`
@@ -357,3 +371,27 @@ python -m experiments.run_robustness_eval --seed 42
 # ZDT transfer summary table
 python -m experiments.run_zdt_transfer --seed 42
 ```
+
+## Local UNSW-NB15 Workflow
+
+This repo now supports a local-data-first UNSW-NB15 path.
+
+Key rules:
+- real datasets stay outside git
+- the repo references the local raw folder through config
+- normalized, CSTS, derived, and artifact outputs are written under ignored local data directories
+
+Run order:
+
+```powershell
+cd C:\Users\fearl\OneDrive\Documents\ar\csts\csts-experiments
+python -m pipelines.ingest.validate_local_dataset --config configs/datasets/unsw_nb15.yaml
+python -m pipelines.ingest.normalize_unsw_nb15 --config configs/datasets/unsw_nb15.yaml
+python -m pipelines.csts.build_unsw_nb15_csts --config configs/datasets/unsw_nb15.yaml --mapping schemas/mappings/unsw_nb15.mapping.yaml
+python -m pipelines.features.build_windows --config configs/datasets/unsw_nb15.yaml --windows configs/windows/paper1_windows.yaml
+python -m pipelines.features.compute_macrostates --config configs/datasets/unsw_nb15.yaml --macrostate configs/macrostates/paper1_macrostate.yaml
+python -m pipelines.features.build_transition_pairs --config configs/datasets/unsw_nb15.yaml --windows configs/windows/paper1_windows.yaml
+```
+
+See also:
+- `docs/runbooks/local_unsw_nb15_runbook.md`
