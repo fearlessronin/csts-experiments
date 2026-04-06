@@ -17,6 +17,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from pipelines.common import repo_path, write_json
+from pipelines.experiments.split_utils import choose_viable_split, load_split_config
 
 SEED = 7
 TARGET_SCALE = 60
@@ -89,7 +90,7 @@ def _matrix(rows: list[dict], cols: list[str]) -> np.ndarray:
     return np.asarray([[0.0 if row[col] is None else float(row[col]) for col in cols] for row in rows], dtype=float)
 
 
-def run(scale_seconds: int = TARGET_SCALE) -> dict:
+def run(scale_seconds: int = TARGET_SCALE, split_config_path: str | None = None, report_suffix: str = '') -> dict:
     macro_rows, pair_rows = _load_scale_tables(scale_seconds)
     feature_cols = [col for col in macro_rows[0].keys() if col not in EXCLUDE]
     windows_by_id = {row['window_id']: row for row in macro_rows}
@@ -105,9 +106,15 @@ def run(scale_seconds: int = TARGET_SCALE) -> dict:
             'dst_features': np.asarray([0.0 if dst[col] is None else float(dst[col]) for col in feature_cols], dtype=float),
         })
     usable.sort(key=lambda row: row['dst_start'])
-    split_idx = int(len(usable) * 0.6)
-    train = usable[:split_idx]
-    test = usable[split_idx:]
+    if split_config_path:
+        config = load_split_config(split_config_path)
+        train, test, manifest = choose_viable_split(usable, config, scale_seconds, label_key='transition_anomalous', order_key='dst_start')
+        split_strategy = manifest.split_strategy
+    else:
+        split_idx = int(len(usable) * 0.6)
+        train = usable[:split_idx]
+        test = usable[split_idx:]
+        split_strategy = 'chronological_60_40_by_dst_window_order'
     y_train = np.asarray([row['transition_anomalous'] for row in train], dtype=int)
     y_test = np.asarray([row['transition_anomalous'] for row in test], dtype=int)
 
@@ -128,7 +135,7 @@ def run(scale_seconds: int = TARGET_SCALE) -> dict:
     results = {
         'config': {
             'scale_seconds': scale_seconds,
-            'split_strategy': 'chronological_60_40_by_dst_window_order',
+            'split_strategy': 'blocked_chronological_viable' if split_config_path else 'chronological_60_40_by_dst_window_order',
             'pair_count': len(usable),
             'feature_count': len(feature_cols),
         },
@@ -146,8 +153,9 @@ def run(scale_seconds: int = TARGET_SCALE) -> dict:
     tables_dir.mkdir(parents=True, exist_ok=True)
     plots_dir.mkdir(parents=True, exist_ok=True)
 
-    write_json(reports_dir / 'unsw_transition_metrics.json', results)
-    csv_path = tables_dir / 'unsw_transition_metrics.csv'
+    suffix = f'_{report_suffix}' if report_suffix else ''
+    write_json(reports_dir / f'unsw_transition_metrics{suffix}.json', results)
+    csv_path = tables_dir / f'unsw_transition_metrics{suffix}.csv'
     rows = []
     for name, metrics in results['scores'].items():
         rows.append({'method': name, **metrics})
@@ -156,11 +164,11 @@ def run(scale_seconds: int = TARGET_SCALE) -> dict:
         writer.writeheader()
         writer.writerows(rows)
 
-    plot_path = plots_dir / 'unsw_transition_comparison.png'
+    plot_path = plots_dir / f'unsw_transition_comparison{suffix}.png'
     _simple_bar_png(plot_path, [row['method'] for row in rows], [row['auprc'] for row in rows])
 
     print(json.dumps({
-        'report_json': str(reports_dir / 'unsw_transition_metrics.json'),
+        'report_json': str(reports_dir / f'unsw_transition_metrics{suffix}.json'),
         'report_csv': str(csv_path),
         'plot': str(plot_path),
         'methods': list(results['scores'].keys()),
@@ -199,18 +207,18 @@ def _write_grouped_scale_plot(path, labels: list[str], series: dict[str, list[fl
     path.write_bytes(png)
 
 
-def run_all_scales(scales: list[int] | None = None) -> dict:
+def run_all_scales(scales: list[int] | None = None, split_config_path: str | None = None, report_suffix: str = 'all_scales') -> dict:
     scales = scales or ALL_SCALES
     combined = {
         'config': {
             'scales': scales,
-            'split_strategy': 'chronological_60_40_by_dst_window_order',
+            'split_strategy': 'blocked_chronological_viable' if split_config_path else 'chronological_60_40_by_dst_window_order',
         },
         'per_scale': {},
     }
     csv_rows = []
     for scale in scales:
-        result = run(scale_seconds=scale)
+        result = run(scale_seconds=scale, split_config_path=split_config_path, report_suffix=report_suffix if report_suffix != 'all_scales' else '')
         combined['per_scale'][str(scale)] = result
         for method, metrics in result['scores'].items():
             row = {'scale_seconds': scale, 'method': method}
@@ -220,20 +228,20 @@ def run_all_scales(scales: list[int] | None = None) -> dict:
     reports_dir = repo_path('data', 'artifacts', 'unsw_nb15', 'reports')
     tables_dir = repo_path('results', 'cyber_dynamics_1', 'tables')
     plots_dir = repo_path('results', 'cyber_dynamics_1', 'plots')
-    write_json(reports_dir / 'unsw_transition_metrics_all_scales.json', combined)
-    csv_path = tables_dir / 'unsw_transition_metrics_all_scales.csv'
+    write_json(reports_dir / f'unsw_transition_metrics_{report_suffix}.json', combined)
+    csv_path = tables_dir / f'unsw_transition_metrics_{report_suffix}.csv'
     with csv_path.open('w', newline='', encoding='utf-8') as handle:
         writer = csv.DictWriter(handle, fieldnames=list(csv_rows[0].keys()))
         writer.writeheader()
         writer.writerows(csv_rows)
 
-    plot_path = plots_dir / 'unsw_transition_by_scale.png'
+    plot_path = plots_dir / f'unsw_transition_by_scale_{report_suffix}.png'
     method_order = ['state_only', 'transition_only', 'fused']
     series = {str(scale): [next(row['auprc'] for row in csv_rows if row['scale_seconds'] == scale and row['method'] == method) for method in method_order] for scale in scales}
     _write_grouped_scale_plot(plot_path, method_order, series)
 
     print(json.dumps({
-        'report_json': str(reports_dir / 'unsw_transition_metrics_all_scales.json'),
+        'report_json': str(reports_dir / f'unsw_transition_metrics_{report_suffix}.json'),
         'report_csv': str(csv_path),
         'plot': str(plot_path),
         'scales': scales,
@@ -245,8 +253,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--scale', type=int, default=TARGET_SCALE)
     parser.add_argument('--all-scales', action='store_true')
+    parser.add_argument('--split-config', default=None)
+    parser.add_argument('--report-suffix', default='all_scales')
     args = parser.parse_args()
     if args.all_scales:
-        run_all_scales()
+        run_all_scales(split_config_path=args.split_config, report_suffix=args.report_suffix)
     else:
-        run(scale_seconds=args.scale)
+        run(scale_seconds=args.scale, split_config_path=args.split_config, report_suffix=args.report_suffix if args.report_suffix != 'all_scales' else '')

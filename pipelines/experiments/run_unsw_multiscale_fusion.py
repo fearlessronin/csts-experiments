@@ -17,7 +17,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from pipelines.common import repo_path, write_json
-from pipelines.experiments.run_unsw_baselines import _metrics, _load_records, _split
+from pipelines.experiments.run_unsw_baselines import _metrics, _load_records, _split_with_policy
 from pipelines.experiments.run_unsw_macrostate_ablation import ABLATIONS, _feature_columns, _matrix, _stable_columns
 
 SEED = 7
@@ -69,9 +69,9 @@ def _window_projection_arrays(scale: int):
     return ids, midpoints
 
 
-def _train_scale_model(scale: int):
+def _train_scale_model(scale: int, split_config_path: str | None = None):
     records = _load_records(scale)
-    train, test = _split(records)
+    train, test, _ = _split_with_policy(records, split_config_path=split_config_path, scale_seconds=scale)
     stage = BEST_STAGE_BY_SCALE[scale]
     cols = _feature_columns(records, ABLATIONS[stage])
     x_train = _matrix(train, cols)
@@ -102,9 +102,9 @@ def _project_scores(ref_midpoints: np.ndarray, proj_midpoints: np.ndarray, proj_
     return proj_scores[final_idx]
 
 
-def run() -> dict:
+def run(split_config_path: str | None = None, report_suffix: str = '') -> dict:
     reference_records = _load_records(REFERENCE_SCALE)
-    ref_train, reference_test = _split(reference_records)
+    ref_train, reference_test, _ = _split_with_policy(reference_records, split_config_path=split_config_path, scale_seconds=REFERENCE_SCALE)
     ref_ids, ref_midpoints = _window_projection_arrays(REFERENCE_SCALE)
     ref_mid_by_id = {window_id: midpoint for window_id, midpoint in zip(ref_ids, ref_midpoints)}
     ref_test_midpoints = np.asarray([ref_mid_by_id[row['window_id']] for row in reference_test], dtype=float)
@@ -114,7 +114,7 @@ def run() -> dict:
     per_scale_train = {}
     cached_scale_models = {}
     for scale in SCALES:
-        cached_scale_models[scale] = _train_scale_model(scale)
+        cached_scale_models[scale] = _train_scale_model(scale, split_config_path=split_config_path)
         _, _, proj_midpoints, proj_scores = cached_scale_models[scale]
         per_scale_scores[scale] = _project_scores(ref_test_midpoints, proj_midpoints, proj_scores)
         per_scale_train[scale] = _project_scores(ref_train_midpoints, proj_midpoints, proj_scores)
@@ -131,8 +131,9 @@ def run() -> dict:
     fusion_model.fit(fusion_train_matrix, ref_train_labels)
     strategies['stacked_logreg_fusion'] = fusion_model.predict_proba(fusion_test_matrix)[:, 1]
 
-    baseline = json.loads((repo_path('data', 'artifacts', 'unsw_nb15', 'reports', 'unsw_baseline_metrics_all_scales.json')).read_text(encoding='utf-8'))
-    ablation = json.loads((repo_path('data', 'artifacts', 'unsw_nb15', 'reports', 'unsw_ablation_metrics_all_scales.json')).read_text(encoding='utf-8'))
+    suffix = f'_{report_suffix}' if report_suffix else '_all_scales'
+    baseline = json.loads((repo_path('data', 'artifacts', 'unsw_nb15', 'reports', f'unsw_baseline_metrics{suffix}.json')).read_text(encoding='utf-8'))
+    ablation = json.loads((repo_path('data', 'artifacts', 'unsw_nb15', 'reports', f'unsw_ablation_metrics{suffix}.json')).read_text(encoding='utf-8'))
     best_single_baseline = max((metrics['auprc'], scale, model) for scale, payload in baseline['per_scale'].items() for model, metrics in payload['models'].items() if metrics['auprc'] is not None and not math.isnan(metrics['auprc']))
     best_single_macro = max((metrics['auprc'], scale, stage) for scale, payload in ablation['per_scale'].items() for stage, metrics in payload['ablations'].items() if metrics['auprc'] is not None and not math.isnan(metrics['auprc']))
 
@@ -162,22 +163,24 @@ def run() -> dict:
     reports_dir.mkdir(parents=True, exist_ok=True)
     tables_dir.mkdir(parents=True, exist_ok=True)
     plots_dir.mkdir(parents=True, exist_ok=True)
-    write_json(reports_dir / 'unsw_multiscale_fusion_metrics.json', results)
+    write_json(reports_dir / f'unsw_multiscale_fusion_metrics{suffix}.json', results)
     csv_rows = []
     for name, metrics in results['fusion_results'].items():
         csv_rows.append({'strategy': name, **metrics})
-    csv_path = tables_dir / 'unsw_multiscale_fusion_metrics.csv'
+    csv_path = tables_dir / f'unsw_multiscale_fusion_metrics{suffix}.csv'
     with csv_path.open('w', newline='', encoding='utf-8') as handle:
         writer = csv.DictWriter(handle, fieldnames=list(csv_rows[0].keys()))
         writer.writeheader()
         writer.writerows(csv_rows)
-    plot_path = plots_dir / 'unsw_multiscale_fusion_comparison.png'
+    plot_path = plots_dir / f'unsw_multiscale_fusion_comparison{suffix}.png'
     _simple_bar_png(plot_path, [row['strategy'] for row in csv_rows], [row['auprc'] for row in csv_rows])
-    print(json.dumps({'report_json': str(reports_dir / 'unsw_multiscale_fusion_metrics.json'), 'report_csv': str(csv_path), 'plot': str(plot_path), 'strategies': list(strategies.keys())}, indent=2))
+    print(json.dumps({'report_json': str(reports_dir / f'unsw_multiscale_fusion_metrics{suffix}.json'), 'report_csv': str(csv_path), 'plot': str(plot_path), 'strategies': list(strategies.keys())}, indent=2))
     return results
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.parse_args()
-    run()
+    parser.add_argument('--split-config', default=None)
+    parser.add_argument('--report-suffix', default='')
+    args = parser.parse_args()
+    run(split_config_path=args.split_config, report_suffix=args.report_suffix)

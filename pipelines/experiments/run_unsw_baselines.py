@@ -18,6 +18,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import OneClassSVM
 
 from pipelines.common import repo_path, write_json
+from pipelines.experiments.split_utils import choose_viable_split, load_split_config
 
 SEED = 7
 TARGET_SCALE = 60
@@ -54,6 +55,22 @@ def _load_records(scale_seconds: int) -> list[dict]:
 def _split(records: list[dict]) -> tuple[list[dict], list[dict]]:
     split_idx = int(len(records) * 0.6)
     return records[:split_idx], records[split_idx:]
+
+
+def _split_with_policy(records: list[dict], split_config_path: str | None = None, scale_seconds: int | None = None):
+    if not split_config_path:
+        train, test = _split(records)
+        return train, test, {'split_strategy': 'chronological_60_40_by_window_start_order', 'viable': True}
+    config = load_split_config(split_config_path)
+    train, test, manifest = choose_viable_split(records, config, int(scale_seconds))
+    return train, test, {
+        'split_strategy': manifest.split_strategy,
+        'viable': manifest.viable,
+        'train_benign_count': manifest.train_benign_count,
+        'train_malicious_count': manifest.train_malicious_count,
+        'test_benign_count': manifest.test_benign_count,
+        'test_malicious_count': manifest.test_malicious_count,
+    }
 
 
 def _best_f1(y_true: np.ndarray, scores: np.ndarray) -> tuple[float, float]:
@@ -131,9 +148,9 @@ def _fit_ocsvm(train_benign: list[dict], test: list[dict], feature_cols: list[st
     return -pipeline.named_steps['ocsvm'].score_samples(pipeline.named_steps['scaler'].transform(x_test))
 
 
-def run(scale_seconds: int = TARGET_SCALE) -> dict:
+def run(scale_seconds: int = TARGET_SCALE, split_config_path: str | None = None, report_suffix: str = '') -> dict:
     records = _load_records(scale_seconds)
-    train, test = _split(records)
+    train, test, split_meta = _split_with_policy(records, split_config_path=split_config_path, scale_seconds=scale_seconds)
     train_benign = [row for row in train if int(row['binary_label']) == 0]
     y_test = np.asarray([int(row['binary_label']) for row in test], dtype=int)
     feature_cols = _aggregate_feature_columns(records[0])
@@ -142,7 +159,7 @@ def run(scale_seconds: int = TARGET_SCALE) -> dict:
     results = {
         'config': {
             'scale_seconds': scale_seconds,
-            'split_strategy': 'chronological_60_40_by_window_start_order',
+            'split_strategy': load_split_config(split_config_path)['split_mode'] if split_config_path else 'chronological_60_40_by_window_start_order',
             'train_windows': int(len(train)),
             'test_windows': int(len(test)),
             'train_benign_windows': int(len(train_benign)),
@@ -150,6 +167,7 @@ def run(scale_seconds: int = TARGET_SCALE) -> dict:
             'test_benign_windows': int((y_test == 0).sum()),
             'feature_columns': feature_cols,
             'entropy_columns': ENTROPY_COLUMNS,
+            'split_meta': split_meta,
         },
         'models': {},
     }
@@ -167,21 +185,22 @@ def run(scale_seconds: int = TARGET_SCALE) -> dict:
     reports_dir.mkdir(parents=True, exist_ok=True)
     tables_dir.mkdir(parents=True, exist_ok=True)
 
-    write_json(reports_dir / 'unsw_baseline_metrics.json', results)
+    suffix = f'_{report_suffix}' if report_suffix else ''
+    write_json(reports_dir / f'unsw_baseline_metrics{suffix}.json', results)
 
     csv_rows = []
     for model_name, metrics in results['models'].items():
         row = {'model': model_name}
         row.update(metrics)
         csv_rows.append(row)
-    csv_path = tables_dir / 'unsw_baseline_metrics.csv'
+    csv_path = tables_dir / f'unsw_baseline_metrics{suffix}.csv'
     with csv_path.open('w', newline='', encoding='utf-8') as handle:
         writer = csv.DictWriter(handle, fieldnames=list(csv_rows[0].keys()))
         writer.writeheader()
         writer.writerows(csv_rows)
 
     print(json.dumps({
-        'report_json': str(reports_dir / 'unsw_baseline_metrics.json'),
+        'report_json': str(reports_dir / f'unsw_baseline_metrics{suffix}.json'),
         'report_csv': str(csv_path),
         'config': results['config'],
         'models': list(results['models'].keys()),
@@ -189,19 +208,19 @@ def run(scale_seconds: int = TARGET_SCALE) -> dict:
     return results
 
 
-def run_all_scales(scales: list[int] | None = None) -> dict:
+def run_all_scales(scales: list[int] | None = None, split_config_path: str | None = None, report_suffix: str = 'all_scales') -> dict:
     scales = scales or ALL_SCALES
     combined = {
         'config': {
             'scales': scales,
-            'split_strategy': 'chronological_60_40_by_window_start_order',
+            'split_strategy': load_split_config(split_config_path)['split_mode'] if split_config_path else 'chronological_60_40_by_window_start_order',
             'entropy_columns': ENTROPY_COLUMNS,
         },
         'per_scale': {},
     }
     csv_rows = []
     for scale in scales:
-        result = run(scale_seconds=scale)
+        result = run(scale_seconds=scale, split_config_path=split_config_path, report_suffix=report_suffix if report_suffix != 'all_scales' else '')
         combined['per_scale'][str(scale)] = result
         for model_name, metrics in result['models'].items():
             row = {'scale_seconds': scale, 'model': model_name}
@@ -210,15 +229,16 @@ def run_all_scales(scales: list[int] | None = None) -> dict:
 
     reports_dir = repo_path('data', 'artifacts', 'unsw_nb15', 'reports')
     tables_dir = repo_path('results', 'cyber_dynamics_1', 'tables')
-    write_json(reports_dir / 'unsw_baseline_metrics_all_scales.json', combined)
-    csv_path = tables_dir / 'unsw_baseline_metrics_all_scales.csv'
+    suffix = report_suffix
+    write_json(reports_dir / f'unsw_baseline_metrics_{suffix}.json', combined)
+    csv_path = tables_dir / f'unsw_baseline_metrics_{suffix}.csv'
     with csv_path.open('w', newline='', encoding='utf-8') as handle:
         writer = csv.DictWriter(handle, fieldnames=list(csv_rows[0].keys()))
         writer.writeheader()
         writer.writerows(csv_rows)
 
     print(json.dumps({
-        'report_json': str(reports_dir / 'unsw_baseline_metrics_all_scales.json'),
+        'report_json': str(reports_dir / f'unsw_baseline_metrics_{suffix}.json'),
         'report_csv': str(csv_path),
         'scales': scales,
         'models': sorted({row['model'] for row in csv_rows}),
@@ -230,8 +250,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--scale', type=int, default=TARGET_SCALE)
     parser.add_argument('--all-scales', action='store_true')
+    parser.add_argument('--split-config', default=None)
+    parser.add_argument('--report-suffix', default='all_scales')
     args = parser.parse_args()
     if args.all_scales:
-        run_all_scales()
+        run_all_scales(split_config_path=args.split_config, report_suffix=args.report_suffix)
     else:
-        run(scale_seconds=args.scale)
+        run(scale_seconds=args.scale, split_config_path=args.split_config, report_suffix=args.report_suffix if args.report_suffix != 'all_scales' else '')

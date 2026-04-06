@@ -14,7 +14,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from pipelines.common import repo_path, write_json
-from pipelines.experiments.run_unsw_baselines import _load_records, _metrics, _split
+from pipelines.experiments.run_unsw_baselines import _load_records, _metrics, _split_with_policy
 
 SEED = 7
 TARGET_SCALE = 60
@@ -82,16 +82,17 @@ def _write_simple_bar_png(path, labels: list[str], values: list[float], title: s
     path.write_bytes(png)
 
 
-def run(scale_seconds: int = TARGET_SCALE) -> dict:
+def run(scale_seconds: int = TARGET_SCALE, split_config_path: str | None = None, report_suffix: str = '') -> dict:
     records = _load_records(scale_seconds)
-    train, test = _split(records)
+    train, test, split_meta = _split_with_policy(records, split_config_path=split_config_path, scale_seconds=scale_seconds)
     y_train = np.asarray([int(row['binary_label']) for row in train], dtype=int)
     y_test = np.asarray([int(row['binary_label']) for row in test], dtype=int)
     results = {
         'config': {
             'scale_seconds': scale_seconds,
             'classifier': 'logistic_regression',
-            'split_strategy': 'chronological_60_40_by_window_start_order',
+            'split_strategy': 'blocked_chronological_viable' if split_config_path else 'chronological_60_40_by_window_start_order',
+            'split_meta': split_meta,
         },
         'ablations': {},
     }
@@ -127,19 +128,20 @@ def run(scale_seconds: int = TARGET_SCALE) -> dict:
     tables_dir.mkdir(parents=True, exist_ok=True)
     plots_dir.mkdir(parents=True, exist_ok=True)
 
-    write_json(reports_dir / 'unsw_ablation_metrics.json', results)
-    csv_path = tables_dir / 'unsw_ablation_metrics.csv'
+    suffix = f'_{report_suffix}' if report_suffix else ''
+    write_json(reports_dir / f'unsw_ablation_metrics{suffix}.json', results)
+    csv_path = tables_dir / f'unsw_ablation_metrics{suffix}.csv'
     with csv_path.open('w', newline='', encoding='utf-8') as handle:
         fieldnames = list(csv_rows[0].keys())
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(csv_rows)
 
-    plot_path = plots_dir / 'unsw_ablation_bar.png'
+    plot_path = plots_dir / f'unsw_ablation_bar{suffix}.png'
     _write_simple_bar_png(plot_path, [row['stage'] for row in csv_rows], [row['auprc'] for row in csv_rows], 'UNSW Ablation AUPRC')
 
     print(json.dumps({
-        'report_json': str(reports_dir / 'unsw_ablation_metrics.json'),
+        'report_json': str(reports_dir / f'unsw_ablation_metrics{suffix}.json'),
         'report_csv': str(csv_path),
         'plot': str(plot_path),
         'stages': list(ABLATIONS.keys()),
@@ -178,20 +180,20 @@ def _write_grouped_scale_plot(path, labels: list[str], series: dict[str, list[fl
     path.write_bytes(png)
 
 
-def run_all_scales(scales: list[int] | None = None) -> dict:
+def run_all_scales(scales: list[int] | None = None, split_config_path: str | None = None, report_suffix: str = 'all_scales') -> dict:
     scales = scales or ALL_SCALES
     combined = {
         'config': {
             'scales': scales,
             'classifier': 'logistic_regression',
-            'split_strategy': 'chronological_60_40_by_window_start_order',
+            'split_strategy': 'blocked_chronological_viable' if split_config_path else 'chronological_60_40_by_window_start_order',
         },
         'per_scale': {},
     }
     csv_rows = []
     best_rows = []
     for scale in scales:
-        result = run(scale_seconds=scale)
+        result = run(scale_seconds=scale, split_config_path=split_config_path, report_suffix=report_suffix if report_suffix != 'all_scales' else '')
         combined['per_scale'][str(scale)] = result
         best_stage = max(result['ablations'].items(), key=lambda kv: kv[1]['auprc'])
         best_rows.append({'scale_seconds': scale, 'stage': best_stage[0], 'auprc': best_stage[1]['auprc']})
@@ -203,23 +205,23 @@ def run_all_scales(scales: list[int] | None = None) -> dict:
     reports_dir = repo_path('data', 'artifacts', 'unsw_nb15', 'reports')
     tables_dir = repo_path('results', 'cyber_dynamics_1', 'tables')
     plots_dir = repo_path('results', 'cyber_dynamics_1', 'plots')
-    write_json(reports_dir / 'unsw_ablation_metrics_all_scales.json', combined)
-    csv_path = tables_dir / 'unsw_ablation_metrics_all_scales.csv'
+    write_json(reports_dir / f'unsw_ablation_metrics_{report_suffix}.json', combined)
+    csv_path = tables_dir / f'unsw_ablation_metrics_{report_suffix}.csv'
     with csv_path.open('w', newline='', encoding='utf-8') as handle:
         writer = csv.DictWriter(handle, fieldnames=list(csv_rows[0].keys()))
         writer.writeheader()
         writer.writerows(csv_rows)
 
-    plot_path = plots_dir / 'unsw_ablation_by_scale.png'
+    plot_path = plots_dir / f'unsw_ablation_by_scale_{report_suffix}.png'
     stage_order = list(ABLATIONS.keys())
     series = {str(scale): [next(row['auprc'] for row in csv_rows if row['scale_seconds'] == scale and row['stage'] == stage) for stage in stage_order] for scale in scales}
     _write_grouped_scale_plot(plot_path, stage_order, series)
 
-    best_plot_path = plots_dir / 'unsw_best_ablation_per_scale.png'
+    best_plot_path = plots_dir / f'unsw_best_ablation_per_scale_{report_suffix}.png'
     _write_simple_bar_png(best_plot_path, [str(row['scale_seconds']) for row in best_rows], [row['auprc'] for row in best_rows], 'Best ablation per scale')
 
     print(json.dumps({
-        'report_json': str(reports_dir / 'unsw_ablation_metrics_all_scales.json'),
+        'report_json': str(reports_dir / f'unsw_ablation_metrics_{report_suffix}.json'),
         'report_csv': str(csv_path),
         'plots': [str(plot_path), str(best_plot_path)],
         'scales': scales,
@@ -231,8 +233,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--scale', type=int, default=TARGET_SCALE)
     parser.add_argument('--all-scales', action='store_true')
+    parser.add_argument('--split-config', default=None)
+    parser.add_argument('--report-suffix', default='all_scales')
     args = parser.parse_args()
     if args.all_scales:
-        run_all_scales()
+        run_all_scales(split_config_path=args.split_config, report_suffix=args.report_suffix)
     else:
-        run(scale_seconds=args.scale)
+        run(scale_seconds=args.scale, split_config_path=args.split_config, report_suffix=args.report_suffix if args.report_suffix != 'all_scales' else '')
