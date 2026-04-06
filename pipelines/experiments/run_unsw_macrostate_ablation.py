@@ -18,6 +18,7 @@ from pipelines.experiments.run_unsw_baselines import _load_records, _metrics, _s
 
 SEED = 7
 TARGET_SCALE = 60
+ALL_SCALES = [30, 60, 300, 900]
 FAMILY_PREFIXES = {
     'A': ['activity_'],
     'H': ['disorder_'],
@@ -146,8 +147,92 @@ def run(scale_seconds: int = TARGET_SCALE) -> dict:
     return results
 
 
+def _write_grouped_scale_plot(path, labels: list[str], series: dict[str, list[float]]) -> None:
+    width, height = 1100, 560
+    image = np.full((height, width, 3), 255, dtype=np.uint8)
+    image[60:62, 80:1000] = 0
+    image[60:460, 78:80] = 0
+    colors = [np.array([52, 101, 164], dtype=np.uint8), np.array([196, 78, 82], dtype=np.uint8), np.array([85, 168, 104], dtype=np.uint8), np.array([129, 114, 179], dtype=np.uint8)]
+    max_val = max((max(vals) for vals in series.values()), default=1.0)
+    group_width = 190
+    bar_width = 32
+    start_x = 120
+    for idx, label in enumerate(labels):
+        base_x = start_x + idx * group_width
+        for jdx, (series_name, vals) in enumerate(series.items()):
+            value = vals[idx]
+            x0 = base_x + jdx * (bar_width + 8)
+            x1 = x0 + bar_width
+            bar_h = int((value / max_val) * 320) if max_val > 0 else 0
+            y0 = 460 - bar_h
+            image[y0:460, x0:x1] = colors[jdx % len(colors)]
+    raw = b''.join(b'\x00' + image[y].tobytes() for y in range(height))
+    compressor = zlib.compress(raw, 9)
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        return struct.pack('!I', len(data)) + tag + data + struct.pack('!I', zlib.crc32(tag + data) & 0xFFFFFFFF)
+    png = b'\x89PNG\r\n\x1a\n'
+    png += chunk(b'IHDR', struct.pack('!2I5B', width, height, 8, 2, 0, 0, 0))
+    png += chunk(b'IDAT', compressor)
+    png += chunk(b'IEND', b'')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(png)
+
+
+def run_all_scales(scales: list[int] | None = None) -> dict:
+    scales = scales or ALL_SCALES
+    combined = {
+        'config': {
+            'scales': scales,
+            'classifier': 'logistic_regression',
+            'split_strategy': 'chronological_60_40_by_window_start_order',
+        },
+        'per_scale': {},
+    }
+    csv_rows = []
+    best_rows = []
+    for scale in scales:
+        result = run(scale_seconds=scale)
+        combined['per_scale'][str(scale)] = result
+        best_stage = max(result['ablations'].items(), key=lambda kv: kv[1]['auprc'])
+        best_rows.append({'scale_seconds': scale, 'stage': best_stage[0], 'auprc': best_stage[1]['auprc']})
+        for stage_name, metrics in result['ablations'].items():
+            row = {'scale_seconds': scale, 'stage': stage_name}
+            row.update(metrics)
+            csv_rows.append(row)
+
+    reports_dir = repo_path('data', 'artifacts', 'unsw_nb15', 'reports')
+    tables_dir = repo_path('results', 'cyber_dynamics_1', 'tables')
+    plots_dir = repo_path('results', 'cyber_dynamics_1', 'plots')
+    write_json(reports_dir / 'unsw_ablation_metrics_all_scales.json', combined)
+    csv_path = tables_dir / 'unsw_ablation_metrics_all_scales.csv'
+    with csv_path.open('w', newline='', encoding='utf-8') as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(csv_rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(csv_rows)
+
+    plot_path = plots_dir / 'unsw_ablation_by_scale.png'
+    stage_order = list(ABLATIONS.keys())
+    series = {str(scale): [next(row['auprc'] for row in csv_rows if row['scale_seconds'] == scale and row['stage'] == stage) for stage in stage_order] for scale in scales}
+    _write_grouped_scale_plot(plot_path, stage_order, series)
+
+    best_plot_path = plots_dir / 'unsw_best_ablation_per_scale.png'
+    _write_simple_bar_png(best_plot_path, [str(row['scale_seconds']) for row in best_rows], [row['auprc'] for row in best_rows], 'Best ablation per scale')
+
+    print(json.dumps({
+        'report_json': str(reports_dir / 'unsw_ablation_metrics_all_scales.json'),
+        'report_csv': str(csv_path),
+        'plots': [str(plot_path), str(best_plot_path)],
+        'scales': scales,
+    }, indent=2))
+    return combined
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--scale', type=int, default=TARGET_SCALE)
+    parser.add_argument('--all-scales', action='store_true')
     args = parser.parse_args()
-    run(scale_seconds=args.scale)
+    if args.all_scales:
+        run_all_scales()
+    else:
+        run(scale_seconds=args.scale)

@@ -21,6 +21,7 @@ from pipelines.common import repo_path, write_json
 
 SEED = 7
 TARGET_SCALE = 60
+ALL_SCALES = [30, 60, 300, 900]
 ENTROPY_COLUMNS = [
     'disorder_shannon_src',
     'disorder_shannon_dst',
@@ -188,8 +189,49 @@ def run(scale_seconds: int = TARGET_SCALE) -> dict:
     return results
 
 
+def run_all_scales(scales: list[int] | None = None) -> dict:
+    scales = scales or ALL_SCALES
+    combined = {
+        'config': {
+            'scales': scales,
+            'split_strategy': 'chronological_60_40_by_window_start_order',
+            'entropy_columns': ENTROPY_COLUMNS,
+        },
+        'per_scale': {},
+    }
+    csv_rows = []
+    for scale in scales:
+        result = run(scale_seconds=scale)
+        combined['per_scale'][str(scale)] = result
+        for model_name, metrics in result['models'].items():
+            row = {'scale_seconds': scale, 'model': model_name}
+            row.update(metrics)
+            csv_rows.append(row)
+
+    reports_dir = repo_path('data', 'artifacts', 'unsw_nb15', 'reports')
+    tables_dir = repo_path('results', 'cyber_dynamics_1', 'tables')
+    write_json(reports_dir / 'unsw_baseline_metrics_all_scales.json', combined)
+    csv_path = tables_dir / 'unsw_baseline_metrics_all_scales.csv'
+    with csv_path.open('w', newline='', encoding='utf-8') as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(csv_rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(csv_rows)
+
+    print(json.dumps({
+        'report_json': str(reports_dir / 'unsw_baseline_metrics_all_scales.json'),
+        'report_csv': str(csv_path),
+        'scales': scales,
+        'models': sorted({row['model'] for row in csv_rows}),
+    }, indent=2))
+    return combined
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--scale', type=int, default=TARGET_SCALE)
+    parser.add_argument('--all-scales', action='store_true')
     args = parser.parse_args()
-    run(scale_seconds=args.scale)
+    if args.all_scales:
+        run_all_scales()
+    else:
+        run(scale_seconds=args.scale)

@@ -16,6 +16,7 @@ from pipelines.experiments.run_unsw_baselines import _load_records
 
 SEED = 7
 TARGET_SCALE = 60
+ALL_SCALES = [30, 60, 300, 900]
 EXCLUDE = {'window_id', 'scale_seconds', 'binary_label', 'primary_attack_category', 'window_start_order'}
 
 
@@ -94,7 +95,7 @@ def run(scale_seconds: int = TARGET_SCALE, max_points: int = 10000) -> dict:
     reports_dir = repo_path('data', 'artifacts', 'unsw_nb15', 'reports')
     plots_dir.mkdir(parents=True, exist_ok=True)
     reports_dir.mkdir(parents=True, exist_ok=True)
-    plot_path = plots_dir / 'unsw_macrostate_pca.png'
+    plot_path = plots_dir / f'unsw_macrostate_pca_{scale_seconds}s.png'
     _scatter_png(plot_path, plot_coords, plot_y)
     summary_path = reports_dir / 'unsw_geometry_summary.json'
     write_json(summary_path, results)
@@ -102,9 +103,25 @@ def run(scale_seconds: int = TARGET_SCALE, max_points: int = 10000) -> dict:
     return results
 
 
+def run_all_scales(max_points: int = 10000) -> dict:
+    reports_dir = repo_path('data', 'artifacts', 'unsw_nb15', 'reports')
+    plots_dir = repo_path('results', 'cyber_dynamics_1', 'plots')
+    summary = {'per_scale': {}}
+    for scale in ALL_SCALES:
+        result = run(scale_seconds=scale, max_points=max_points)
+        summary['per_scale'][str(scale)] = result
+    write_json(reports_dir / 'unsw_geometry_all_scales_summary.json', summary)
+    print(json.dumps({'summary': str(reports_dir / 'unsw_geometry_all_scales_summary.json'), 'scales': ALL_SCALES}, indent=2))
+    return summary
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--scale', type=int, default=TARGET_SCALE)
     parser.add_argument('--max-points', type=int, default=10000)
+    parser.add_argument('--all-scales', action='store_true')
     args = parser.parse_args()
-    run(scale_seconds=args.scale, max_points=args.max_points)
+    if args.all_scales:
+        run_all_scales(max_points=args.max_points)
+    else:
+        run(scale_seconds=args.scale, max_points=args.max_points)

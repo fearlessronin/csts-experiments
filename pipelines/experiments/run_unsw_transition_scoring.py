@@ -20,6 +20,7 @@ from pipelines.common import repo_path, write_json
 
 SEED = 7
 TARGET_SCALE = 60
+ALL_SCALES = [30, 60, 300, 900]
 EXCLUDE = {'window_id', 'scale_seconds', 'binary_label', 'primary_attack_category'}
 WINDOW_ID_RE = re.compile(r'window::\d+::(\d+)')
 
@@ -167,8 +168,85 @@ def run(scale_seconds: int = TARGET_SCALE) -> dict:
     return results
 
 
+def _write_grouped_scale_plot(path, labels: list[str], series: dict[str, list[float]]) -> None:
+    width, height = 980, 520
+    image = np.full((height, width, 3), 255, dtype=np.uint8)
+    image[60:62, 80:900] = 0
+    image[60:440, 78:80] = 0
+    colors = [np.array([190, 80, 70], dtype=np.uint8), np.array([65, 130, 196], dtype=np.uint8), np.array([90, 160, 95], dtype=np.uint8), np.array([129, 114, 179], dtype=np.uint8)]
+    max_val = max((max(vals) for vals in series.values()), default=1.0)
+    group_width = 180
+    bar_width = 42
+    start_x = 120
+    for idx, label in enumerate(labels):
+        base_x = start_x + idx * group_width
+        for jdx, (series_name, vals) in enumerate(series.items()):
+            value = vals[idx]
+            x0 = base_x + jdx * (bar_width + 10)
+            x1 = x0 + bar_width
+            bar_h = int((value / max_val) * 300) if max_val > 0 else 0
+            y0 = 440 - bar_h
+            image[y0:440, x0:x1] = colors[jdx % len(colors)]
+    raw = b''.join(b'\x00' + image[y].tobytes() for y in range(height))
+    compressor = zlib.compress(raw, 9)
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        return struct.pack('!I', len(data)) + tag + data + struct.pack('!I', zlib.crc32(tag + data) & 0xFFFFFFFF)
+    png = b'\x89PNG\r\n\x1a\n'
+    png += chunk(b'IHDR', struct.pack('!2I5B', width, height, 8, 2, 0, 0, 0))
+    png += chunk(b'IDAT', compressor)
+    png += chunk(b'IEND', b'')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(png)
+
+
+def run_all_scales(scales: list[int] | None = None) -> dict:
+    scales = scales or ALL_SCALES
+    combined = {
+        'config': {
+            'scales': scales,
+            'split_strategy': 'chronological_60_40_by_dst_window_order',
+        },
+        'per_scale': {},
+    }
+    csv_rows = []
+    for scale in scales:
+        result = run(scale_seconds=scale)
+        combined['per_scale'][str(scale)] = result
+        for method, metrics in result['scores'].items():
+            row = {'scale_seconds': scale, 'method': method}
+            row.update(metrics)
+            csv_rows.append(row)
+
+    reports_dir = repo_path('data', 'artifacts', 'unsw_nb15', 'reports')
+    tables_dir = repo_path('results', 'cyber_dynamics_1', 'tables')
+    plots_dir = repo_path('results', 'cyber_dynamics_1', 'plots')
+    write_json(reports_dir / 'unsw_transition_metrics_all_scales.json', combined)
+    csv_path = tables_dir / 'unsw_transition_metrics_all_scales.csv'
+    with csv_path.open('w', newline='', encoding='utf-8') as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(csv_rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(csv_rows)
+
+    plot_path = plots_dir / 'unsw_transition_by_scale.png'
+    method_order = ['state_only', 'transition_only', 'fused']
+    series = {str(scale): [next(row['auprc'] for row in csv_rows if row['scale_seconds'] == scale and row['method'] == method) for method in method_order] for scale in scales}
+    _write_grouped_scale_plot(plot_path, method_order, series)
+
+    print(json.dumps({
+        'report_json': str(reports_dir / 'unsw_transition_metrics_all_scales.json'),
+        'report_csv': str(csv_path),
+        'plot': str(plot_path),
+        'scales': scales,
+    }, indent=2))
+    return combined
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--scale', type=int, default=TARGET_SCALE)
+    parser.add_argument('--all-scales', action='store_true')
     args = parser.parse_args()
-    run(scale_seconds=args.scale)
+    if args.all_scales:
+        run_all_scales()
+    else:
+        run(scale_seconds=args.scale)
