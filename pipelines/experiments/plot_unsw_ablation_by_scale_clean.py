@@ -4,7 +4,7 @@ import json
 import numpy as np
 
 from pipelines.common import repo_path
-from pipelines.experiments.figure_utils import annotate_selected_bars, finish_axes, new_figure, place_legend, save_publication_figure
+from pipelines.experiments.figure_utils import annotate_selected_bars, finish_axes, new_figure, save_publication_figure
 
 STAGE_ORDER = ['H_only', 'A_plus_H', 'A_H_V', 'A_H_S_V', 'full_A_H_S_V_P_D']
 STAGE_LABELS = ['H', 'A+H', 'A+H+V', 'A+H+S+V', 'Full']
@@ -16,7 +16,7 @@ def main() -> None:
     report_path = repo_path('data', 'artifacts', 'unsw_nb15', 'reports', 'unsw_ablation_metrics_clean_splits.json')
     report = json.loads(report_path.read_text(encoding='utf-8'))
 
-    fig, ax = new_figure(size=(3.45, 2.95))
+    fig, ax = new_figure(size=(3.45, 3.1))
     x = np.arange(len(STAGE_ORDER))
     width = 0.18
     for idx, scale in enumerate(SCALES):
@@ -31,7 +31,7 @@ def main() -> None:
     ax.set_xticklabels(STAGE_LABELS)
     ax.set_ylim(0.75, 1.01)
     finish_axes(ax, xlabel='Ablation stage', ylabel='AUPRC')
-    place_legend(ax, loc='upper left', ncol=2)
+    ax.legend(loc='lower center', bbox_to_anchor=(0.5, 1.02), ncol=4, frameon=False, handlelength=1.2, columnspacing=1.0, borderaxespad=0.2)
     save_publication_figure(fig, repo_path('results', 'cyber_dynamics_1', 'plots', 'unsw_ablation_by_scale_clean_splits.png'))
 
 
