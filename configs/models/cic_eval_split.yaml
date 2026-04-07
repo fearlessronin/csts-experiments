@@ -1,0 +1,7 @@
+split_mode: blocked_chronological_viable
+train_fraction: 0.6
+min_benign_train: 500
+min_malicious_train: 500
+min_benign_test: 200
+min_malicious_test: 200
+fallback_policy_if_invalid: viability_screened_cut_search
