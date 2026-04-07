@@ -1,0 +1,35 @@
+dataset_name: cic_ids2017
+dataset_family: network_intrusion
+source_mode: local_zip_folder
+source_description: Local manually downloaded CIC-IDS2017 zip bundle
+
+raw_source_root: "C:/Users/fearl/Downloads/csts"
+
+repo_raw_root: "data/raw/cic_ids2017"
+extraction_root: "data/staging/cic_ids2017/extracted"
+normalized_root: "data/staging/cic_ids2017/normalized"
+csts_root: "data/csts/cic_ids2017"
+derived_root: "data/derived/cic_ids2017"
+artifacts_root: "data/artifacts/cic_ids2017"
+
+preferred_input_mode: machine_learning_csv_first
+accept_generated_labelled_flows: true
+
+preferred_zip_name_hints:
+  - "MachineLearningCSV"
+secondary_zip_name_hints:
+  - "GeneratedLabelledFlows"
+
+labels:
+  binary_label_candidates: ["label"]
+  class_label_candidates: ["label", "attack_category"]
+
+time_handling:
+  timestamp_candidates: ["timestamp", "flow_start_time", "date_time"]
+  use_pseudo_time_if_missing: true
+  pseudo_interval_seconds: 1
+
+output_formats:
+  normalized: parquet
+  csts: parquet
+  derived: parquet

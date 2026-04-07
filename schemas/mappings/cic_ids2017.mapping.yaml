@@ -1,0 +1,56 @@
+dataset_name: cic_ids2017
+mapping_version: 1
+
+entities:
+  src_host:
+    target_type: Host
+    id_template: "host::{source_ip}"
+  dst_host:
+    target_type: Host
+    id_template: "host::{destination_ip}"
+  flow:
+    target_type: NetworkFlow
+    id_template: "flow::{source_file}::{row_id}"
+
+relationships:
+  src_to_dst:
+    type: CONNECTS_TO
+    source_entity: src_host
+    target_entity: dst_host
+  flow_to_src:
+    type: ASSOCIATED_WITH
+    source_entity: flow
+    target_entity: src_host
+  flow_to_dst:
+    type: ASSOCIATED_WITH
+    source_entity: flow
+    target_entity: dst_host
+
+events:
+  network_session:
+    event_type: network_session_event
+    focal_entity: flow
+
+attributes:
+  source_port: source_port
+  destination_port: destination_port
+  protocol: protocol
+  flow_duration: flow_duration
+  total_fwd_packets: total_fwd_packets
+  total_backward_packets: total_backward_packets
+  total_length_of_fwd_packets: total_length_of_fwd_packets
+  total_length_of_bwd_packets: total_length_of_bwd_packets
+  flow_bytes_s: flow_bytes_s
+  flow_packets_s: flow_packets_s
+  label: binary_label
+  attack_category: attack_category
+
+state_updates:
+  host_role:
+    enabled: false
+  internal_external:
+    enabled: false
+
+provenance:
+  source_system: cic_ids2017_flow_csv
+  mapping_profile_version: 1

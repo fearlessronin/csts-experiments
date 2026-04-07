@@ -143,6 +143,7 @@ def js_divergence(p: Counter[str], q: Counter[str]) -> float:
 class DatasetPaths:
     raw_source_root: Path
     repo_raw_root: Path
+    extraction_root: Path | None
     normalized_root: Path
     csts_root: Path
     derived_root: Path
@@ -153,6 +154,7 @@ def dataset_paths(config: dict[str, Any]) -> DatasetPaths:
     return DatasetPaths(
         raw_source_root=Path(config['raw_source_root']),
         repo_raw_root=repo_path(config['repo_raw_root']),
+        extraction_root=repo_path(config['extraction_root']) if config.get('extraction_root') else None,
         normalized_root=repo_path(config['normalized_root']),
         csts_root=repo_path(config['csts_root']),
         derived_root=repo_path(config['derived_root']),
