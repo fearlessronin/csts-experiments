@@ -4,7 +4,7 @@ import json
 import numpy as np
 
 from pipelines.common import repo_path
-from pipelines.experiments.figure_utils import annotate_selected_bars, finish_axes, new_figure, save_publication_figure
+from pipelines.experiments.figure_utils import new_figure, finish_axes, save_publication_figure
 
 COLORS = ['#9ECAE1', '#3182BD', '#74C476', '#FD8D3C', '#9E9AC8']
 
@@ -18,7 +18,7 @@ def main() -> None:
     informative_scale = scale_summary['best_informative_macrostate_scale']
     informative_row = next(row for row in scale_summary['scale_rows'] if row['scale_seconds'] == informative_scale)
 
-    labels = ['Best baseline', 'Best single-scale\nmacrostate', 'Max fusion', 'Mean fusion', 'Stacked fusion']
+    labels = ['Baseline', 'Best single', 'Max fusion', 'Mean fusion', 'Stacked fusion']
     values = [
         informative_row['best_baseline_auprc'],
         informative_row['best_macro_auprc'],
@@ -27,14 +27,18 @@ def main() -> None:
         fusion['fusion_results']['stacked_logreg_fusion']['auprc'],
     ]
 
-    fig, ax = new_figure(size=(3.45, 2.7))
-    x = np.arange(len(labels))
-    bars = ax.bar(x, values, color=COLORS, edgecolor='black', linewidth=0.3)
-    annotate_selected_bars(ax, bars, fmt='{:.3f}', fontsize=5, dy=0.0025)
-    ax.set_xticks(x)
-    ax.set_xticklabels(labels)
-    ax.set_ylim(0.90, 0.98)
-    finish_axes(ax, xlabel='Method', ylabel='AUPRC')
+    fig, ax = new_figure(size=(3.45, 2.5))
+    y = np.arange(len(labels))
+    bars = ax.barh(y, values, color=COLORS, edgecolor='black', linewidth=0.3)
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels)
+    ax.invert_yaxis()
+    ax.set_xlim(0.90, 0.98)
+    finish_axes(ax, xlabel='AUPRC', ylabel='Method')
+
+    for bar, value in zip(bars, values):
+        ax.text(min(value + 0.0012, 0.979), bar.get_y() + bar.get_height() / 2.0, f'{value:.3f}', va='center', ha='left', fontsize=6)
+
     save_publication_figure(fig, repo_path('results', 'cyber_dynamics_1', 'plots', 'unsw_multiscale_fusion_comparison_clean_splits.png'))
 
 
