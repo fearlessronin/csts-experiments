@@ -1,0 +1,106 @@
+{
+  "artifacts_found": {
+    "normalized_full": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\staging\\unsw_nb15\\normalized\\normalized_full.parquet",
+    "entities": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\csts\\unsw_nb15\\entities\\entities.parquet",
+    "relations": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\csts\\unsw_nb15\\relations\\relations.parquet",
+    "events": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\csts\\unsw_nb15\\events\\events.parquet",
+    "windows": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\windows\\windows.parquet",
+    "macrostates": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\macrostates\\macrostates.parquet",
+    "transition_pairs": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\transition_pairs\\transition_pairs.parquet"
+  },
+  "normalized_row_count": 2540047,
+  "unique_src_ip_count": 43,
+  "unique_dst_ip_count": 47,
+  "unique_combined_host_like_endpoint_count": 49,
+  "row_level_label_distribution": {
+    "binary_label": {
+      "0": 2218764,
+      "1": 321283
+    },
+    "attack_category": {
+      "None": 0,
+      "Exploits": 44525,
+      "Reconnaissance": 13987,
+      "DoS": 16353,
+      "Generic": 215481,
+      "Shellcode": 1511,
+      "Fuzzers": 24246,
+      "Worms": 174,
+      "Backdoors": 534,
+      "Analysis": 2677,
+      "Backdoor": 1795
+    }
+  },
+  "window_level_label_distribution_by_scale": {
+    "30": {
+      "malicious": 76773,
+      "benign": 92564
+    },
+    "60": {
+      "malicious": 50634,
+      "benign": 34035
+    },
+    "300": {
+      "malicious": 10927,
+      "benign": 6007
+    },
+    "900": {
+      "malicious": 3646,
+      "benign": 1999
+    }
+  },
+  "macrostate_feature_inventory": [
+    "activity_total_flows",
+    "activity_total_src_bytes",
+    "activity_total_dst_bytes",
+    "activity_unique_src_count",
+    "activity_unique_dst_count",
+    "activity_unique_service_count",
+    "disorder_shannon_src",
+    "disorder_shannon_dst",
+    "disorder_shannon_service",
+    "disorder_shannon_protocol",
+    "disorder_shannon_byte_bin",
+    "structure_graph_density",
+    "structure_src_degree_concentration",
+    "structure_dst_degree_concentration",
+    "structure_repeated_pair_ratio",
+    "volatility_subwindow_flow_burstiness",
+    "volatility_subwindow_byte_variance",
+    "persistence_recurring_src_dst_ratio",
+    "deviation_js_to_benign_baseline"
+  ],
+  "macrostate_null_counts": {
+    "activity_total_flows": 0,
+    "activity_total_src_bytes": 0,
+    "activity_total_dst_bytes": 0,
+    "activity_unique_src_count": 0,
+    "activity_unique_dst_count": 0,
+    "activity_unique_service_count": 0,
+    "disorder_shannon_src": 0,
+    "disorder_shannon_dst": 0,
+    "disorder_shannon_service": 0,
+    "disorder_shannon_protocol": 0,
+    "disorder_shannon_byte_bin": 0,
+    "structure_graph_density": 0,
+    "structure_src_degree_concentration": 0,
+    "structure_dst_degree_concentration": 0,
+    "structure_repeated_pair_ratio": 0,
+    "volatility_subwindow_flow_burstiness": 0,
+    "volatility_subwindow_byte_variance": 0,
+    "persistence_recurring_src_dst_ratio": 0,
+    "deviation_js_to_benign_baseline": 0
+  },
+  "macrostate_near_constant_columns": {},
+  "host_entity_sanity": {
+    "reported_host_entities": 49,
+    "unique_srcip": 43,
+    "unique_dstip": 47,
+    "unique_combined_endpoints": 49,
+    "unique_host_canonical_names": 49,
+    "likely_mapping_issue": false,
+    "assessment": "Host count appears consistent with endpoint cardinality under the current thin mapping."
+  },
+  "experiments_can_proceed": true,
+  "blocking_issue": null
+}

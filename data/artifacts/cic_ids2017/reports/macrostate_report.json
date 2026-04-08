@@ -1,0 +1,28 @@
+{
+  "macrostate_feature_inventory": [
+    "activity_total_flows",
+    "activity_total_src_bytes",
+    "activity_total_dst_bytes",
+    "activity_unique_src_count",
+    "activity_unique_dst_count",
+    "activity_unique_service_count",
+    "disorder_shannon_src",
+    "disorder_shannon_dst",
+    "disorder_shannon_service",
+    "disorder_shannon_protocol",
+    "disorder_shannon_byte_bin",
+    "structure_graph_density",
+    "structure_src_degree_concentration",
+    "structure_dst_degree_concentration",
+    "structure_repeated_pair_ratio",
+    "volatility_subwindow_flow_burstiness",
+    "volatility_subwindow_byte_variance",
+    "persistence_recurring_src_dst_ratio",
+    "deviation_js_to_benign_baseline"
+  ],
+  "window_count": 308247,
+  "output_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\cic_ids2017\\macrostates\\macrostates.parquet",
+  "notes": [
+    "CIC first-pass macrostate build uses window-native statistics directly and sets deviation_js_to_benign_baseline to 0.0 for fast pipeline preparation."
+  ]
+}

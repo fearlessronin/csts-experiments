@@ -1,0 +1,45 @@
+{
+  "scales": [
+    {
+      "scale_seconds": 30,
+      "windows_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\windows\\windows.parquet",
+      "macrostates_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\macrostates\\macrostates.parquet",
+      "transition_pairs_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\transition_pairs\\transition_pairs.parquet",
+      "window_rows": 169337,
+      "macrostate_rows": 169337,
+      "transition_pair_rows": 169336,
+      "ready": true
+    },
+    {
+      "scale_seconds": 60,
+      "windows_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\windows\\windows.parquet",
+      "macrostates_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\macrostates\\macrostates.parquet",
+      "transition_pairs_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\transition_pairs\\transition_pairs.parquet",
+      "window_rows": 84669,
+      "macrostate_rows": 84669,
+      "transition_pair_rows": 84668,
+      "ready": true
+    },
+    {
+      "scale_seconds": 300,
+      "windows_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\windows\\windows.parquet",
+      "macrostates_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\macrostates\\macrostates.parquet",
+      "transition_pairs_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\transition_pairs\\transition_pairs.parquet",
+      "window_rows": 16934,
+      "macrostate_rows": 16934,
+      "transition_pair_rows": 16933,
+      "ready": true
+    },
+    {
+      "scale_seconds": 900,
+      "windows_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\windows\\windows.parquet",
+      "macrostates_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\macrostates\\macrostates.parquet",
+      "transition_pairs_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\transition_pairs\\transition_pairs.parquet",
+      "window_rows": 5645,
+      "macrostate_rows": 5645,
+      "transition_pair_rows": 5644,
+      "ready": true
+    }
+  ],
+  "all_scales_ready": true
+}

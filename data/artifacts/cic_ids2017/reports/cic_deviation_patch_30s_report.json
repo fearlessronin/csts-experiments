@@ -1,0 +1,35 @@
+{
+  "deviation_method": "train_benign_scalar_zscore_deviation",
+  "scale_seconds": 30,
+  "train_split_manifest": {
+    "split_strategy": "blocked_chronological_viable_cut_search",
+    "train_benign_count": 89878,
+    "train_malicious_count": 23353,
+    "test_benign_count": 38715,
+    "test_malicious_count": 36773,
+    "viable": true
+  },
+  "train_benign_window_count": 89878,
+  "feature_subset_used": [
+    "disorder_shannon_protocol",
+    "disorder_shannon_byte_bin",
+    "activity_unique_service_count",
+    "structure_graph_density",
+    "structure_repeated_pair_ratio",
+    "volatility_subwindow_byte_variance"
+  ],
+  "columns_used": [
+    "window_id",
+    "scale_seconds",
+    "binary_label",
+    "disorder_shannon_protocol",
+    "disorder_shannon_byte_bin",
+    "activity_unique_service_count",
+    "structure_graph_density",
+    "structure_repeated_pair_ratio",
+    "volatility_subwindow_byte_variance"
+  ],
+  "output_artifact_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\cic_ids2017\\macrostates\\macrostates_30s_deviation_patch.parquet",
+  "runtime_seconds": 4.437948600039817,
+  "approximation_caveat": "Deviation is computed as the mean absolute z-score against a train-benign baseline over a small set of existing 30s macrostate features, then written as a sidecar patch keyed by window_id."
+}

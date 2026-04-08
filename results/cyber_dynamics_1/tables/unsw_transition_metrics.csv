@@ -1,0 +1,4 @@
+method,auroc,auprc,best_f1,best_threshold
+state_only,nan,1.0,1.0,0.021245435871292545
+transition_only,nan,1.0,1.0,0.3077830750163048
+fused,nan,1.0,1.0,0.21572709732644263

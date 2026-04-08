@@ -1,0 +1,37 @@
+{
+  "dataset": "cic_ids2017",
+  "scales_compared": [
+    30,
+    60
+  ],
+  "comparison_rows": [
+    {
+      "scale_seconds": 30,
+      "best_baseline_model": "entropy_vector_logreg",
+      "best_baseline_auprc": 0.7387352165498753,
+      "best_ablation_stage": "A_H_V",
+      "best_ablation_auprc": 0.7797268142520469,
+      "macrostate_advantage_over_entropy": 0.040991597702171645,
+      "runtime_seconds": 302.46063649997814
+    },
+    {
+      "scale_seconds": 60,
+      "best_baseline_model": "entropy_vector_logreg",
+      "best_baseline_auprc": 0.7672360327217712,
+      "best_ablation_stage": "full_A_H_S_V_P_D",
+      "best_ablation_auprc": 0.79172573013282,
+      "macrostate_advantage_over_entropy": 0.024489697411048783,
+      "runtime_seconds": null
+    }
+  ],
+  "stronger_scale_so_far": 60,
+  "same_direction_macrostate_advantage": true,
+  "scale_sensitivity_visible": true,
+  "full_all_scale_pass_justified": true,
+  "interpretation": {
+    "best_scale_so_far": "60s",
+    "macrostate_direction": "Macrostate features outperform the entropy-only baseline at both 30s and 60s.",
+    "scale_signal": "CIC already shows scale sensitivity because the best ablation stage and ranking metrics differ between 30s and 60s.",
+    "recommendation": "A broader CIC pass looks justified, but it should remain bounded and reuse the existing fast-path design."
+  }
+}

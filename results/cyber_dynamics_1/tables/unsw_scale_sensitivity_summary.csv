@@ -1,0 +1,5 @@
+scale_seconds,best_baseline_model,best_baseline_auprc,best_macro_stage,best_macro_auprc,best_transition_method,best_transition_auprc,macro_minus_baseline_auprc
+30,one_class_svm,0.8492474382683098,full_A_H_S_V_P_D,0.8569436762640681,state_only,0.9034672902366752,0.007696237995758248
+60,one_class_svm,0.9631290465977324,full_A_H_S_V_P_D,0.9729823061576579,state_only,0.9901353340322717,0.009853259559925553
+300,entropy_threshold,1.0,H_only,1.0,state_only,1.0,0.0
+900,entropy_threshold,1.0,H_only,1.0,state_only,1.0,0.0

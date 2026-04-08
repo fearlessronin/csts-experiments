@@ -1,0 +1,9 @@
+{
+  "transition_pair_counts": {
+    "30": 169336,
+    "60": 84668,
+    "300": 16933,
+    "900": 5644
+  },
+  "output_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\transition_pairs\\transition_pairs.parquet"
+}

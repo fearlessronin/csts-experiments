@@ -1,0 +1,21 @@
+# CIC Fast 30s Follow-up Summary
+
+- Reused from the existing CIC fast path:
+  - normalized staging output
+  - windows.parquet
+  - macrostates.parquet
+  - the existing 60s first-pass metrics
+- Patched for 30s:
+  - added a 30s-only deviation sidecar using the same train-benign scalar z-score method used at 60s
+- First 30s results:
+  - best baseline: entropy_vector_logreg, AUPRC 0.7387, AUROC 0.6551
+  - best ablation: A_H_V, AUPRC 0.7797, AUROC 0.7385
+- 30s vs 60s interpretation:
+  - 60s remains stronger overall on CIC so far
+  - both 30s and 60s show the same directional macrostate advantage over entropy-only
+  - scale sensitivity is already visible because the strongest ablation stage differs by scale
+- Macrostate gains replicate at both scales: yes
+- Transition scoring: deferred in this bounded follow-up to keep runtime acceptable
+- Next recommended move:
+  - stop at 30s+60s for now
+  - if we continue, add one larger scale next rather than launching a full sweep

@@ -1,0 +1,364 @@
+{
+  "config": {
+    "scales": [
+      30,
+      60,
+      300,
+      900
+    ],
+    "split_strategy": "blocked_chronological_viable",
+    "entropy_columns": [
+      "disorder_shannon_src",
+      "disorder_shannon_dst",
+      "disorder_shannon_service",
+      "disorder_shannon_protocol",
+      "disorder_shannon_byte_bin"
+    ]
+  },
+  "per_scale": {
+    "30": {
+      "config": {
+        "scale_seconds": 30,
+        "split_strategy": "blocked_chronological_viable",
+        "train_windows": 101602,
+        "test_windows": 67735,
+        "train_benign_windows": 72565,
+        "test_malicious_windows": 47736,
+        "test_benign_windows": 19999,
+        "feature_columns": [
+          "activity_total_flows",
+          "activity_total_src_bytes",
+          "activity_total_dst_bytes",
+          "activity_unique_src_count",
+          "activity_unique_dst_count",
+          "activity_unique_service_count",
+          "disorder_shannon_src",
+          "disorder_shannon_dst",
+          "disorder_shannon_service",
+          "disorder_shannon_protocol",
+          "disorder_shannon_byte_bin",
+          "structure_graph_density",
+          "structure_src_degree_concentration",
+          "structure_dst_degree_concentration",
+          "structure_repeated_pair_ratio",
+          "volatility_subwindow_flow_burstiness",
+          "volatility_subwindow_byte_variance",
+          "persistence_recurring_src_dst_ratio",
+          "deviation_js_to_benign_baseline"
+        ],
+        "entropy_columns": [
+          "disorder_shannon_src",
+          "disorder_shannon_dst",
+          "disorder_shannon_service",
+          "disorder_shannon_protocol",
+          "disorder_shannon_byte_bin"
+        ],
+        "split_meta": {
+          "split_strategy": "blocked_chronological_viable_cut_search",
+          "viable": true,
+          "train_benign_count": 72565,
+          "train_malicious_count": 29037,
+          "test_benign_count": 19999,
+          "test_malicious_count": 47736
+        }
+      },
+      "models": {
+        "entropy_threshold": {
+          "auroc": 0.5885479286323961,
+          "auprc": 0.803956854630672,
+          "f1_at_0_5": 0.25610656106561064,
+          "best_f1": 0.8268049986576717,
+          "best_threshold": 0.0,
+          "precision": 0.909835017265635,
+          "recall": 0.14902798726328137,
+          "threshold_source": "95th_percentile_train_benign"
+        },
+        "entropy_vector_logreg": {
+          "auroc": 0.5904266681408479,
+          "auprc": 0.7876091759422063,
+          "f1_at_0_5": 0.5456171250508062,
+          "best_f1": 0.8269284080670871,
+          "best_threshold": 0.024171113615193675,
+          "precision": 0.7722635575669249,
+          "recall": 0.4218200100553042
+        },
+        "isolation_forest": {
+          "auroc": 0.6084191459237784,
+          "auprc": 0.7871286174687273,
+          "f1_at_0_5": 0.5377303797980343,
+          "best_f1": 0.8285826875082095,
+          "best_threshold": 0.37439381743149963,
+          "precision": 0.7543786646491394,
+          "recall": 0.417755991285403
+        },
+        "one_class_svm": {
+          "auroc": 0.6853672832795319,
+          "auprc": 0.8492474382683098,
+          "f1_at_0_5": 0.0,
+          "best_f1": 0.8268538360763831,
+          "best_threshold": -670.9304963863456,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    "60": {
+      "config": {
+        "scale_seconds": 60,
+        "split_strategy": "blocked_chronological_viable",
+        "train_windows": 50801,
+        "test_windows": 33868,
+        "train_benign_windows": 31329,
+        "test_malicious_windows": 31162,
+        "test_benign_windows": 2706,
+        "feature_columns": [
+          "activity_total_flows",
+          "activity_total_src_bytes",
+          "activity_total_dst_bytes",
+          "activity_unique_src_count",
+          "activity_unique_dst_count",
+          "activity_unique_service_count",
+          "disorder_shannon_src",
+          "disorder_shannon_dst",
+          "disorder_shannon_service",
+          "disorder_shannon_protocol",
+          "disorder_shannon_byte_bin",
+          "structure_graph_density",
+          "structure_src_degree_concentration",
+          "structure_dst_degree_concentration",
+          "structure_repeated_pair_ratio",
+          "volatility_subwindow_flow_burstiness",
+          "volatility_subwindow_byte_variance",
+          "persistence_recurring_src_dst_ratio",
+          "deviation_js_to_benign_baseline"
+        ],
+        "entropy_columns": [
+          "disorder_shannon_src",
+          "disorder_shannon_dst",
+          "disorder_shannon_service",
+          "disorder_shannon_protocol",
+          "disorder_shannon_byte_bin"
+        ],
+        "split_meta": {
+          "split_strategy": "blocked_chronological_viable_cut_search",
+          "viable": true,
+          "train_benign_count": 31329,
+          "train_malicious_count": 19472,
+          "test_benign_count": 2706,
+          "test_malicious_count": 31162
+        }
+      },
+      "models": {
+        "entropy_threshold": {
+          "auroc": 0.6670425900118176,
+          "auprc": 0.9620634131418051,
+          "f1_at_0_5": 0.32523595023595026,
+          "best_f1": 0.9583884361064124,
+          "best_threshold": 0.0,
+          "precision": 0.9887512226931855,
+          "recall": 0.1946280726525897,
+          "threshold_source": "95th_percentile_train_benign"
+        },
+        "entropy_vector_logreg": {
+          "auroc": 0.6541787468040675,
+          "auprc": 0.95860981861105,
+          "f1_at_0_5": 0.7933584122454275,
+          "best_f1": 0.9583884361064124,
+          "best_threshold": 0.000560502045416604,
+          "precision": 0.9388184728739968,
+          "recall": 0.6869263846993132
+        },
+        "isolation_forest": {
+          "auroc": 0.5100458145125587,
+          "auprc": 0.9217862679934977,
+          "f1_at_0_5": 0.7777819101457899,
+          "best_f1": 0.9588058782796028,
+          "best_threshold": 0.3685067530109029,
+          "precision": 0.9247811090474927,
+          "recall": 0.6711058340286246
+        },
+        "one_class_svm": {
+          "auroc": 0.682217342810451,
+          "auprc": 0.9631290465977324,
+          "f1_at_0_5": 0.0,
+          "best_f1": 0.9583884361064124,
+          "best_threshold": -262.6601391800636,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    "300": {
+      "config": {
+        "scale_seconds": 300,
+        "split_strategy": "blocked_chronological_viable",
+        "train_windows": 7160,
+        "test_windows": 9774,
+        "train_benign_windows": 5917,
+        "test_malicious_windows": 9684,
+        "test_benign_windows": 90,
+        "feature_columns": [
+          "activity_total_flows",
+          "activity_total_src_bytes",
+          "activity_total_dst_bytes",
+          "activity_unique_src_count",
+          "activity_unique_dst_count",
+          "activity_unique_service_count",
+          "disorder_shannon_src",
+          "disorder_shannon_dst",
+          "disorder_shannon_service",
+          "disorder_shannon_protocol",
+          "disorder_shannon_byte_bin",
+          "structure_graph_density",
+          "structure_src_degree_concentration",
+          "structure_dst_degree_concentration",
+          "structure_repeated_pair_ratio",
+          "volatility_subwindow_flow_burstiness",
+          "volatility_subwindow_byte_variance",
+          "persistence_recurring_src_dst_ratio",
+          "deviation_js_to_benign_baseline"
+        ],
+        "entropy_columns": [
+          "disorder_shannon_src",
+          "disorder_shannon_dst",
+          "disorder_shannon_service",
+          "disorder_shannon_protocol",
+          "disorder_shannon_byte_bin"
+        ],
+        "split_meta": {
+          "split_strategy": "blocked_chronological_viable_cut_search",
+          "viable": true,
+          "train_benign_count": 5917,
+          "train_malicious_count": 1243,
+          "test_benign_count": 90,
+          "test_malicious_count": 9684
+        }
+      },
+      "models": {
+        "entropy_threshold": {
+          "auroc": 0.7529774197989811,
+          "auprc": 0.9973074309780308,
+          "f1_at_0_5": 0.7217787161047701,
+          "best_f1": 0.9953746530989825,
+          "best_threshold": 0.0,
+          "precision": 0.999451854558743,
+          "recall": 0.5648492358529533,
+          "threshold_source": "95th_percentile_train_benign"
+        },
+        "entropy_vector_logreg": {
+          "auroc": 0.7903724356326587,
+          "auprc": 0.9977958280191298,
+          "f1_at_0_5": 0.7710751665080875,
+          "best_f1": 0.9953746530989825,
+          "best_threshold": 1.791058406814249e-18,
+          "precision": 0.9995066600888012,
+          "recall": 0.627633209417596
+        },
+        "isolation_forest": {
+          "auroc": 0.9979794850612694,
+          "auprc": 0.9999811108654446,
+          "f1_at_0_5": 0.9736089030206677,
+          "best_f1": 0.998605875974596,
+          "best_threshold": 0.42925204724499794,
+          "precision": 1.0,
+          "recall": 0.9485749690210656
+        },
+        "one_class_svm": {
+          "auroc": 0.9864105741429161,
+          "auprc": 0.9998671848680764,
+          "f1_at_0_5": 0.0,
+          "best_f1": 0.9965989900030919,
+          "best_threshold": -40.447377718632154,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    "900": {
+      "config": {
+        "scale_seconds": 900,
+        "split_strategy": "blocked_chronological_viable",
+        "train_windows": 2251,
+        "test_windows": 3394,
+        "train_benign_windows": 1835,
+        "test_malicious_windows": 3230,
+        "test_benign_windows": 164,
+        "feature_columns": [
+          "activity_total_flows",
+          "activity_total_src_bytes",
+          "activity_total_dst_bytes",
+          "activity_unique_src_count",
+          "activity_unique_dst_count",
+          "activity_unique_service_count",
+          "disorder_shannon_src",
+          "disorder_shannon_dst",
+          "disorder_shannon_service",
+          "disorder_shannon_protocol",
+          "disorder_shannon_byte_bin",
+          "structure_graph_density",
+          "structure_src_degree_concentration",
+          "structure_dst_degree_concentration",
+          "structure_repeated_pair_ratio",
+          "volatility_subwindow_flow_burstiness",
+          "volatility_subwindow_byte_variance",
+          "persistence_recurring_src_dst_ratio",
+          "deviation_js_to_benign_baseline"
+        ],
+        "entropy_columns": [
+          "disorder_shannon_src",
+          "disorder_shannon_dst",
+          "disorder_shannon_service",
+          "disorder_shannon_protocol",
+          "disorder_shannon_byte_bin"
+        ],
+        "split_meta": {
+          "split_strategy": "blocked_chronological_viable_cut_search",
+          "viable": true,
+          "train_benign_count": 1835,
+          "train_malicious_count": 416,
+          "test_benign_count": 164,
+          "test_malicious_count": 3230
+        }
+      },
+      "models": {
+        "entropy_threshold": {
+          "auroc": 0.7795174809333233,
+          "auprc": 0.9875878481474075,
+          "f1_at_0_5": 0.7825268311052532,
+          "best_f1": 0.9752415458937198,
+          "best_threshold": 0.0,
+          "precision": 0.9985583853916387,
+          "recall": 0.643343653250774,
+          "threshold_source": "95th_percentile_train_benign"
+        },
+        "entropy_vector_logreg": {
+          "auroc": 0.8554047421279166,
+          "auprc": 0.9924248401125098,
+          "f1_at_0_5": 0.8499198860601744,
+          "best_f1": 0.9752415458937198,
+          "best_threshold": 1.3441510727235024e-20,
+          "precision": 1.0,
+          "recall": 0.7390092879256966
+        },
+        "isolation_forest": {
+          "auroc": 0.9997696896473609,
+          "auprc": 0.9999883290016193,
+          "f1_at_0_5": 0.998295894655306,
+          "best_f1": 0.998451053283767,
+          "best_threshold": 0.4985122374033293,
+          "precision": 0.9990697674418605,
+          "recall": 0.9975232198142415
+        },
+        "one_class_svm": {
+          "auroc": 0.999943366306728,
+          "auprc": 0.9999971280041574,
+          "f1_at_0_5": 0.0,
+          "best_f1": 0.9990709197894084,
+          "best_threshold": -11.653618808007478,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    }
+  }
+}

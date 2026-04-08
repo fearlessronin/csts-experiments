@@ -1,0 +1,103 @@
+{
+  "config": {
+    "scale_seconds": 900,
+    "classifier": "logistic_regression",
+    "split_strategy": "chronological_60_40_by_window_start_order"
+  },
+  "ablations": {
+    "H_only": {
+      "auroc": NaN,
+      "auprc": 1.0,
+      "f1_at_0_5": 0.9775865972379443,
+      "best_f1": 1.0,
+      "best_threshold": 2.1413623866242003e-06,
+      "precision": 1.0,
+      "recall": 0.9561558901682905,
+      "families": [
+        "H"
+      ],
+      "input_column_count": 5,
+      "used_column_count": 5,
+      "dropped_constant_columns": []
+    },
+    "A_plus_H": {
+      "auroc": NaN,
+      "auprc": 1.0,
+      "f1_at_0_5": 0.997558268590455,
+      "best_f1": 1.0,
+      "best_threshold": 0.003988082972387008,
+      "precision": 1.0,
+      "recall": 0.9951284322409212,
+      "families": [
+        "A",
+        "H"
+      ],
+      "input_column_count": 11,
+      "used_column_count": 10,
+      "dropped_constant_columns": [
+        "activity_total_flows"
+      ]
+    },
+    "A_H_V": {
+      "auroc": NaN,
+      "auprc": 1.0,
+      "f1_at_0_5": 0.9977807367953839,
+      "best_f1": 1.0,
+      "best_threshold": 0.004094972003275703,
+      "precision": 1.0,
+      "recall": 0.995571302037201,
+      "families": [
+        "A",
+        "H",
+        "V"
+      ],
+      "input_column_count": 13,
+      "used_column_count": 12,
+      "dropped_constant_columns": [
+        "activity_total_flows"
+      ]
+    },
+    "A_H_S_V": {
+      "auroc": NaN,
+      "auprc": 1.0,
+      "f1_at_0_5": 0.998669623059867,
+      "best_f1": 1.0,
+      "best_threshold": 0.01517296542309904,
+      "precision": 1.0,
+      "recall": 0.9973427812223207,
+      "families": [
+        "A",
+        "H",
+        "S",
+        "V"
+      ],
+      "input_column_count": 17,
+      "used_column_count": 16,
+      "dropped_constant_columns": [
+        "activity_total_flows"
+      ]
+    },
+    "full_A_H_S_V_P_D": {
+      "auroc": NaN,
+      "auprc": 1.0,
+      "f1_at_0_5": 0.998669623059867,
+      "best_f1": 1.0,
+      "best_threshold": 0.023571622450811826,
+      "precision": 1.0,
+      "recall": 0.9973427812223207,
+      "families": [
+        "A",
+        "H",
+        "S",
+        "V",
+        "P",
+        "D"
+      ],
+      "input_column_count": 19,
+      "used_column_count": 18,
+      "dropped_constant_columns": [
+        "activity_total_flows"
+      ]
+    }
+  }
+}

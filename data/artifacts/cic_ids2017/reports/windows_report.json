@@ -1,0 +1,27 @@
+{
+  "window_counts_by_scale": {
+    "30": 188719,
+    "60": 94361,
+    "300": 18874,
+    "900": 6293
+  },
+  "label_distribution_by_scale": {
+    "30": {
+      "benign": 128593,
+      "malicious": 60126
+    },
+    "60": {
+      "benign": 60393,
+      "malicious": 33968
+    },
+    "300": {
+      "benign": 10887,
+      "malicious": 7987
+    },
+    "900": {
+      "benign": 3409,
+      "malicious": 2884
+    }
+  },
+  "output_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\cic_ids2017\\windows\\windows.parquet"
+}

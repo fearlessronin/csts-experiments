@@ -1,0 +1,426 @@
+{
+  "config": {
+    "scales": [
+      30,
+      60,
+      300,
+      900
+    ],
+    "classifier": "logistic_regression",
+    "split_strategy": "chronological_60_40_by_window_start_order"
+  },
+  "per_scale": {
+    "30": {
+      "config": {
+        "scale_seconds": 30,
+        "classifier": "logistic_regression",
+        "split_strategy": "chronological_60_40_by_window_start_order"
+      },
+      "ablations": {
+        "H_only": {
+          "auroc": 0.5904266681408479,
+          "auprc": 0.7876091759422063,
+          "f1_at_0_5": 0.5456171250508062,
+          "best_f1": 0.8269284080670871,
+          "best_threshold": 0.024171113615193845,
+          "precision": 0.7722635575669249,
+          "recall": 0.4218200100553042,
+          "families": [
+            "H"
+          ],
+          "input_column_count": 5,
+          "used_column_count": 5,
+          "dropped_constant_columns": []
+        },
+        "A_plus_H": {
+          "auroc": 0.6728361032598305,
+          "auprc": 0.8107323612482594,
+          "f1_at_0_5": 0.7285715905611811,
+          "best_f1": 0.8335759691114105,
+          "best_threshold": 0.08326942818083752,
+          "precision": 0.7941561812473735,
+          "recall": 0.6729931288754818,
+          "families": [
+            "A",
+            "H"
+          ],
+          "input_column_count": 11,
+          "used_column_count": 10,
+          "dropped_constant_columns": [
+            "activity_total_flows"
+          ]
+        },
+        "A_H_V": {
+          "auroc": 0.6730460957437012,
+          "auprc": 0.8122613695195648,
+          "f1_at_0_5": 0.7295516304347827,
+          "best_f1": 0.83345339288287,
+          "best_threshold": 0.07593852092815553,
+          "precision": 0.7938350088704909,
+          "recall": 0.6748994469582705,
+          "families": [
+            "A",
+            "H",
+            "V"
+          ],
+          "input_column_count": 13,
+          "used_column_count": 12,
+          "dropped_constant_columns": [
+            "activity_total_flows"
+          ]
+        },
+        "A_H_S_V": {
+          "auroc": 0.7324084100551601,
+          "auprc": 0.8543731342995401,
+          "f1_at_0_5": 0.7457234047438636,
+          "best_f1": 0.8393384256273785,
+          "best_threshold": 0.07680186758747191,
+          "precision": 0.8250012701315856,
+          "recall": 0.6803460700519524,
+          "families": [
+            "A",
+            "H",
+            "S",
+            "V"
+          ],
+          "input_column_count": 17,
+          "used_column_count": 16,
+          "dropped_constant_columns": [
+            "activity_total_flows"
+          ]
+        },
+        "full_A_H_S_V_P_D": {
+          "auroc": 0.7357684427291584,
+          "auprc": 0.8569436762640681,
+          "f1_at_0_5": 0.7466792405092406,
+          "best_f1": 0.8397343291447469,
+          "best_threshold": 0.07647573448864198,
+          "precision": 0.8277787694112247,
+          "recall": 0.680052790346908,
+          "families": [
+            "A",
+            "H",
+            "S",
+            "V",
+            "P",
+            "D"
+          ],
+          "input_column_count": 19,
+          "used_column_count": 18,
+          "dropped_constant_columns": [
+            "activity_total_flows"
+          ]
+        }
+      }
+    },
+    "60": {
+      "config": {
+        "scale_seconds": 60,
+        "classifier": "logistic_regression",
+        "split_strategy": "chronological_60_40_by_window_start_order"
+      },
+      "ablations": {
+        "H_only": {
+          "auroc": 0.6541787468040675,
+          "auprc": 0.95860981861105,
+          "f1_at_0_5": 0.7933584122454275,
+          "best_f1": 0.9583884361064124,
+          "best_threshold": 0.0005605020454166549,
+          "precision": 0.9388184728739968,
+          "recall": 0.6869263846993132,
+          "families": [
+            "H"
+          ],
+          "input_column_count": 5,
+          "used_column_count": 5,
+          "dropped_constant_columns": []
+        },
+        "A_plus_H": {
+          "auroc": 0.7127155598621,
+          "auprc": 0.9654273329510253,
+          "f1_at_0_5": 0.9088901705528549,
+          "best_f1": 0.9583884361064124,
+          "best_threshold": 1.9004727836651845e-05,
+          "precision": 0.9341191613318429,
+          "recall": 0.8849881265644054,
+          "families": [
+            "A",
+            "H"
+          ],
+          "input_column_count": 11,
+          "used_column_count": 10,
+          "dropped_constant_columns": [
+            "activity_total_flows"
+          ]
+        },
+        "A_H_V": {
+          "auroc": 0.7123554978861865,
+          "auprc": 0.9655332680911233,
+          "f1_at_0_5": 0.9099557267236129,
+          "best_f1": 0.9583884361064124,
+          "best_threshold": 1.8563425885399485e-05,
+          "precision": 0.9340135824576815,
+          "recall": 0.8871060907515563,
+          "families": [
+            "A",
+            "H",
+            "V"
+          ],
+          "input_column_count": 13,
+          "used_column_count": 12,
+          "dropped_constant_columns": [
+            "activity_total_flows"
+          ]
+        },
+        "A_H_S_V": {
+          "auroc": 0.765071977055459,
+          "auprc": 0.9727214925094054,
+          "f1_at_0_5": 0.9135937086968015,
+          "best_f1": 0.9583884361064124,
+          "best_threshold": 7.887857158303379e-05,
+          "precision": 0.9415310222706531,
+          "recall": 0.8872665425839164,
+          "families": [
+            "A",
+            "H",
+            "S",
+            "V"
+          ],
+          "input_column_count": 17,
+          "used_column_count": 16,
+          "dropped_constant_columns": [
+            "activity_total_flows"
+          ]
+        },
+        "full_A_H_S_V_P_D": {
+          "auroc": 0.7664875464474257,
+          "auprc": 0.9729823061576579,
+          "f1_at_0_5": 0.9137022289047139,
+          "best_f1": 0.9583884361064124,
+          "best_threshold": 6.721519874334715e-05,
+          "precision": 0.9417254180715916,
+          "recall": 0.8872986329503882,
+          "families": [
+            "A",
+            "H",
+            "S",
+            "V",
+            "P",
+            "D"
+          ],
+          "input_column_count": 19,
+          "used_column_count": 18,
+          "dropped_constant_columns": [
+            "activity_total_flows"
+          ]
+        }
+      }
+    },
+    "300": {
+      "config": {
+        "scale_seconds": 300,
+        "classifier": "logistic_regression",
+        "split_strategy": "chronological_60_40_by_window_start_order"
+      },
+      "ablations": {
+        "H_only": {
+          "auroc": NaN,
+          "auprc": 1.0,
+          "f1_at_0_5": 0.94568093385214,
+          "best_f1": 1.0,
+          "best_threshold": 8.469471964836275e-07,
+          "precision": 1.0,
+          "recall": 0.8969589607322114,
+          "families": [
+            "H"
+          ],
+          "input_column_count": 5,
+          "used_column_count": 5,
+          "dropped_constant_columns": []
+        },
+        "A_plus_H": {
+          "auroc": NaN,
+          "auprc": 1.0,
+          "f1_at_0_5": 0.9947317652296506,
+          "best_f1": 1.0,
+          "best_threshold": 0.0006527347036274677,
+          "precision": 1.0,
+          "recall": 0.9895187481547092,
+          "families": [
+            "A",
+            "H"
+          ],
+          "input_column_count": 11,
+          "used_column_count": 10,
+          "dropped_constant_columns": [
+            "activity_total_flows"
+          ]
+        },
+        "A_H_V": {
+          "auroc": NaN,
+          "auprc": 1.0,
+          "f1_at_0_5": 0.9948063510906663,
+          "best_f1": 1.0,
+          "best_threshold": 0.000670436293919888,
+          "precision": 1.0,
+          "recall": 0.9896663714201358,
+          "families": [
+            "A",
+            "H",
+            "V"
+          ],
+          "input_column_count": 13,
+          "used_column_count": 12,
+          "dropped_constant_columns": [
+            "activity_total_flows"
+          ]
+        },
+        "A_H_S_V": {
+          "auroc": NaN,
+          "auprc": 1.0,
+          "f1_at_0_5": 0.996667407242835,
+          "best_f1": 1.0,
+          "best_threshold": 0.00032130933498631444,
+          "precision": 1.0,
+          "recall": 0.9933569530558016,
+          "families": [
+            "A",
+            "H",
+            "S",
+            "V"
+          ],
+          "input_column_count": 17,
+          "used_column_count": 16,
+          "dropped_constant_columns": [
+            "activity_total_flows"
+          ]
+        },
+        "full_A_H_S_V_P_D": {
+          "auroc": NaN,
+          "auprc": 1.0,
+          "f1_at_0_5": 0.9965187763869343,
+          "best_f1": 1.0,
+          "best_threshold": 0.0006026848280354276,
+          "precision": 1.0,
+          "recall": 0.9930617065249483,
+          "families": [
+            "A",
+            "H",
+            "S",
+            "V",
+            "P",
+            "D"
+          ],
+          "input_column_count": 19,
+          "used_column_count": 18,
+          "dropped_constant_columns": [
+            "activity_total_flows"
+          ]
+        }
+      }
+    },
+    "900": {
+      "config": {
+        "scale_seconds": 900,
+        "classifier": "logistic_regression",
+        "split_strategy": "chronological_60_40_by_window_start_order"
+      },
+      "ablations": {
+        "H_only": {
+          "auroc": NaN,
+          "auprc": 1.0,
+          "f1_at_0_5": 0.9775865972379443,
+          "best_f1": 1.0,
+          "best_threshold": 2.1413623866242003e-06,
+          "precision": 1.0,
+          "recall": 0.9561558901682905,
+          "families": [
+            "H"
+          ],
+          "input_column_count": 5,
+          "used_column_count": 5,
+          "dropped_constant_columns": []
+        },
+        "A_plus_H": {
+          "auroc": NaN,
+          "auprc": 1.0,
+          "f1_at_0_5": 0.997558268590455,
+          "best_f1": 1.0,
+          "best_threshold": 0.003988082972387008,
+          "precision": 1.0,
+          "recall": 0.9951284322409212,
+          "families": [
+            "A",
+            "H"
+          ],
+          "input_column_count": 11,
+          "used_column_count": 10,
+          "dropped_constant_columns": [
+            "activity_total_flows"
+          ]
+        },
+        "A_H_V": {
+          "auroc": NaN,
+          "auprc": 1.0,
+          "f1_at_0_5": 0.9977807367953839,
+          "best_f1": 1.0,
+          "best_threshold": 0.004094972003275703,
+          "precision": 1.0,
+          "recall": 0.995571302037201,
+          "families": [
+            "A",
+            "H",
+            "V"
+          ],
+          "input_column_count": 13,
+          "used_column_count": 12,
+          "dropped_constant_columns": [
+            "activity_total_flows"
+          ]
+        },
+        "A_H_S_V": {
+          "auroc": NaN,
+          "auprc": 1.0,
+          "f1_at_0_5": 0.998669623059867,
+          "best_f1": 1.0,
+          "best_threshold": 0.01517296542309904,
+          "precision": 1.0,
+          "recall": 0.9973427812223207,
+          "families": [
+            "A",
+            "H",
+            "S",
+            "V"
+          ],
+          "input_column_count": 17,
+          "used_column_count": 16,
+          "dropped_constant_columns": [
+            "activity_total_flows"
+          ]
+        },
+        "full_A_H_S_V_P_D": {
+          "auroc": NaN,
+          "auprc": 1.0,
+          "f1_at_0_5": 0.998669623059867,
+          "best_f1": 1.0,
+          "best_threshold": 0.023571622450811826,
+          "precision": 1.0,
+          "recall": 0.9973427812223207,
+          "families": [
+            "A",
+            "H",
+            "S",
+            "V",
+            "P",
+            "D"
+          ],
+          "input_column_count": 19,
+          "used_column_count": 18,
+          "dropped_constant_columns": [
+            "activity_total_flows"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "scales": [
+    {
+      "scale_seconds": 30,
+      "train_benign_count": 72565,
+      "train_malicious_count": 29037,
+      "test_benign_count": 19999,
+      "test_malicious_count": 47736,
+      "viable": true,
+      "explanation": "Current chronological split remains class-viable at this scale."
+    },
+    {
+      "scale_seconds": 60,
+      "train_benign_count": 31329,
+      "train_malicious_count": 19472,
+      "test_benign_count": 2706,
+      "test_malicious_count": 31162,
+      "viable": true,
+      "explanation": "Current chronological split remains class-viable at this scale."
+    },
+    {
+      "scale_seconds": 300,
+      "train_benign_count": 6007,
+      "train_malicious_count": 4153,
+      "test_benign_count": 0,
+      "test_malicious_count": 6774,
+      "viable": false,
+      "explanation": "Current chronological split is test-degenerate: later windows are all malicious at this scale."
+    },
+    {
+      "scale_seconds": 900,
+      "train_benign_count": 1999,
+      "train_malicious_count": 1388,
+      "test_benign_count": 0,
+      "test_malicious_count": 2258,
+      "viable": false,
+      "explanation": "Current chronological split is test-degenerate: later windows are all malicious at this scale."
+    }
+  ],
+  "summary": {
+    "invalid_scales": [
+      300,
+      900
+    ],
+    "healthy_scales": [
+      30,
+      60
+    ],
+    "pathology_type": "chronological test-set degeneracy at larger scales",
+    "broader_issue": "train remains class-viable; failure is concentrated in the test region for 300s and 900s"
+  }
+}

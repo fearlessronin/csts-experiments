@@ -1,0 +1,15 @@
+{
+  "config": {
+    "scale_seconds": 900,
+    "max_points_plotted": 8000,
+    "feature_count": 19,
+    "records_used": 5645
+  },
+  "explained_variance_ratio": [
+    0.37055889768449274,
+    0.19629061335450293
+  ],
+  "center_distance": 3.9849721073531357,
+  "plotted_points": 5645,
+  "visual_assessment": "Some benign/malicious separation is visible in PCA space."
+}

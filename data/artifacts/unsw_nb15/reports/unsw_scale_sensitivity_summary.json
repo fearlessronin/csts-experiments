@@ -1,0 +1,55 @@
+{
+  "best_overall_macrostate_scale": 300,
+  "best_overall_baseline_scale": 300,
+  "scale_rows": [
+    {
+      "scale_seconds": 30,
+      "best_baseline_model": "one_class_svm",
+      "best_baseline_auprc": 0.8492474382683098,
+      "best_macro_stage": "full_A_H_S_V_P_D",
+      "best_macro_auprc": 0.8569436762640681,
+      "best_transition_method": "state_only",
+      "best_transition_auprc": 0.9034672902366752,
+      "macro_minus_baseline_auprc": 0.007696237995758248
+    },
+    {
+      "scale_seconds": 60,
+      "best_baseline_model": "one_class_svm",
+      "best_baseline_auprc": 0.9631290465977324,
+      "best_macro_stage": "full_A_H_S_V_P_D",
+      "best_macro_auprc": 0.9729823061576579,
+      "best_transition_method": "state_only",
+      "best_transition_auprc": 0.9901353340322717,
+      "macro_minus_baseline_auprc": 0.009853259559925553
+    },
+    {
+      "scale_seconds": 300,
+      "best_baseline_model": "entropy_threshold",
+      "best_baseline_auprc": 1.0,
+      "best_macro_stage": "H_only",
+      "best_macro_auprc": 1.0,
+      "best_transition_method": "state_only",
+      "best_transition_auprc": 1.0,
+      "macro_minus_baseline_auprc": 0.0
+    },
+    {
+      "scale_seconds": 900,
+      "best_baseline_model": "entropy_threshold",
+      "best_baseline_auprc": 1.0,
+      "best_macro_stage": "H_only",
+      "best_macro_auprc": 1.0,
+      "best_transition_method": "state_only",
+      "best_transition_auprc": 1.0,
+      "macro_minus_baseline_auprc": 0.0
+    }
+  ],
+  "scale_matters_materially": true,
+  "multiscale_claim_support": "partial",
+  "notes": [
+    "Macrostate features outperform entropy-only baselines at the informative scales.",
+    "Structure contributes consistently across scales.",
+    "Large scales inherit a degenerate all-malicious test slice under the current chronological split.",
+    "Transition scoring does not beat state-only in the first-pass implementation.",
+    "Current geometry reference is the 60s PCA summary with center distance 2.3862."
+  ]
+}

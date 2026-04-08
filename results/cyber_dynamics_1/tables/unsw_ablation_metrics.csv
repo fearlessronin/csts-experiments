@@ -1,0 +1,6 @@
+stage,auroc,auprc,f1_at_0_5,best_f1,best_threshold,precision,recall,families,input_column_count,used_column_count,dropped_constant_columns
+H_only,nan,1.0,0.9775865972379443,1.0,2.1413623866242003e-06,1.0,0.9561558901682905,['H'],5,5,[]
+A_plus_H,nan,1.0,0.997558268590455,1.0,0.003988082972387008,1.0,0.9951284322409212,"['A', 'H']",11,10,['activity_total_flows']
+A_H_V,nan,1.0,0.9977807367953839,1.0,0.004094972003275703,1.0,0.995571302037201,"['A', 'H', 'V']",13,12,['activity_total_flows']
+A_H_S_V,nan,1.0,0.998669623059867,1.0,0.01517296542309904,1.0,0.9973427812223207,"['A', 'H', 'S', 'V']",17,16,['activity_total_flows']
+full_A_H_S_V_P_D,nan,1.0,0.998669623059867,1.0,0.023571622450811826,1.0,0.9973427812223207,"['A', 'H', 'S', 'V', 'P', 'D']",19,18,['activity_total_flows']

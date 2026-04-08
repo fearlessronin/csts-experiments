@@ -1,0 +1,77 @@
+{
+  "best_overall_macrostate_scale": 900,
+  "best_overall_baseline_scale": 900,
+  "best_informative_macrostate_scale": 60,
+  "best_informative_baseline_scale": 60,
+  "informative_scales": [
+    30,
+    60
+  ],
+  "high_imbalance_scales": [
+    300,
+    900
+  ],
+  "scale_rows": [
+    {
+      "scale_seconds": 30,
+      "best_baseline_model": "one_class_svm",
+      "best_baseline_auprc": 0.8492474382683098,
+      "best_macro_stage": "full_A_H_S_V_P_D",
+      "best_macro_auprc": 0.8569436762640681,
+      "best_transition_method": "state_only",
+      "best_transition_auprc": 0.9034672902366752,
+      "macro_minus_baseline_auprc": 0.007696237995758248,
+      "test_benign_count": 19999,
+      "test_malicious_count": 47736,
+      "informative_scale": true
+    },
+    {
+      "scale_seconds": 60,
+      "best_baseline_model": "one_class_svm",
+      "best_baseline_auprc": 0.9631290465977324,
+      "best_macro_stage": "full_A_H_S_V_P_D",
+      "best_macro_auprc": 0.9729823061576579,
+      "best_transition_method": "state_only",
+      "best_transition_auprc": 0.9901353340322717,
+      "macro_minus_baseline_auprc": 0.009853259559925553,
+      "test_benign_count": 2706,
+      "test_malicious_count": 31162,
+      "informative_scale": true
+    },
+    {
+      "scale_seconds": 300,
+      "best_baseline_model": "isolation_forest",
+      "best_baseline_auprc": 0.9999811108654446,
+      "best_macro_stage": "full_A_H_S_V_P_D",
+      "best_macro_auprc": 0.9999940524082155,
+      "best_transition_method": "fused",
+      "best_transition_auprc": 0.9999952902421902,
+      "macro_minus_baseline_auprc": 1.2941542770872339e-05,
+      "test_benign_count": 90,
+      "test_malicious_count": 9684,
+      "informative_scale": false
+    },
+    {
+      "scale_seconds": 900,
+      "best_baseline_model": "one_class_svm",
+      "best_baseline_auprc": 0.9999971280041574,
+      "best_macro_stage": "full_A_H_S_V_P_D",
+      "best_macro_auprc": 0.9999999041790395,
+      "best_transition_method": "state_only",
+      "best_transition_auprc": 1.0,
+      "macro_minus_baseline_auprc": 2.7761748820909204e-06,
+      "test_benign_count": 164,
+      "test_malicious_count": 3230,
+      "informative_scale": false
+    }
+  ],
+  "scale_matters_materially": true,
+  "multiscale_claim_support": "partial",
+  "notes": [
+    "Macrostate features outperform entropy-only baselines at the informative scales.",
+    "Structure contributes consistently across scales.",
+    "Informative scales under the clean split policy are [30, 60]; larger scales remain viable but highly imbalanced rather than degenerate.",
+    "Transition scoring does not beat state-only in the first-pass implementation.",
+    "Current geometry reference is the 60s PCA summary with center distance 3.9850."
+  ]
+}

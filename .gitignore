@@ -1,24 +1,80 @@
-﻿# Local data outputs
+# Local environments and caches
 .venv/
 .env
-__pycache__/
+.pytest_cache/
+**/__pycache__/
 .ipynb_checkpoints/
 *.parquet
 *.feather
 *.arrow
 *.pkl
 *.joblib
+*.tmp
+Thumbs.db
+.DS_Store
+
+# LaTeX / manuscript build products
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
 
 # Keep tracked tiny examples if already committed; ignore new real data outputs
-artifacts/
-results/
+/artifacts/
 data/raw/*
 data/staging/*
 data/csts/*
 data/derived/*
 data/artifacts/*
+results/*
 !data/raw/.gitkeep
 !data/staging/.gitkeep
 !data/csts/.gitkeep
 !data/derived/.gitkeep
 !data/artifacts/.gitkeep
+
+# Lightweight reproducibility reports
+!data/artifacts/paper_figures/
+data/artifacts/paper_figures/*
+!data/artifacts/paper_figures/*.json
+!data/artifacts/paper_figures/*.md
+!data/artifacts/repo_hygiene/
+data/artifacts/repo_hygiene/*
+!data/artifacts/repo_hygiene/*.md
+!data/artifacts/unsw_nb15/
+data/artifacts/unsw_nb15/*
+!data/artifacts/unsw_nb15/reports/
+data/artifacts/unsw_nb15/reports/*
+!data/artifacts/unsw_nb15/reports/*.json
+!data/artifacts/unsw_nb15/reports/*.md
+!data/artifacts/cic_ids2017/
+data/artifacts/cic_ids2017/*
+!data/artifacts/cic_ids2017/reports/
+data/artifacts/cic_ids2017/reports/*
+!data/artifacts/cic_ids2017/reports/*.json
+!data/artifacts/cic_ids2017/reports/*.md
+
+# Keep machine-local source discovery out of the repo
+data/artifacts/cic_ids2017/reports/local_zip_inventory.json
+data/artifacts/cic_ids2017/reports/local_zip_inventory.md
+
+# Lightweight reproducibility result tables and plots
+!results/cyber_dynamics_1/
+results/cyber_dynamics_1/*
+!results/cyber_dynamics_1/tables/
+!results/cyber_dynamics_1/plots/
+results/cyber_dynamics_1/tables/*
+results/cyber_dynamics_1/plots/*
+!results/cyber_dynamics_1/tables/*.csv
+!results/cyber_dynamics_1/plots/*.png
+
+# Local junk not for repo
+experiments/external/
+experiments/metrics/
+experiments/_write_test.tmp
+data/perturb/_envB_backup_tmp/

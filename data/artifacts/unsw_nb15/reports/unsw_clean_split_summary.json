@@ -1,0 +1,73 @@
+{
+  "config": {
+    "split_mode": "blocked_chronological_viable",
+    "train_fraction": 0.6,
+    "min_benign_train": 100,
+    "min_malicious_train": 100,
+    "min_benign_test": 50,
+    "min_malicious_test": 50,
+    "fallback_policy_if_invalid": "viability_screened_cut_search"
+  },
+  "scales": [
+    {
+      "scale_seconds": 30,
+      "split_strategy": "blocked_chronological_viable_cut_search",
+      "train_start_order": 1,
+      "train_end_order": 1524016,
+      "test_start_order": 1524031,
+      "test_end_order": 2540041,
+      "train_benign_count": 72565,
+      "train_malicious_count": 29037,
+      "test_benign_count": 19999,
+      "test_malicious_count": 47736,
+      "viable": true,
+      "train_count": 101602,
+      "test_count": 67735
+    },
+    {
+      "scale_seconds": 60,
+      "split_strategy": "blocked_chronological_viable_cut_search",
+      "train_start_order": 1,
+      "train_end_order": 1524001,
+      "test_start_order": 1524031,
+      "test_end_order": 2540041,
+      "train_benign_count": 31329,
+      "train_malicious_count": 19472,
+      "test_benign_count": 2706,
+      "test_malicious_count": 31162,
+      "viable": true,
+      "train_count": 50801,
+      "test_count": 33868
+    },
+    {
+      "scale_seconds": 300,
+      "split_strategy": "blocked_chronological_viable_cut_search",
+      "train_start_order": 1,
+      "train_end_order": 1073851,
+      "test_start_order": 1074001,
+      "test_end_order": 2539951,
+      "train_benign_count": 5917,
+      "train_malicious_count": 1243,
+      "test_benign_count": 90,
+      "test_malicious_count": 9684,
+      "viable": true,
+      "train_count": 7160,
+      "test_count": 9774
+    },
+    {
+      "scale_seconds": 900,
+      "split_strategy": "blocked_chronological_viable_cut_search",
+      "train_start_order": 1,
+      "train_end_order": 1012501,
+      "test_start_order": 1012951,
+      "test_end_order": 2539801,
+      "train_benign_count": 1835,
+      "train_malicious_count": 416,
+      "test_benign_count": 164,
+      "test_malicious_count": 3230,
+      "viable": true,
+      "train_count": 2251,
+      "test_count": 3394
+    }
+  ]
+}

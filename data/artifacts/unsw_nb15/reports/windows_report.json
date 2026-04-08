@@ -1,0 +1,27 @@
+{
+  "window_counts_by_scale": {
+    "30": 169337,
+    "60": 84669,
+    "300": 16934,
+    "900": 5645
+  },
+  "label_distribution_by_scale": {
+    "30": {
+      "benign": 92564,
+      "malicious": 76773
+    },
+    "60": {
+      "benign": 34035,
+      "malicious": 50634
+    },
+    "300": {
+      "benign": 6007,
+      "malicious": 10927
+    },
+    "900": {
+      "benign": 1999,
+      "malicious": 3646
+    }
+  },
+  "output_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\windows\\windows.parquet"
+}

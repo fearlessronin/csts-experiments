@@ -1,0 +1,64 @@
+{
+  "dataset": "cic_ids2017",
+  "biggest_runtime_bottlenecks": [
+    {
+      "step": "thin_csts_build",
+      "observed_runtime_seconds": 921.9,
+      "note": "Large one-time cost from full normalized-to-CSTS flow materialization."
+    },
+    {
+      "step": "generic_window_builder",
+      "observed_runtime_issue": "timed_out_under_20_min_wrapper",
+      "note": "Generic event->window path is too heavy for full CIC and should not be reused."
+    },
+    {
+      "step": "generic_macrostate_builder",
+      "observed_runtime_issue": "timed_out_under_20_min_wrapper",
+      "note": "Generic macrostate path is too slow for CIC and should be avoided."
+    },
+    {
+      "step": "cic_first_pass_60s_runner",
+      "observed_runtime_seconds": 131.6,
+      "note": "Acceptable for a focused single-scale experiment pass."
+    },
+    {
+      "step": "cic_60s_deviation_sidecar_patch",
+      "observed_runtime_seconds": 2.72,
+      "note": "Fast and reusable; this is the preferred deviation path for first-pass CIC work."
+    }
+  ],
+  "artifact_sizes_bytes": {
+    "normalized_full": 418084697,
+    "windows": 35844411,
+    "macrostates": 14250309,
+    "macro_patch_60s": 2354424,
+    "transition_pairs": 6193695
+  },
+  "reusable_artifacts": [
+    "data/staging/cic_ids2017/normalized/normalized_full.parquet",
+    "data/derived/cic_ids2017/windows/windows.parquet",
+    "data/derived/cic_ids2017/macrostates/macrostates.parquet",
+    "data/derived/cic_ids2017/macrostates/macrostates_60s_deviation_patch.parquet",
+    "data/derived/cic_ids2017/transition_pairs/transition_pairs.parquet"
+  ],
+  "do_not_recompute_by_default": [
+    "zip extraction",
+    "normalization",
+    "thin CSTS build",
+    "all-scale windows",
+    "all-scale macrostates"
+  ],
+  "recommended_caching_strategy": [
+    "Keep the 60s deviation sidecar as a reusable patch artifact.",
+    "Reuse the existing CIC windows and macrostates instead of rewriting full derived artifacts.",
+    "Pre-materialize deterministic split manifests for 60s-only runs.",
+    "Column-prune parquet reads aggressively for experiment scripts.",
+    "Avoid service-distribution JSON parsing in inner loops when a scalar deviation approximation is sufficient."
+  ],
+  "recommendations_for_next_pass": [
+    "Patch 60s only first, then expand cautiously to additional scales if results justify it.",
+    "Use CIC-specific fast wrappers for windows and macrostates instead of the generic full-dataset path.",
+    "Treat transition scoring as optional until the state-only 60s regime is stable and worth extending.",
+    "If all-scale CIC experiments are attempted later, reuse the sidecar deviation approach per scale rather than recomputing full macrostate artifacts."
+  ]
+}

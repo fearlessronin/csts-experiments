@@ -1,0 +1,64 @@
+{
+  "per_scale": {
+    "30": {
+      "config": {
+        "scale_seconds": 30,
+        "max_points_plotted": 8000,
+        "feature_count": 19,
+        "records_used": 169337
+      },
+      "explained_variance_ratio": [
+        0.43188031331976723,
+        0.1041770086017271
+      ],
+      "center_distance": 0.6628391879928648,
+      "plotted_points": 8000,
+      "visual_assessment": "Some benign/malicious separation is visible in PCA space."
+    },
+    "60": {
+      "config": {
+        "scale_seconds": 60,
+        "max_points_plotted": 8000,
+        "feature_count": 19,
+        "records_used": 84669
+      },
+      "explained_variance_ratio": [
+        0.33519198138670003,
+        0.16563390807302902
+      ],
+      "center_distance": 2.386163120192301,
+      "plotted_points": 8000,
+      "visual_assessment": "Some benign/malicious separation is visible in PCA space."
+    },
+    "300": {
+      "config": {
+        "scale_seconds": 300,
+        "max_points_plotted": 8000,
+        "feature_count": 19,
+        "records_used": 16934
+      },
+      "explained_variance_ratio": [
+        0.3724467322559057,
+        0.18258002860425737
+      ],
+      "center_distance": 4.021469834668249,
+      "plotted_points": 8000,
+      "visual_assessment": "Some benign/malicious separation is visible in PCA space."
+    },
+    "900": {
+      "config": {
+        "scale_seconds": 900,
+        "max_points_plotted": 8000,
+        "feature_count": 19,
+        "records_used": 5645
+      },
+      "explained_variance_ratio": [
+        0.37055889768449274,
+        0.19629061335450293
+      ],
+      "center_distance": 3.9849721073531357,
+      "plotted_points": 5645,
+      "visual_assessment": "Some benign/malicious separation is visible in PCA space."
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "config": {
+    "reference_scale_seconds": 60,
+    "per_scale_best_macro_stage": {
+      "30": "full_A_H_S_V_P_D",
+      "60": "full_A_H_S_V_P_D",
+      "300": "A_H_S_V",
+      "900": "A_H_S_V"
+    },
+    "fusion_scales": [
+      30,
+      60,
+      300,
+      900
+    ],
+    "fusion_target": "60s_test_windows"
+  },
+  "best_single_scale_baseline": {
+    "scale_seconds": 900,
+    "model": "one_class_svm",
+    "auprc": 1.0
+  },
+  "best_single_scale_macrostate": {
+    "scale_seconds": 900,
+    "stage": "full_A_H_S_V_P_D",
+    "auprc": 1.0
+  },
+  "fusion_results": {
+    "score_max_fusion": {
+      "auroc": 0.45626198081854674,
+      "auprc": 0.915910179164989,
+      "f1_at_0_5": 0.9584904498791805,
+      "best_f1": 0.9586532691153615,
+      "best_threshold": 0.30444763365369404,
+      "precision": 0.9209428884090977,
+      "recall": 0.9992298312046723
+    },
+    "score_mean_fusion": {
+      "auroc": 0.6939596063638636,
+      "auprc": 0.959416843627647,
+      "f1_at_0_5": 0.9564895161041287,
+      "best_f1": 0.9586865873736363,
+      "best_threshold": 0.13923535293334346,
+      "precision": 0.9217355076776574,
+      "recall": 0.9939670111032668
+    },
+    "stacked_logreg_fusion": {
+      "auroc": 0.7420732644175517,
+      "auprc": 0.9663283779036475,
+      "f1_at_0_5": 0.9575241970285433,
+      "best_f1": 0.958700067704807,
+      "best_threshold": 0.0027421319564489926,
+      "precision": 0.9211790522507561,
+      "recall": 0.9968551440857455
+    }
+  }
+}

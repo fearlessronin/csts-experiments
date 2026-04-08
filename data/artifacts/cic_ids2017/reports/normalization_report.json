@@ -1,0 +1,510 @@
+{
+  "total_row_count": 3119345,
+  "detected_csv_files_used": [
+    "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+    "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+    "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+    "Monday-WorkingHours.pcap_ISCX.csv",
+    "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+    "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+    "Tuesday-WorkingHours.pcap_ISCX.csv",
+    "Wednesday-workingHours.pcap_ISCX.csv"
+  ],
+  "selected_input_family": "generated_labelled_flows",
+  "label_distribution": {
+    "BENIGN": 2273097,
+    "DDoS": 128027,
+    "PortScan": 158930,
+    "Bot": 1966,
+    "Infiltration": 36,
+    "Web Attack \u0096 Brute Force": 1507,
+    "Web Attack \u0096 XSS": 652,
+    "Web Attack \u0096 Sql Injection": 21,
+    "FTP-Patator": 7938,
+    "SSH-Patator": 5897,
+    "DoS slowloris": 5796,
+    "DoS Slowhttptest": 5499,
+    "DoS Hulk": 231073,
+    "DoS GoldenEye": 10293,
+    "Heartbleed": 11
+  },
+  "timestamp_handling_decision": "native_timestamp_preserved",
+  "native_timestamp_row_count": 2830743,
+  "pseudo_timestamp_row_count": 288602,
+  "null_missingness_summary": {
+    "ack_flag_count": 288602,
+    "act_data_pkt_fwd": 288602,
+    "active_max": 288602,
+    "active_mean": 288602,
+    "active_min": 288602,
+    "active_std": 288602,
+    "attack_category": 2561699,
+    "average_packet_size": 288602,
+    "avg_bwd_segment_size": 288602,
+    "avg_fwd_segment_size": 288602,
+    "binary_label": 288602,
+    "bwd_avg_bulk_rate": 288602,
+    "bwd_avg_bytes_bulk": 288602,
+    "bwd_avg_packets_bulk": 288602,
+    "bwd_header_length": 288602,
+    "bwd_iat_max": 288602,
+    "bwd_iat_mean": 288602,
+    "bwd_iat_min": 288602,
+    "bwd_iat_std": 288602,
+    "bwd_iat_total": 288602,
+    "bwd_packet_length_max": 288602,
+    "bwd_packet_length_mean": 288602,
+    "bwd_packet_length_min": 288602,
+    "bwd_packet_length_std": 288602,
+    "bwd_packets_s": 288602,
+    "bwd_psh_flags": 288602,
+    "bwd_urg_flags": 288602,
+    "cwe_flag_count": 288602,
+    "dataset_name": 0,
+    "destination_ip": 288602,
+    "destination_port": 288602,
+    "down_up_ratio": 288602,
+    "ece_flag_count": 288602,
+    "event_order": 0,
+    "event_time": 0,
+    "fin_flag_count": 288602,
+    "flow_bytes_s": 291469,
+    "flow_duration": 288602,
+    "flow_iat_max": 288602,
+    "flow_iat_mean": 288602,
+    "flow_iat_min": 288602,
+    "flow_iat_std": 288602,
+    "flow_id": 288602,
+    "flow_packets_s": 291469,
+    "fwd_avg_bulk_rate": 288602,
+    "fwd_avg_bytes_bulk": 288602,
+    "fwd_avg_packets_bulk": 288602,
+    "fwd_header_length": 288602,
+    "fwd_header_length_2": 288602,
+    "fwd_iat_max": 288602,
+    "fwd_iat_mean": 288602,
+    "fwd_iat_min": 288602,
+    "fwd_iat_std": 288602,
+    "fwd_iat_total": 288602,
+    "fwd_packet_length_max": 288602,
+    "fwd_packet_length_mean": 288602,
+    "fwd_packet_length_min": 288602,
+    "fwd_packet_length_std": 288602,
+    "fwd_packets_s": 288602,
+    "fwd_psh_flags": 288602,
+    "fwd_urg_flags": 288602,
+    "idle_max": 288602,
+    "idle_mean": 288602,
+    "idle_min": 288602,
+    "idle_std": 288602,
+    "init_win_bytes_backward": 288602,
+    "init_win_bytes_forward": 288602,
+    "label": 288602,
+    "max_packet_length": 288602,
+    "min_packet_length": 288602,
+    "min_seg_size_forward": 288602,
+    "packet_length_mean": 288602,
+    "packet_length_std": 288602,
+    "packet_length_variance": 288602,
+    "protocol": 288602,
+    "psh_flag_count": 288602,
+    "row_id": 0,
+    "rst_flag_count": 288602,
+    "source_file": 0,
+    "source_ip": 288602,
+    "source_port": 288602,
+    "subflow_bwd_bytes": 288602,
+    "subflow_bwd_packets": 288602,
+    "subflow_fwd_bytes": 288602,
+    "subflow_fwd_packets": 288602,
+    "syn_flag_count": 288602,
+    "time_source": 0,
+    "timestamp": 288602,
+    "total_backward_packets": 288602,
+    "total_fwd_packets": 288602,
+    "total_length_of_bwd_packets": 288602,
+    "total_length_of_fwd_packets": 288602,
+    "urg_flag_count": 288602
+  },
+  "dtype_summary": {
+    "ack_flag_count": {
+      "double": 3119345
+    },
+    "act_data_pkt_fwd": {
+      "double": 3119345
+    },
+    "active_max": {
+      "double": 3119345
+    },
+    "active_mean": {
+      "double": 3119345
+    },
+    "active_min": {
+      "double": 3119345
+    },
+    "active_std": {
+      "double": 3119345
+    },
+    "attack_category": {
+      "string": 3119345
+    },
+    "average_packet_size": {
+      "double": 3119345
+    },
+    "avg_bwd_segment_size": {
+      "double": 3119345
+    },
+    "avg_fwd_segment_size": {
+      "double": 3119345
+    },
+    "binary_label": {
+      "int64": 3119345
+    },
+    "bwd_avg_bulk_rate": {
+      "double": 3119345
+    },
+    "bwd_avg_bytes_bulk": {
+      "double": 3119345
+    },
+    "bwd_avg_packets_bulk": {
+      "double": 3119345
+    },
+    "bwd_header_length": {
+      "double": 3119345
+    },
+    "bwd_iat_max": {
+      "double": 3119345
+    },
+    "bwd_iat_mean": {
+      "double": 3119345
+    },
+    "bwd_iat_min": {
+      "double": 3119345
+    },
+    "bwd_iat_std": {
+      "double": 3119345
+    },
+    "bwd_iat_total": {
+      "double": 3119345
+    },
+    "bwd_packet_length_max": {
+      "double": 3119345
+    },
+    "bwd_packet_length_mean": {
+      "double": 3119345
+    },
+    "bwd_packet_length_min": {
+      "double": 3119345
+    },
+    "bwd_packet_length_std": {
+      "double": 3119345
+    },
+    "bwd_packets_s": {
+      "double": 3119345
+    },
+    "bwd_psh_flags": {
+      "double": 3119345
+    },
+    "bwd_urg_flags": {
+      "double": 3119345
+    },
+    "cwe_flag_count": {
+      "double": 3119345
+    },
+    "dataset_name": {
+      "string": 3119345
+    },
+    "destination_ip": {
+      "string": 3119345
+    },
+    "destination_port": {
+      "double": 3119345
+    },
+    "down_up_ratio": {
+      "double": 3119345
+    },
+    "ece_flag_count": {
+      "double": 3119345
+    },
+    "event_order": {
+      "int64": 3119345
+    },
+    "event_time": {
+      "string": 3119345
+    },
+    "fin_flag_count": {
+      "double": 3119345
+    },
+    "flow_bytes_s": {
+      "double": 3119345
+    },
+    "flow_duration": {
+      "double": 3119345
+    },
+    "flow_iat_max": {
+      "double": 3119345
+    },
+    "flow_iat_mean": {
+      "double": 3119345
+    },
+    "flow_iat_min": {
+      "double": 3119345
+    },
+    "flow_iat_std": {
+      "double": 3119345
+    },
+    "flow_id": {
+      "string": 3119345
+    },
+    "flow_packets_s": {
+      "double": 3119345
+    },
+    "fwd_avg_bulk_rate": {
+      "double": 3119345
+    },
+    "fwd_avg_bytes_bulk": {
+      "double": 3119345
+    },
+    "fwd_avg_packets_bulk": {
+      "double": 3119345
+    },
+    "fwd_header_length": {
+      "double": 3119345
+    },
+    "fwd_header_length_2": {
+      "double": 3119345
+    },
+    "fwd_iat_max": {
+      "double": 3119345
+    },
+    "fwd_iat_mean": {
+      "double": 3119345
+    },
+    "fwd_iat_min": {
+      "double": 3119345
+    },
+    "fwd_iat_std": {
+      "double": 3119345
+    },
+    "fwd_iat_total": {
+      "double": 3119345
+    },
+    "fwd_packet_length_max": {
+      "double": 3119345
+    },
+    "fwd_packet_length_mean": {
+      "double": 3119345
+    },
+    "fwd_packet_length_min": {
+      "double": 3119345
+    },
+    "fwd_packet_length_std": {
+      "double": 3119345
+    },
+    "fwd_packets_s": {
+      "double": 3119345
+    },
+    "fwd_psh_flags": {
+      "double": 3119345
+    },
+    "fwd_urg_flags": {
+      "double": 3119345
+    },
+    "idle_max": {
+      "double": 3119345
+    },
+    "idle_mean": {
+      "double": 3119345
+    },
+    "idle_min": {
+      "double": 3119345
+    },
+    "idle_std": {
+      "double": 3119345
+    },
+    "init_win_bytes_backward": {
+      "double": 3119345
+    },
+    "init_win_bytes_forward": {
+      "double": 3119345
+    },
+    "label": {
+      "string": 3119345
+    },
+    "max_packet_length": {
+      "double": 3119345
+    },
+    "min_packet_length": {
+      "double": 3119345
+    },
+    "min_seg_size_forward": {
+      "double": 3119345
+    },
+    "packet_length_mean": {
+      "double": 3119345
+    },
+    "packet_length_std": {
+      "double": 3119345
+    },
+    "packet_length_variance": {
+      "double": 3119345
+    },
+    "protocol": {
+      "double": 3119345
+    },
+    "psh_flag_count": {
+      "double": 3119345
+    },
+    "row_id": {
+      "string": 3119345
+    },
+    "rst_flag_count": {
+      "double": 3119345
+    },
+    "source_file": {
+      "string": 3119345
+    },
+    "source_ip": {
+      "string": 3119345
+    },
+    "source_port": {
+      "double": 3119345
+    },
+    "subflow_bwd_bytes": {
+      "double": 3119345
+    },
+    "subflow_bwd_packets": {
+      "double": 3119345
+    },
+    "subflow_fwd_bytes": {
+      "double": 3119345
+    },
+    "subflow_fwd_packets": {
+      "double": 3119345
+    },
+    "syn_flag_count": {
+      "double": 3119345
+    },
+    "time_source": {
+      "string": 3119345
+    },
+    "timestamp": {
+      "string": 3119345
+    },
+    "total_backward_packets": {
+      "double": 3119345
+    },
+    "total_fwd_packets": {
+      "double": 3119345
+    },
+    "total_length_of_bwd_packets": {
+      "double": 3119345
+    },
+    "total_length_of_fwd_packets": {
+      "double": 3119345
+    },
+    "urg_flag_count": {
+      "double": 3119345
+    }
+  },
+  "normalization_warnings": [],
+  "column_inventory": [
+    "ack_flag_count",
+    "act_data_pkt_fwd",
+    "active_max",
+    "active_mean",
+    "active_min",
+    "active_std",
+    "attack_category",
+    "average_packet_size",
+    "avg_bwd_segment_size",
+    "avg_fwd_segment_size",
+    "binary_label",
+    "bwd_avg_bulk_rate",
+    "bwd_avg_bytes_bulk",
+    "bwd_avg_packets_bulk",
+    "bwd_header_length",
+    "bwd_iat_max",
+    "bwd_iat_mean",
+    "bwd_iat_min",
+    "bwd_iat_std",
+    "bwd_iat_total",
+    "bwd_packet_length_max",
+    "bwd_packet_length_mean",
+    "bwd_packet_length_min",
+    "bwd_packet_length_std",
+    "bwd_packets_s",
+    "bwd_psh_flags",
+    "bwd_urg_flags",
+    "cwe_flag_count",
+    "dataset_name",
+    "destination_ip",
+    "destination_port",
+    "down_up_ratio",
+    "ece_flag_count",
+    "event_order",
+    "event_time",
+    "fin_flag_count",
+    "flow_bytes_s",
+    "flow_duration",
+    "flow_iat_max",
+    "flow_iat_mean",
+    "flow_iat_min",
+    "flow_iat_std",
+    "flow_id",
+    "flow_packets_s",
+    "fwd_avg_bulk_rate",
+    "fwd_avg_bytes_bulk",
+    "fwd_avg_packets_bulk",
+    "fwd_header_length",
+    "fwd_header_length_2",
+    "fwd_iat_max",
+    "fwd_iat_mean",
+    "fwd_iat_min",
+    "fwd_iat_std",
+    "fwd_iat_total",
+    "fwd_packet_length_max",
+    "fwd_packet_length_mean",
+    "fwd_packet_length_min",
+    "fwd_packet_length_std",
+    "fwd_packets_s",
+    "fwd_psh_flags",
+    "fwd_urg_flags",
+    "idle_max",
+    "idle_mean",
+    "idle_min",
+    "idle_std",
+    "init_win_bytes_backward",
+    "init_win_bytes_forward",
+    "label",
+    "max_packet_length",
+    "min_packet_length",
+    "min_seg_size_forward",
+    "packet_length_mean",
+    "packet_length_std",
+    "packet_length_variance",
+    "protocol",
+    "psh_flag_count",
+    "row_id",
+    "rst_flag_count",
+    "source_file",
+    "source_ip",
+    "source_port",
+    "subflow_bwd_bytes",
+    "subflow_bwd_packets",
+    "subflow_fwd_bytes",
+    "subflow_fwd_packets",
+    "syn_flag_count",
+    "time_source",
+    "timestamp",
+    "total_backward_packets",
+    "total_fwd_packets",
+    "total_length_of_bwd_packets",
+    "total_length_of_fwd_packets",
+    "urg_flag_count"
+  ],
+  "notes": [
+    "GeneratedLabelledFlows was preferred for normalization because it preserves endpoint identity and timestamps needed for thin CSTS mapping.",
+    "MachineLearningCSV remains available in extracted staging but was not the primary normalized source for this first pass."
+  ]
+}

@@ -1,0 +1,3 @@
+scale_seconds,best_baseline_model,best_baseline_auprc,best_ablation_stage,best_ablation_auprc,macrostate_advantage_over_entropy,runtime_seconds
+30,entropy_vector_logreg,0.7387352165498753,A_H_V,0.7797268142520469,0.040991597702171645,302.46063649997814
+60,entropy_vector_logreg,0.7672360327217712,full_A_H_S_V_P_D,0.79172573013282,0.024489697411048783,

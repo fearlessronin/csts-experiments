@@ -1,0 +1,30 @@
+{
+  "dataset": "cic_ids2017",
+  "scale_seconds": 30,
+  "runtime_summary": {
+    "deviation_patch_runtime_seconds": 4.437948600039817,
+    "experiment_pass_runtime_seconds": 302.46063649997814,
+    "dominant_step": "30s first-pass experiment runner"
+  },
+  "artifacts_reused": [
+    "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\staging\\cic_ids2017\\normalized\\normalized_full.parquet",
+    "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\cic_ids2017\\windows\\windows.parquet",
+    "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\cic_ids2017\\macrostates\\macrostates.parquet",
+    "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\artifacts\\cic_ids2017\\reports\\cic_first_pass_60s_metrics.json"
+  ],
+  "steps_to_avoid_recomputing": [
+    "zip extraction",
+    "normalization",
+    "thin CSTS build",
+    "full all-scale window generation",
+    "full macrostate recomputation"
+  ],
+  "recommendations": [
+    "Keep reusing sidecar deviation patches instead of rebuilding full macrostate artifacts.",
+    "Keep pre-materialized split manifests or stable split configs for each scale.",
+    "Column-prune parquet reads and stay scale-specific.",
+    "Stop at 30s and 60s for now rather than jumping to an all-scale sweep.",
+    "If we continue, add one next scale or cheap 60s transition scoring, not both at once."
+  ],
+  "next_step_recommendation": "Stop at 30s+60s for now and add one larger scale next only if we want broader scale sensitivity evidence."
+}

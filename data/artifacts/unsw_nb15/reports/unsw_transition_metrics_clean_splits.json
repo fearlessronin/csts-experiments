@@ -1,0 +1,125 @@
+{
+  "config": {
+    "scales": [
+      30,
+      60,
+      300,
+      900
+    ],
+    "split_strategy": "blocked_chronological_viable"
+  },
+  "per_scale": {
+    "30": {
+      "config": {
+        "scale_seconds": 30,
+        "split_strategy": "blocked_chronological_viable",
+        "pair_count": 169336,
+        "feature_count": 19
+      },
+      "scores": {
+        "state_only": {
+          "auroc": 0.6433758826035227,
+          "auprc": 0.9034672902366752,
+          "best_f1": 0.9160405514614689,
+          "best_threshold": 0.0018879721276378089
+        },
+        "transition_only": {
+          "auroc": 0.5111871338517866,
+          "auprc": 0.860710814541162,
+          "best_f1": 0.9160405514614689,
+          "best_threshold": 0.33105962169822994
+        },
+        "fused": {
+          "auroc": 0.6432582015233589,
+          "auprc": 0.9024120894918923,
+          "best_f1": 0.9160405514614689,
+          "best_threshold": 0.1766257026665861
+        }
+      }
+    },
+    "60": {
+      "config": {
+        "scale_seconds": 60,
+        "split_strategy": "blocked_chronological_viable",
+        "pair_count": 84668,
+        "feature_count": 19
+      },
+      "scores": {
+        "state_only": {
+          "auroc": 0.6389074641694211,
+          "auprc": 0.9901353340322717,
+          "best_f1": 0.9916486788239672,
+          "best_threshold": 9.411674075935235e-06
+        },
+        "transition_only": {
+          "auroc": 0.503125651082537,
+          "auprc": 0.9850257004455059,
+          "best_f1": 0.9916486788239672,
+          "best_threshold": 0.3961469478059012
+        },
+        "fused": {
+          "auroc": 0.6332806660577364,
+          "auprc": 0.9894646349716032,
+          "best_f1": 0.9916486788239672,
+          "best_threshold": 0.20078390166914825
+        }
+      }
+    },
+    "300": {
+      "config": {
+        "scale_seconds": 300,
+        "split_strategy": "blocked_chronological_viable",
+        "pair_count": 16933,
+        "feature_count": 19
+      },
+      "scores": {
+        "state_only": {
+          "auroc": 0.9994415557599533,
+          "auprc": 0.9999949460349294,
+          "best_f1": 0.9990189497599007,
+          "best_threshold": 0.00745624849591673
+        },
+        "transition_only": {
+          "auroc": 0.4966422953466109,
+          "auprc": 0.9921417533686167,
+          "best_f1": 0.9954779033915724,
+          "best_threshold": 0.11050326229459422
+        },
+        "fused": {
+          "auroc": 0.9994790982298725,
+          "auprc": 0.9999952902421902,
+          "best_f1": 0.9991736390868713,
+          "best_threshold": 0.09303947505180621
+        }
+      }
+    },
+    "900": {
+      "config": {
+        "scale_seconds": 900,
+        "split_strategy": "blocked_chronological_viable",
+        "pair_count": 5644,
+        "feature_count": 19
+      },
+      "scores": {
+        "state_only": {
+          "auroc": 1.0,
+          "auprc": 1.0,
+          "best_f1": 1.0,
+          "best_threshold": 0.01200744853697035
+        },
+        "transition_only": {
+          "auroc": 0.49425820053562275,
+          "auprc": 0.9614942568686226,
+          "best_f1": 0.9753887966178469,
+          "best_threshold": 0.06522486958055744
+        },
+        "fused": {
+          "auroc": 0.9999905031434595,
+          "auprc": 0.9999995214875994,
+          "best_f1": 0.9998451772720236,
+          "best_threshold": 0.10765830009134035
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "window_counts_by_scale": {
+    "30": 188719,
+    "60": 94361,
+    "300": 18874,
+    "900": 6293
+  },
+  "label_distribution_by_scale": {
+    "30": {
+      "benign": 128593,
+      "malicious": 60126
+    },
+    "60": {
+      "benign": 60393,
+      "malicious": 33968
+    },
+    "300": {
+      "benign": 10887,
+      "malicious": 7987
+    },
+    "900": {
+      "benign": 3409,
+      "malicious": 2884
+    }
+  },
+  "macrostate_feature_inventory": [
+    "activity_total_dst_bytes",
+    "activity_total_flows",
+    "activity_total_src_bytes",
+    "activity_unique_dst_count",
+    "activity_unique_service_count",
+    "activity_unique_src_count",
+    "deviation_js_to_benign_baseline",
+    "disorder_shannon_byte_bin",
+    "disorder_shannon_dst",
+    "disorder_shannon_protocol",
+    "disorder_shannon_service",
+    "disorder_shannon_src",
+    "persistence_recurring_src_dst_ratio",
+    "structure_dst_degree_concentration",
+    "structure_graph_density",
+    "structure_repeated_pair_ratio",
+    "structure_src_degree_concentration",
+    "volatility_subwindow_byte_variance",
+    "volatility_subwindow_flow_burstiness"
+  ],
+  "transition_pair_counts": {
+    "30": 188718,
+    "60": 94360,
+    "300": 18873,
+    "900": 6292
+  },
+  "output_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\cic_ids2017\\transition_pairs\\transition_pairs.parquet"
+}

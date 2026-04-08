@@ -1,0 +1,97 @@
+{
+  "figures": [
+    {
+      "target_filename": "results/cyber_dynamics_1/plots/unsw_ablation_by_scale_clean_splits.png",
+      "source_files": [
+        "data/artifacts/unsw_nb15/reports/unsw_ablation_metrics_clean_splits.json"
+      ],
+      "chart_type": "grouped_bar",
+      "x_axis": "Ablation stage",
+      "y_axis": "AUPRC",
+      "legend_series": [
+        "30s",
+        "60s",
+        "300s",
+        "900s"
+      ],
+      "special_labeling_needs": [
+        "Map stage names to H, A+H, A+H+V, A+H+S+V, Full",
+        "Keep labels readable at IEEE column width"
+      ]
+    },
+    {
+      "target_filename": "results/cyber_dynamics_1/plots/unsw_scale_sensitivity_clean_splits.png",
+      "source_files": [
+        "data/artifacts/unsw_nb15/reports/unsw_scale_sensitivity_summary_clean_splits.json"
+      ],
+      "chart_type": "grouped_bar",
+      "x_axis": "Window scale",
+      "y_axis": "AUPRC",
+      "legend_series": [
+        "Best baseline",
+        "Best macrostate"
+      ],
+      "special_labeling_needs": [
+        "Show 30s, 60s, 300s, 900s explicitly",
+        "Keep larger-scale caveat in caption, not inside the plot body"
+      ]
+    },
+    {
+      "target_filename": "results/cyber_dynamics_1/plots/unsw_multiscale_fusion_comparison_clean_splits.png",
+      "source_files": [
+        "data/artifacts/unsw_nb15/reports/unsw_multiscale_fusion_metrics_clean_splits.json",
+        "data/artifacts/unsw_nb15/reports/unsw_scale_sensitivity_summary_clean_splits.json"
+      ],
+      "chart_type": "bar",
+      "x_axis": "Method",
+      "y_axis": "AUPRC",
+      "legend_series": [],
+      "special_labeling_needs": [
+        "Include Best baseline and Best single-scale macrostate as explicit comparison bars",
+        "Use short method names: Max fusion, Mean fusion, Stacked fusion"
+      ]
+    },
+    {
+      "target_filename": "results/cyber_dynamics_1/plots/unsw_macrostate_pca_60s.png",
+      "source_files": [
+        "data/derived/unsw_nb15/macrostates/macrostates.parquet"
+      ],
+      "chart_type": "scatter",
+      "x_axis": "PC1",
+      "y_axis": "PC2",
+      "legend_series": [
+        "Benign",
+        "Malicious"
+      ],
+      "special_labeling_needs": [
+        "Filter to 60s rows",
+        "Use explained variance in axis labels if computed cheaply"
+      ]
+    },
+    {
+      "target_filename": "results/cyber_dynamics_1/plots/cic_30s_vs_60s_comparison.png",
+      "source_files": [
+        "data/artifacts/cic_ids2017/reports/cic_first_pass_30s_metrics.json",
+        "data/artifacts/cic_ids2017/reports/cic_first_pass_60s_metrics.json",
+        "data/artifacts/cic_ids2017/reports/cic_30s_vs_60s_summary.json"
+      ],
+      "chart_type": "grouped_bar",
+      "x_axis": "Window scale",
+      "y_axis": "AUPRC",
+      "legend_series": [
+        "Best baseline",
+        "Best macrostate"
+      ],
+      "special_labeling_needs": [
+        "Use 30s and 60s only",
+        "Keep macrostate-over-baseline advantage visually obvious"
+      ]
+    }
+  ],
+  "missing_sources": [],
+  "notes": [
+    "All target figures can be regenerated from existing metrics or derived artifacts.",
+    "No experiment reruns are required for the figure redesign.",
+    "UNSW PCA should be regenerated from macrostates.parquet rather than summary-only JSON."
+  ]
+}

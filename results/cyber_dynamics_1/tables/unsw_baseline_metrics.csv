@@ -1,0 +1,5 @@
+model,auroc,auprc,f1_at_0_5,best_f1,best_threshold,precision,recall,threshold_source
+entropy_threshold,nan,1.0,0.7741585233441911,1.0,0.0,1.0,0.6315323294951284,95th_percentile_train_benign
+entropy_vector_logreg,nan,1.0,0.9775865972379443,1.0,2.1413623866241507e-06,1.0,0.9561558901682905,
+isolation_forest,nan,1.0,0.999113475177305,1.0,0.43414960770153066,1.0,0.9982285208148804,
+one_class_svm,nan,1.0,0.0,1.0,-13.569483285514053,0.0,0.0,

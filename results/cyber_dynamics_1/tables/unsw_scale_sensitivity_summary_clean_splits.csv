@@ -1,0 +1,5 @@
+scale_seconds,best_baseline_model,best_baseline_auprc,best_macro_stage,best_macro_auprc,best_transition_method,best_transition_auprc,macro_minus_baseline_auprc,test_benign_count,test_malicious_count,informative_scale
+30,one_class_svm,0.8492474382683098,full_A_H_S_V_P_D,0.8569436762640681,state_only,0.9034672902366752,0.007696237995758248,19999,47736,True
+60,one_class_svm,0.9631290465977324,full_A_H_S_V_P_D,0.9729823061576579,state_only,0.9901353340322717,0.009853259559925553,2706,31162,True
+300,isolation_forest,0.9999811108654446,full_A_H_S_V_P_D,0.9999940524082155,fused,0.9999952902421902,1.2941542770872339e-05,90,9684,False
+900,one_class_svm,0.9999971280041574,full_A_H_S_V_P_D,0.9999999041790395,state_only,1.0,2.7761748820909204e-06,164,3230,False

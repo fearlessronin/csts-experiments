@@ -1,0 +1,29 @@
+{
+  "entity_counts_by_type": {
+    "Host": 19129,
+    "NetworkFlow": 2830743
+  },
+  "relation_counts_by_type": {
+    "CONNECTS_TO": 2830743,
+    "ASSOCIATED_WITH": 5661486
+  },
+  "event_counts_by_type": {
+    "network_session_event": 2830743
+  },
+  "duplicate_id_checks": {
+    "duplicate_relation_ids": 0,
+    "duplicate_event_ids": 0
+  },
+  "orphan_relation_checks": {
+    "orphan_relations": 0
+  },
+  "null_critical_field_checks": {
+    "source_or_destination_ip": 288602
+  },
+  "outputs": {
+    "entities": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\csts\\cic_ids2017\\entities\\entities.parquet",
+    "relations": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\csts\\cic_ids2017\\relations\\relations.parquet",
+    "events": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\csts\\cic_ids2017\\events\\events.parquet",
+    "state_updates": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\csts\\cic_ids2017\\state_updates\\state_updates.parquet"
+  }
+}

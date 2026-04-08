@@ -1,0 +1,25 @@
+{
+  "macrostate_feature_inventory": [
+    "activity_total_dst_bytes",
+    "activity_total_flows",
+    "activity_total_src_bytes",
+    "activity_unique_dst_count",
+    "activity_unique_service_count",
+    "activity_unique_src_count",
+    "deviation_js_to_benign_baseline",
+    "disorder_shannon_byte_bin",
+    "disorder_shannon_dst",
+    "disorder_shannon_protocol",
+    "disorder_shannon_service",
+    "disorder_shannon_src",
+    "persistence_recurring_src_dst_ratio",
+    "structure_dst_degree_concentration",
+    "structure_graph_density",
+    "structure_repeated_pair_ratio",
+    "structure_src_degree_concentration",
+    "volatility_subwindow_byte_variance",
+    "volatility_subwindow_flow_burstiness"
+  ],
+  "window_count": 276585,
+  "output_path": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\unsw_nb15\\macrostates\\macrostates.parquet"
+}

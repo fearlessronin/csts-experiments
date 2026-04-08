@@ -1,0 +1,180 @@
+{
+  "config": {
+    "dataset": "cic_ids2017",
+    "scale_seconds": 30,
+    "split_config": "configs/models/cic_eval_split.yaml",
+    "split_meta": {
+      "split_strategy": "blocked_chronological_viable_cut_search",
+      "viable": true,
+      "train_benign_count": 89878,
+      "train_malicious_count": 23353,
+      "test_benign_count": 38715,
+      "test_malicious_count": 36773
+    },
+    "transition_run": false,
+    "transition_note": "Skipped in the fast 30s pass to keep runtime bounded.",
+    "deviation_patch": "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\derived\\cic_ids2017\\macrostates\\macrostates_30s_deviation_patch.parquet",
+    "runtime_seconds": 302.46063649997814
+  },
+  "baselines": {
+    "entropy_threshold": {
+      "auroc": 0.3361269331372537,
+      "auprc": 0.40873624094408684,
+      "f1_at_0_5": 0.052093382211074665,
+      "best_f1": 0.6551340180472291,
+      "best_threshold": 0.0,
+      "precision": 0.2302280963547218,
+      "recall": 0.029369374269164878,
+      "threshold_source": "95th_percentile_train_benign"
+    },
+    "entropy_vector_logreg": {
+      "auroc": 0.6550881110553759,
+      "auprc": 0.7387352165498753,
+      "f1_at_0_5": 0.23621255298259058,
+      "best_f1": 0.6656244827395951,
+      "best_threshold": 0.016593059468242514,
+      "precision": 0.9891696750902527,
+      "recall": 0.13412014249585294
+    },
+    "isolation_forest": {
+      "auroc": 0.6755934769549413,
+      "auprc": 0.659936205800663,
+      "f1_at_0_5": 0.5142782289756354,
+      "best_f1": 0.6714750957854406,
+      "best_threshold": 0.4035688844933497,
+      "precision": 0.8245424542454245,
+      "recall": 0.37367089984499496
+    },
+    "one_class_svm": {
+      "auroc": 0.7049962758312612,
+      "auprc": 0.6238939146053165,
+      "f1_at_0_5": 0.0,
+      "best_f1": 0.6983943295240851,
+      "best_threshold": -1749.6462491002362,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  },
+  "ablations": {
+    "H_only": {
+      "auroc": 0.6550881110553759,
+      "auprc": 0.7387352164831142,
+      "f1_at_0_5": 0.23621255298259058,
+      "best_f1": 0.6656244827395951,
+      "best_threshold": 0.01659305946824179,
+      "precision": 0.9891696750902527,
+      "recall": 0.13412014249585294,
+      "families": [
+        "H"
+      ],
+      "input_column_count": 5,
+      "used_column_count": 5,
+      "dropped_constant_columns": []
+    },
+    "A_plus_H": {
+      "auroc": 0.7381895388091523,
+      "auprc": 0.7795424995221814,
+      "f1_at_0_5": 0.35107978068703144,
+      "best_f1": 0.6975934990976972,
+      "best_threshold": 0.03236230097676235,
+      "precision": 0.9914054600606673,
+      "recall": 0.21330867756234193,
+      "families": [
+        "A",
+        "H"
+      ],
+      "input_column_count": 11,
+      "used_column_count": 11,
+      "dropped_constant_columns": []
+    },
+    "A_H_V": {
+      "auroc": 0.7384729892834924,
+      "auprc": 0.7797268142520469,
+      "f1_at_0_5": 0.35383481155470164,
+      "best_f1": 0.6976108186095589,
+      "best_threshold": 0.03214522863156229,
+      "precision": 0.9913620430645969,
+      "recall": 0.21534821744214505,
+      "families": [
+        "A",
+        "H",
+        "V"
+      ],
+      "input_column_count": 13,
+      "used_column_count": 13,
+      "dropped_constant_columns": []
+    },
+    "A_H_S_V": {
+      "auroc": 0.7318680177455439,
+      "auprc": 0.7739982212957273,
+      "f1_at_0_5": 0.33263929751505,
+      "best_f1": 0.6804492678870304,
+      "best_threshold": 0.029807222584863558,
+      "precision": 0.9913665182786996,
+      "recall": 0.19984771435564136,
+      "families": [
+        "A",
+        "H",
+        "S",
+        "V"
+      ],
+      "input_column_count": 17,
+      "used_column_count": 17,
+      "dropped_constant_columns": []
+    },
+    "full_A_H_S_V_P_D": {
+      "auroc": 0.7336321666216966,
+      "auprc": 0.7751894701651312,
+      "f1_at_0_5": 0.3333634965161524,
+      "best_f1": 0.6811409826413348,
+      "best_threshold": 0.029177762317781703,
+      "precision": 0.991522002422285,
+      "recall": 0.20036439779185816,
+      "families": [
+        "A",
+        "H",
+        "S",
+        "V",
+        "P",
+        "D"
+      ],
+      "input_column_count": 20,
+      "used_column_count": 20,
+      "dropped_constant_columns": []
+    }
+  },
+  "best_baseline": {
+    "model": "entropy_vector_logreg",
+    "auroc": 0.6550881110553759,
+    "auprc": 0.7387352165498753,
+    "f1_at_0_5": 0.23621255298259058,
+    "best_f1": 0.6656244827395951,
+    "best_threshold": 0.016593059468242514,
+    "precision": 0.9891696750902527,
+    "recall": 0.13412014249585294
+  },
+  "best_ablation": {
+    "stage": "A_H_V",
+    "auroc": 0.7384729892834924,
+    "auprc": 0.7797268142520469,
+    "f1_at_0_5": 0.35383481155470164,
+    "best_f1": 0.6976108186095589,
+    "best_threshold": 0.03214522863156229,
+    "precision": 0.9913620430645969,
+    "recall": 0.21534821744214505,
+    "families": [
+      "A",
+      "H",
+      "V"
+    ],
+    "input_column_count": 13,
+    "used_column_count": 13,
+    "dropped_constant_columns": []
+  },
+  "geometry": {
+    "pca_explained_variance_ratio": [
+      0.4307735723422132,
+      0.13058848799508588
+    ]
+  }
+}

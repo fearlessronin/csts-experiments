@@ -1,0 +1,28 @@
+{
+  "config": {
+    "scale_seconds": 900,
+    "split_strategy": "chronological_60_40_by_dst_window_order",
+    "pair_count": 5644,
+    "feature_count": 19
+  },
+  "scores": {
+    "state_only": {
+      "auroc": NaN,
+      "auprc": 1.0,
+      "best_f1": 1.0,
+      "best_threshold": 0.021245435871292545
+    },
+    "transition_only": {
+      "auroc": NaN,
+      "auprc": 1.0,
+      "best_f1": 1.0,
+      "best_threshold": 0.3077830750163048
+    },
+    "fused": {
+      "auroc": NaN,
+      "auprc": 1.0,
+      "best_f1": 1.0,
+      "best_threshold": 0.21572709732644263
+    }
+  }
+}

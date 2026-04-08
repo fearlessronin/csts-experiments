@@ -1,0 +1,314 @@
+{
+  "total_row_count": 2540047,
+  "column_inventory": [
+    "ackdat",
+    "attack_cat",
+    "attack_category",
+    "binary_label",
+    "ct_dst_ltm",
+    "ct_dst_sport_ltm",
+    "ct_dst_src_ltm",
+    "ct_flw_http_mthd",
+    "ct_ftp_cmd",
+    "ct_src_dport_ltm",
+    "ct_src_ltm",
+    "ct_srv_dst",
+    "ct_srv_src",
+    "ct_state_ttl",
+    "dataset_name",
+    "dbytes",
+    "dintpkt",
+    "djit",
+    "dload",
+    "dloss",
+    "dmeansz",
+    "dpkts",
+    "dsport",
+    "dstip",
+    "dtcpb",
+    "dttl",
+    "dur",
+    "dwin",
+    "event_order",
+    "is_ftp_login",
+    "is_sm_ips_ports",
+    "label",
+    "ltime",
+    "proto",
+    "pseudo_time",
+    "res_bdy_len",
+    "row_id",
+    "sbytes",
+    "service",
+    "sintpkt",
+    "sjit",
+    "sload",
+    "sloss",
+    "smeansz",
+    "source_file",
+    "spkts",
+    "sport",
+    "srcip",
+    "state",
+    "stcpb",
+    "stime",
+    "sttl",
+    "swin",
+    "synack",
+    "tcprtt",
+    "trans_depth"
+  ],
+  "detected_label_columns": [
+    "attack_cat",
+    "label"
+  ],
+  "time_handling_decision": "pseudo_time_from_event_order",
+  "null_missingness_summary": {
+    "ackdat": 0,
+    "attack_cat": 2218764,
+    "attack_category": 2218764,
+    "binary_label": 0,
+    "ct_dst_ltm": 0,
+    "ct_dst_sport_ltm": 0,
+    "ct_dst_src_ltm": 0,
+    "ct_flw_http_mthd": 1348145,
+    "ct_ftp_cmd": 1429879,
+    "ct_src_dport_ltm": 0,
+    "ct_src_ltm": 0,
+    "ct_srv_dst": 0,
+    "ct_srv_src": 0,
+    "ct_state_ttl": 0,
+    "dataset_name": 0,
+    "dbytes": 0,
+    "dintpkt": 0,
+    "djit": 0,
+    "dload": 0,
+    "dloss": 0,
+    "dmeansz": 0,
+    "dpkts": 0,
+    "dsport": 304,
+    "dstip": 0,
+    "dtcpb": 0,
+    "dttl": 0,
+    "dur": 0,
+    "dwin": 0,
+    "event_order": 0,
+    "is_ftp_login": 1429879,
+    "is_sm_ips_ports": 0,
+    "label": 0,
+    "ltime": 0,
+    "proto": 0,
+    "pseudo_time": 0,
+    "res_bdy_len": 0,
+    "row_id": 0,
+    "sbytes": 0,
+    "service": 0,
+    "sintpkt": 0,
+    "sjit": 0,
+    "sload": 0,
+    "sloss": 0,
+    "smeansz": 0,
+    "source_file": 0,
+    "spkts": 0,
+    "sport": 8,
+    "srcip": 0,
+    "state": 0,
+    "stcpb": 0,
+    "stime": 0,
+    "sttl": 0,
+    "swin": 0,
+    "synack": 0,
+    "tcprtt": 0,
+    "trans_depth": 0
+  },
+  "dtype_summary": {
+    "ackdat": {
+      "float": 2540047
+    },
+    "attack_cat": {
+      "NoneType": 2218764,
+      "str": 321283
+    },
+    "attack_category": {
+      "NoneType": 2218764,
+      "str": 321283
+    },
+    "binary_label": {
+      "int": 2540047
+    },
+    "ct_dst_ltm": {
+      "float": 2540047
+    },
+    "ct_dst_sport_ltm": {
+      "float": 2540047
+    },
+    "ct_dst_src_ltm": {
+      "float": 2540047
+    },
+    "ct_flw_http_mthd": {
+      "float": 1191902,
+      "NoneType": 1348145
+    },
+    "ct_ftp_cmd": {
+      "float": 1110168,
+      "NoneType": 1429879
+    },
+    "ct_src_dport_ltm": {
+      "float": 2540047
+    },
+    "ct_src_ltm": {
+      "float": 2540047
+    },
+    "ct_srv_dst": {
+      "float": 2540047
+    },
+    "ct_srv_src": {
+      "float": 2540047
+    },
+    "ct_state_ttl": {
+      "float": 2540047
+    },
+    "dataset_name": {
+      "str": 2540047
+    },
+    "dbytes": {
+      "float": 2540047
+    },
+    "dintpkt": {
+      "float": 2540047
+    },
+    "djit": {
+      "float": 2540047
+    },
+    "dload": {
+      "float": 2540047
+    },
+    "dloss": {
+      "float": 2540047
+    },
+    "dmeansz": {
+      "float": 2540047
+    },
+    "dpkts": {
+      "float": 2540047
+    },
+    "dsport": {
+      "float": 2539743,
+      "NoneType": 304
+    },
+    "dstip": {
+      "str": 2540047
+    },
+    "dtcpb": {
+      "float": 2540047
+    },
+    "dttl": {
+      "float": 2540047
+    },
+    "dur": {
+      "float": 2540047
+    },
+    "dwin": {
+      "float": 2540047
+    },
+    "event_order": {
+      "int": 2540047
+    },
+    "is_ftp_login": {
+      "float": 1110168,
+      "NoneType": 1429879
+    },
+    "is_sm_ips_ports": {
+      "float": 2540047
+    },
+    "label": {
+      "float": 2540047
+    },
+    "ltime": {
+      "float": 2540047
+    },
+    "proto": {
+      "str": 2540047
+    },
+    "pseudo_time": {
+      "str": 2540047
+    },
+    "res_bdy_len": {
+      "float": 2540047
+    },
+    "row_id": {
+      "str": 2540047
+    },
+    "sbytes": {
+      "float": 2540047
+    },
+    "service": {
+      "str": 2540047
+    },
+    "sintpkt": {
+      "float": 2540047
+    },
+    "sjit": {
+      "float": 2540047
+    },
+    "sload": {
+      "float": 2540047
+    },
+    "sloss": {
+      "float": 2540047
+    },
+    "smeansz": {
+      "float": 2540047
+    },
+    "source_file": {
+      "str": 2540047
+    },
+    "spkts": {
+      "float": 2540047
+    },
+    "sport": {
+      "float": 2540039,
+      "NoneType": 8
+    },
+    "srcip": {
+      "str": 2540047
+    },
+    "state": {
+      "str": 2540047
+    },
+    "stcpb": {
+      "float": 2540047
+    },
+    "stime": {
+      "float": 2540047
+    },
+    "sttl": {
+      "float": 2540047
+    },
+    "swin": {
+      "float": 2540047
+    },
+    "synack": {
+      "float": 2540047
+    },
+    "tcprtt": {
+      "float": 2540047
+    },
+    "trans_depth": {
+      "float": 2540047
+    }
+  },
+  "source_files": [
+    "UNSW-NB15_1.csv",
+    "UNSW-NB15_2.csv",
+    "UNSW-NB15_3.csv",
+    "UNSW-NB15_4.csv"
+  ],
+  "split_outputs": [
+    "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\staging\\unsw_nb15\\normalized\\normalized_train.parquet",
+    "C:\\Users\\fearl\\OneDrive\\Documents\\ar\\csts\\csts-experiments\\data\\staging\\unsw_nb15\\normalized\\normalized_test.parquet"
+  ],
+  "filename_notes": {
+    "raw_feature_metadata_file": "NUSW-NB15_features.csv detected locally and used as the authoritative raw column reference"
+  }
+}
