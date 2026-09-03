@@ -1,0 +1,62 @@
+[
+  {
+    "perturb_level": "P0",
+    "stage": "substrate",
+    "status": "success"
+  },
+  {
+    "perturb_level": "P0",
+    "stage": "baseline",
+    "status": "success"
+  },
+  {
+    "perturb_level": "P0",
+    "stage": "csts",
+    "status": "success"
+  },
+  {
+    "perturb_level": "P1",
+    "stage": "substrate",
+    "status": "success"
+  },
+  {
+    "perturb_level": "P1",
+    "stage": "baseline",
+    "status": "expected_failure"
+  },
+  {
+    "perturb_level": "P1",
+    "stage": "csts",
+    "status": "success"
+  },
+  {
+    "perturb_level": "P2",
+    "stage": "substrate",
+    "status": "success"
+  },
+  {
+    "perturb_level": "P2",
+    "stage": "baseline",
+    "status": "expected_failure"
+  },
+  {
+    "perturb_level": "P2",
+    "stage": "csts",
+    "status": "success"
+  },
+  {
+    "perturb_level": "P3",
+    "stage": "substrate",
+    "status": "success"
+  },
+  {
+    "perturb_level": "P3",
+    "stage": "baseline",
+    "status": "expected_failure"
+  },
+  {
+    "perturb_level": "P3",
+    "stage": "csts",
+    "status": "success"
+  }
+]

@@ -1,0 +1,105 @@
+"""Source-specific policies over a shared, evidence-preserving EML mapper."""
+from __future__ import annotations
+import csv, hashlib, json, re
+from pathlib import Path
+from typing import Any, Iterable
+from csts.core.observability import Observability
+from csts.core.provenance import EvidenceClass, Provenance
+from csts.domains.email.authentication import AuthenticationObservation, AuthenticationResult, AuthenticationType
+from csts.domains.email.bundle import EmailCSTSBundle
+from csts.domains.email.identity import MailboxPrivacyPolicy, mailbox_identity, message_identity, normalize_message_id
+from csts.domains.email.parser import ParsedEmail, parse_eml
+from csts.ids import canonical_id, dkim_selector_id, domain_id, normalize_domain, url_id
+
+DATASET_POLICIES={
+ "sting9": (MailboxPrivacyPolicy.SOURCE_SCOPED, EvidenceClass.OBSERVED),
+ "phishing_pot": (MailboxPrivacyPolicy.REDACT, EvidenceClass.OBSERVED),
+ "enron": (MailboxPrivacyPolicy.RETAIN, EvidenceClass.OBSERVED),
+ "epvme": (MailboxPrivacyPolicy.SOURCE_SCOPED, EvidenceClass.SYNTHETIC),
+ "major": (MailboxPrivacyPolicy.SOURCE_SCOPED, EvidenceClass.OBSERVED),
+ "phishing_merged_2025": (MailboxPrivacyPolicy.SOURCE_SCOPED, EvidenceClass.OBSERVED),
+ "llm_phishing_2026": (MailboxPrivacyPolicy.SOURCE_SCOPED, EvidenceClass.SYNTHETIC),
+}
+AUTH_RESULT_RE=re.compile(r"\b(spf|dkim|dmarc|arc)\s*=\s*(pass|fail|neutral|softfail|none|temperror|permerror)\b",re.I)
+DKIM_SELECTOR_RE=re.compile(r"\bs=([^;\s]+)",re.I); DKIM_DOMAIN_RE=re.compile(r"\bd=([^;\s]+)",re.I)
+
+def _entity(entity_id: str, entity_type: str, attrs: dict[str,Any], provenance_id: str, event_time: str|None=None, observability: str="OBSERVED") -> dict[str,Any]:
+    return {"entity_id":entity_id,"entity_type":entity_type,"attrs_json":json.dumps(attrs,sort_keys=True),"event_time":event_time,"ingestion_time":None,"valid_from":None,"valid_to":None,"provenance_id":provenance_id,"observability":observability}
+def _edge(src: str,dst: str,rel: str,prov: str,event_time: str|None=None) -> dict[str,Any]:
+    return {"relation_id":canonical_id("relation",src=src,dst=dst,rel=rel,event_time=event_time),"src_id":src,"dst_id":dst,"rel_type":rel,"attrs_json":"{}","event_time":event_time,"ingestion_time":None,"valid_from":None,"valid_to":None,"provenance_id":prov,"observability":"OBSERVED","confidence":1.0}
+
+def _map_parsed(bundle: EmailCSTSBundle, parsed: ParsedEmail, raw: bytes, *, dataset: str, snapshot: str, source_record_id: str, privacy: MailboxPrivacyPolicy, evidence_class: EvidenceClass, labels: dict[str,Any]|None=None) -> None:
+    raw_hash=hashlib.sha256(raw).hexdigest(); artifact_id=canonical_id("artifact",dataset=dataset,snapshot=snapshot,record=source_record_id,sha256=raw_hash); prov_id=canonical_id("provenance",artifact=artifact_id,adapter=f"{dataset}_adapter",version="1")
+    msg_id,id_method=message_identity(dataset=dataset,snapshot=snapshot,message_id=parsed.message_id,source_record_id=source_record_id,raw_sha256=raw_hash,key_headers=parsed.raw_headers)
+    bundle.artifacts.append({"artifact_id":artifact_id,"dataset_id":dataset,"dataset_version":snapshot,"location":source_record_id,"checksum":raw_hash,"media_type":"message/rfc822","record_type":"email","ingestion_time":None})
+    bundle.provenance.append(Provenance(prov_id,dataset,snapshot,dataset,source_record_id,artifact_id,f"{dataset}_adapter","1",dataset,"1",None,None,1.0,evidence_class,dataset).to_record())
+    bundle.entities.append(_entity(msg_id,"EmailMessage",{"subject":parsed.subject,"message_id_raw":parsed.message_id,"identity_method":id_method,"has_content":bool(parsed.text_plain or parsed.text_html),"parse_warnings":parsed.warnings},prov_id,parsed.date))
+    for role,addresses in (("SENT_BY",parsed.senders),("SENT_TO",parsed.to+parsed.cc+parsed.bcc)):
+        for index,address in enumerate(addresses):
+            mailbox_id,stored=mailbox_identity(address,privacy,dataset=dataset,source_key=f"{source_record_id}:{role}:{index}")
+            if mailbox_id:
+                bundle.entities.append(_entity(mailbox_id,"Mailbox",{"address":stored},prov_id,observability="OBSERVED" if stored not in {"HASHED"} else "REDACTED")); bundle.edges.append(_edge(msg_id,mailbox_id,role,prov_id,parsed.date))
+                if "@" in address:
+                    domain=normalize_domain(address.rsplit("@",1)[1]); did=domain_id(domain); bundle.entities.append(_entity(did,"Domain",{"domain":domain},prov_id)); bundle.edges.append(_edge(mailbox_id,did,"USES_DOMAIN",prov_id,parsed.date))
+    for url in parsed.urls:
+        uid=url_id(url); bundle.entities.append(_entity(uid,"URL",{"url":url},prov_id)); bundle.edges.append(_edge(msg_id,uid,"CONTAINS_URL",prov_id,parsed.date))
+    for attachment in parsed.attachments:
+        fid=canonical_id("file",sha256=attachment.sha256); bundle.entities.append(_entity(fid,"File",{"filename":attachment.filename,"sha256":attachment.sha256,"content_type":attachment.content_type,"size":attachment.size},prov_id)); bundle.edges.append(_edge(msg_id,fid,"HAS_ATTACHMENT",prov_id,parsed.date))
+    for sig in parsed.dkim_signatures:
+        sm,dm=DKIM_SELECTOR_RE.search(sig),DKIM_DOMAIN_RE.search(sig)
+        if sm and dm:
+            sid=dkim_selector_id(sm.group(1),dm.group(1)); bundle.entities.append(_entity(sid,"DKIMSelector",{"selector":sm.group(1),"domain":normalize_domain(dm.group(1))},prov_id)); bundle.edges.append(_edge(msg_id,sid,"SIGNED_BY",prov_id,parsed.date))
+    observed=set()
+    for header in (() if dataset=="enron" else parsed.authentication_results):
+        for mechanism,result in AUTH_RESULT_RE.findall(header):
+            atype=AuthenticationType[f"{mechanism.upper()}_RESULT"]; observed.add(atype)
+            obs=AuthenticationObservation(canonical_id("observation",message=msg_id,type=atype.value,result=result),atype,msg_id,AuthenticationResult(result.lower()),parsed.date,provenance_id=prov_id,raw_evidence=header).to_observation(); bundle.observations.append(obs.to_record())
+    if dataset=="enron":
+        for atype in AuthenticationType:
+            obs=AuthenticationObservation(canonical_id("observation",message=msg_id,type=atype.value),atype,msg_id,observability=Observability.UNAVAILABLE,provenance_id=prov_id).to_observation(); bundle.observations.append(obs.to_record())
+    for key,value in (labels or {}).items():
+        if value not in (None,""):
+            bundle.annotations.append({"annotation_id":canonical_id("annotation",message=msg_id,type=key,value=value,source=dataset),"subject_id":msg_id,"annotation_type":key,"value_json":json.dumps(value),"source":dataset,"confidence":1.0,"event_time":parsed.date,"valid_from":None,"valid_to":None,"provenance_id":prov_id})
+    bundle.parse_warnings.extend(f"{source_record_id}:{w}" for w in parsed.warnings)
+
+def ingest_dataset(raw_path: Path, *, dataset: str, snapshot: str) -> EmailCSTSBundle:
+    if dataset not in DATASET_POLICIES: raise ValueError(f"unsupported dataset: {dataset}")
+    if not raw_path.exists(): raise FileNotFoundError(f"raw artifacts absent: {raw_path}")
+    privacy,evidence=DATASET_POLICIES[dataset]; bundle=EmailCSTSBundle(); items=[]
+    if raw_path.is_dir(): items=[(str(p.relative_to(raw_path)),p.read_bytes(),{}) for p in sorted(raw_path.rglob("*.eml"))]
+    elif raw_path.suffix.lower()==".eml": items=[(raw_path.name,raw_path.read_bytes(),{})]
+    elif raw_path.suffix.lower()==".csv":
+        with raw_path.open(encoding="utf-8-sig",newline="") as handle:
+            for i,row in enumerate(csv.DictReader(handle)):
+                lower={str(k).lower():v for k,v in row.items()}
+                content=lower.get("raw_eml") or lower.get("message") or lower.get("content") or lower.get("body") or ""
+                aliases={"Message-ID":("message-id","message_id"),"Date":("date","timestamp","message_time"),"From":("from","sender","sender_email"),"To":("to","recipient","recipient_email"),"Subject":("subject",)}
+                header_rows=[]
+                for header,names in aliases.items():
+                    value=next((lower.get(name) for name in names if lower.get(name)),None)
+                    if value: header_rows.append(f"{header}: {value}")
+                auth_parts=[f"{name}={lower[name]}" for name in ("spf","dkim","dmarc","arc") if lower.get(name)]
+                if auth_parts: header_rows.append("Authentication-Results: source; "+"; ".join(auth_parts))
+                if lower.get("dkim_selector") and lower.get("dkim_domain"): header_rows.append(f"DKIM-Signature: v=1; s={lower['dkim_selector']}; d={lower['dkim_domain']};")
+                headers="\n".join(header_rows)
+                raw=(headers+"\n\n"+content).encode(); labels={k:v for k,v in row.items() if k.lower() in {"label","phishing","bec","scam","attack_type","verification","origin","llm_origin","source_corpus"}}
+                items.append((lower.get("id") or lower.get("record_id") or str(i),raw,labels))
+    else: raise ValueError("supported inputs are an EML file, EML directory, or CSV")
+    if not items: raise ValueError(f"no ingestible email records found in {raw_path}")
+    seen_message_ids: dict[str,str]={}
+    for record,raw,labels in items:
+        parsed=parse_eml(raw); normalized_mid=normalize_message_id(parsed.message_id); raw_hash=hashlib.sha256(raw).hexdigest()
+        if normalized_mid and normalized_mid in seen_message_ids and seen_message_ids[normalized_mid] != raw_hash:
+            parsed.warnings.append("reused Message-ID with distinct source evidence; fallback identity used")
+            parsed.message_id=None
+        elif normalized_mid: seen_message_ids[normalized_mid]=raw_hash
+        _map_parsed(bundle,parsed,raw,dataset=dataset,snapshot=snapshot,source_record_id=record,privacy=privacy,evidence_class=evidence,labels=labels)
+    for name in ("entities","edges","observations","annotations","provenance","artifacts"):
+        rows=getattr(bundle,name); unique={json.dumps(r,sort_keys=True,default=str):r for r in rows}; setattr(bundle,name,[unique[k] for k in sorted(unique)])
+    return bundle
+
+class CambridgeAdapterContract:
+    """Restricted-source contract; no data or successful ingestion is fabricated."""
+    required_inputs=("raw message or structured export","source record identifier","access-authorized snapshot manifest")
+    supported_datasets=("cambridge_phishing","cambridge_spam","cambridge_abusix")
+    def ingest(self, *_: Any, **__: Any) -> EmailCSTSBundle: raise PermissionError("Cambridge corpus requires separately authorized source access")

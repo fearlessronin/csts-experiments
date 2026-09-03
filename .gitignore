@@ -1,0 +1,12 @@
+# Large acquired corpora are immutable local inputs; commit manifests separately if desired.
+data/raw/sting9/*/
+data/raw/phishing_pot/*/
+data/raw/enron/*/
+data/raw/epvme/*/
+data/raw/major/*/
+data/raw/phishing_merged_2025/*/
+data/raw/llm_phishing_2026/*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+data/perturb/_envB_backup_tmp/

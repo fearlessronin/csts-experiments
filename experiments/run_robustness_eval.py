@@ -4,6 +4,8 @@ import argparse
 import csv
 import json
 import shutil
+import os
+import tempfile
 from pathlib import Path
 import subprocess
 import sys
@@ -18,9 +20,9 @@ LEVELS = ['P0', 'P1', 'P2', 'P3']
 FILES = ['auth_envB.csv', 'flow_envB.csv', 'procfile_envB.csv']
 
 
-def _run(cmd: list[str], *, allow_fail: bool = False) -> bool:
+def _run(cmd: list[str], *, allow_fail: bool = False, cwd: Path = ROOT, env: dict[str, str] | None = None) -> bool:
     print('+', ' '.join(cmd))
-    res = subprocess.run(cmd, cwd=ROOT)
+    res = subprocess.run(cmd, cwd=cwd, env=env)
     if res.returncode != 0 and not allow_fail:
         raise subprocess.CalledProcessError(res.returncode, cmd)
     return res.returncode == 0
@@ -31,21 +33,20 @@ def _load_metrics(path: Path) -> dict[str, Any]:
     return (data.get('result') or {}).get('metrics') or data.get('metrics') or {}
 
 
-def _copy_variant_into_envb(level: str) -> None:
-    src_dir = PERT_ROOT / level
-    for filename in FILES:
-        shutil.copy2(src_dir / filename, ENVB_RAW / filename)
-
-
-def _backup_originals(tmp_dir: Path) -> None:
-    tmp_dir.mkdir(parents=True, exist_ok=True)
-    for filename in FILES:
-        shutil.copy2(ENVB_RAW / filename, tmp_dir / filename)
-
-
-def _restore_originals(tmp_dir: Path) -> None:
-    for filename in FILES:
-        shutil.copy2(tmp_dir / filename, ENVB_RAW / filename)
+def _isolated_workspace(level: str, parent: Path) -> tuple[Path, dict[str, str]]:
+    """Create a disposable child workspace containing a perturbed EnvB copy."""
+    work = parent / level
+    shutil.copytree(ROOT / 'src', work / 'src')
+    shutil.copytree(ROOT / 'experiments', work / 'experiments', ignore=shutil.ignore_patterns('__pycache__'))
+    shutil.copytree(ROOT / 'data' / 'raw' / 'envA', work / 'data' / 'raw' / 'envA')
+    shutil.copytree(PERT_ROOT / level, work / 'data' / 'raw' / 'envB', ignore=shutil.ignore_patterns('schema_maps.json'))
+    (work / 'results' / 'metrics').mkdir(parents=True)
+    (work / 'data' / 'csts').mkdir(parents=True)
+    for path in (ROOT / 'data' / 'csts').glob('envA_*.parquet'):
+        shutil.copy2(path, work / 'data' / 'csts' / path.name)
+    child_env = os.environ.copy()
+    child_env['PYTHONPATH'] = str(work / 'src')
+    return work, child_env
 
 
 def _slope(values: list[float]) -> float:
@@ -63,15 +64,14 @@ def main() -> int:
     py = sys.executable
     _run([py, '-m', 'experiments.run_schema_perturb', '--seed', str(args.seed)])
 
-    tmp_backup = ROOT / 'data' / 'perturb' / '_envB_backup_tmp'
     rows: list[dict[str, Any]] = []
-
-    _backup_originals(tmp_backup)
-    try:
+    statuses: list[dict[str, str]] = []
+    with tempfile.TemporaryDirectory(prefix='csts-robustness-') as temp:
+        temp_root = Path(temp)
         for level in LEVELS:
             print(f'\\n=== Robustness level {level} ===')
-            _copy_variant_into_envb(level)
-            substrate_ok = _run([py, '-m', 'experiments.run_build_substrate', '--env', 'envB'], allow_fail=True)
+            work, child_env = _isolated_workspace(level, temp_root)
+            substrate_ok = _run([py, '-m', 'experiments.run_build_substrate', '--env', 'envB'], allow_fail=True, cwd=work, env=child_env)
 
             if not substrate_ok:
                 print(f'substrate build failed at {level}; recording zeros for baseline and csts')
@@ -83,11 +83,14 @@ def main() -> int:
                     'task': 'lm', 'perturb_level': level, 'method': 'csts',
                     'f1_at_0p5': 0.0, 'auroc': 0.0, 'best_f1': 0.0, 'best_f1_threshold': 0.5,
                 })
+                statuses.append({'perturb_level': level, 'stage': 'substrate', 'status': 'unexpected_failure' if level == 'P0' else 'expected_failure'})
                 continue
 
-            baseline_ok = _run([py, '-m', 'experiments.run_train_eval_lm', '--baseline', '--train', 'envA', '--test', 'envB', '--window-minutes', str(args.window_minutes), '--seed', str(args.seed)], allow_fail=True)
+            statuses.append({'perturb_level': level, 'stage': 'substrate', 'status': 'success'})
+
+            baseline_ok = _run([py, '-m', 'experiments.run_train_eval_lm', '--baseline', '--train', 'envA', '--test', 'envB', '--window-minutes', str(args.window_minutes), '--seed', str(args.seed)], allow_fail=True, cwd=work, env=child_env)
             if baseline_ok:
-                b = _load_metrics(RESULTS_METRICS / 'lm_baseline_envA_to_envB.json')
+                b = _load_metrics(work / 'results' / 'metrics' / 'lm_baseline_envA_to_envB.json')
                 b_row = {
                     'task': 'lm',
                     'perturb_level': level,
@@ -104,10 +107,11 @@ def main() -> int:
                     'f1_at_0p5': 0.0, 'auroc': 0.0, 'best_f1': 0.0, 'best_f1_threshold': 0.5,
                 }
             rows.append(b_row)
+            statuses.append({'perturb_level': level, 'stage': 'baseline', 'status': 'success' if baseline_ok else ('unexpected_failure' if level == 'P0' else 'expected_failure')})
 
-            csts_ok = _run([py, '-m', 'experiments.run_train_eval_lm', '--csts', '--train', 'envA', '--test', 'envB', '--window-minutes', str(args.window_minutes), '--seed', str(args.seed)], allow_fail=True)
+            csts_ok = _run([py, '-m', 'experiments.run_train_eval_lm', '--csts', '--train', 'envA', '--test', 'envB', '--window-minutes', str(args.window_minutes), '--seed', str(args.seed)], allow_fail=True, cwd=work, env=child_env)
             if csts_ok:
-                c = _load_metrics(RESULTS_METRICS / 'lm_csts_envA_to_envB.json')
+                c = _load_metrics(work / 'results' / 'metrics' / 'lm_csts_envA_to_envB.json')
                 c_row = {
                     'task': 'lm',
                     'perturb_level': level,
@@ -124,8 +128,7 @@ def main() -> int:
                     'f1_at_0p5': 0.0, 'auroc': 0.0, 'best_f1': 0.0, 'best_f1_threshold': 0.5,
                 }
             rows.append(c_row)
-    finally:
-        _restore_originals(tmp_backup)
+            statuses.append({'perturb_level': level, 'stage': 'csts', 'status': 'success' if csts_ok else ('unexpected_failure' if level == 'P0' else 'expected_failure')})
 
     RESULTS_TABLES.mkdir(parents=True, exist_ok=True)
     out_csv = RESULTS_TABLES / 'table_robustness.csv'
@@ -135,6 +138,7 @@ def main() -> int:
         writer.writeheader()
         for r in rows:
             writer.writerow(r)
+    (RESULTS_METRICS / 'robustness_status.json').write_text(json.dumps(statuses, indent=2) + '\n', encoding='utf-8')
 
     base_rows = [r for r in rows if r['method'] == 'baseline']
     csts_rows = [r for r in rows if r['method'] == 'csts']

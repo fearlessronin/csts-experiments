@@ -1,0 +1,11 @@
+dataset,relevant_source_concepts,mapped,preserved,derived,dropped,unrepresentable,mapping_coverage_rate
+sting9,12,8,1,1,1,1,0.8333333333333334
+phishing_pot,12,8,1,1,1,1,0.8333333333333334
+enron,12,8,1,1,1,1,0.8333333333333334
+epvme,12,8,1,1,1,1,0.8333333333333334
+major,12,8,1,1,1,1,0.8333333333333334
+phishing_merged_2025,12,8,1,1,1,1,0.8333333333333334
+llm_phishing_2026,12,8,1,1,1,1,0.8333333333333334
+cambridge_phishing,12,8,1,1,1,1,0.8333333333333334
+cambridge_spam,12,8,1,1,1,1,0.8333333333333334
+cambridge_abusix,12,8,1,1,1,1,0.8333333333333334

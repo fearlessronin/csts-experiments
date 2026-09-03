@@ -1,0 +1,77 @@
+{
+  "dataset": "cambridge_phishing",
+  "mappings": [
+    {
+      "source": "message",
+      "target": "EmailMessage",
+      "status": "MAPPED",
+      "reason": ""
+    },
+    {
+      "source": "message_time",
+      "target": "event_time",
+      "status": "MAPPED",
+      "reason": ""
+    },
+    {
+      "source": "message_id",
+      "target": "EmailMessage identity",
+      "status": "MAPPED",
+      "reason": ""
+    },
+    {
+      "source": "raw_headers",
+      "target": "RawArtifactRef/evidence",
+      "status": "PRESERVED",
+      "reason": ""
+    },
+    {
+      "source": "sender",
+      "target": "Mailbox/ExternalEntity",
+      "status": "MAPPED",
+      "reason": ""
+    },
+    {
+      "source": "recipient",
+      "target": "Mailbox",
+      "status": "MAPPED",
+      "reason": "privacy policy applies"
+    },
+    {
+      "source": "urls",
+      "target": "CONTAINS_URL",
+      "status": "DERIVED",
+      "reason": "parsed from content"
+    },
+    {
+      "source": "attachments",
+      "target": "HAS_ATTACHMENT/File",
+      "status": "MAPPED",
+      "reason": ""
+    },
+    {
+      "source": "authentication",
+      "target": "Authentication Observation",
+      "status": "MAPPED",
+      "reason": "when present"
+    },
+    {
+      "source": "labels",
+      "target": "Annotation",
+      "status": "MAPPED",
+      "reason": "kept outside canonical state"
+    },
+    {
+      "source": "active_content",
+      "target": "none",
+      "status": "DROPPED",
+      "reason": "never executed or rendered"
+    },
+    {
+      "source": "display_name_identity",
+      "target": "none",
+      "status": "UNREPRESENTABLE",
+      "reason": "display name alone is insufficient identity evidence"
+    }
+  ]
+}

@@ -9,6 +9,9 @@ class EntityType(StrEnum):
     EXTERNAL_ENTITY = "ExternalEntity"
     PROCESS = "Process"
     FILE = "File"
+    NETWORK_FLOW = "NetworkFlow"
+    CLOUD_RESOURCE = "CloudResource"
+    CREDENTIAL = "Credential"
 
 
 class RelationshipType(StrEnum):
@@ -17,3 +20,7 @@ class RelationshipType(StrEnum):
     EXECUTES = "EXECUTES"
     WRITES = "WRITES"
     MODIFIES = "MODIFIES"
+    READS = "READS"
+    SPAWNS = "SPAWNS"
+    OWNS = "OWNS"
+    ASSOCIATED_WITH = "ASSOCIATED_WITH"

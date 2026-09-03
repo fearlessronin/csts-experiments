@@ -1,359 +1,281 @@
-﻿# csts-experiments
+# CSTS Experiments
 
-Experimental repository for evaluating CSTS-style canonical graph substrates versus event-centric baselines on cross-environment transfer tasks.
+CSTS Experiments is a reproducible research harness for testing whether a canonical cyber-semantic substrate transfers more reliably across heterogeneous telemetry environments than source-specific, event-centric representations.
 
-This repo currently implements:
-- deterministic synthetic telemetry generation for two environments (`envA`, `envB`)
-- CSTS substrate construction (canonical entities/edges parquet)
-- transfer evaluation for a lateral movement (LM) task
-- schema-perturbation robustness experiments
-- a zero-day telemetry style (ZDT) transfer experiment (baseline + CSTS)
+It includes deterministic synthetic telemetry, CSTS graph construction, lateral-movement (LM) and zero-day telemetry (ZDT) transfer experiments, isolated schema perturbations, a domain-neutral semantic core, governed email semantics, safe RFC/MIME parsing, source-scoped email adapters, and reproducible profile/mapping reports.
 
-This is an experiment repo, not a production system. It intentionally includes generated `data/` and `results/` artifacts for reproducibility and review.
+> CSTS standardizes canonical cyber semantics; it does not standardize downstream analytical models.
 
-## What These Experiments Represent
+Forecasting, macrostates, regimes, random walks, transition kernels, first-passage analysis, and intervention models belong to downstream consumers.
 
-The core question is whether a canonical entity-relationship substrate (CSTS) improves transfer across environments with schema differences compared to raw event-centric features.
+## Contents
 
-Two environments are simulated:
-- `envA`: one telemetry schema and behavioral distribution
-- `envB`: a different schema with representational gap and missingness/format differences
+- [Architecture](#architecture)
+- [Quick start](#quick-start)
+- [Synthetic experiments](#synthetic-experiments)
+- [Email ingestion](#email-ingestion)
+- [Canonical semantics](#canonical-semantics)
+- [Repository layout](#repository-layout)
+- [Outputs](#outputs)
+- [Validation](#validation)
+- [Known limitations](#known-limitations)
+- [Command reference](#command-reference)
 
-Two modeling approaches are compared:
-- `baseline` (event-centric): features built directly from raw CSV fields
-- `csts` (graph-centric): features built only from canonical CSTS entities/edges parquet outputs
+## Architecture
 
-Three evaluation families are implemented:
-1. `LM transfer` (lateral movement detection proxy)
-2. `Schema perturbation robustness` (targeted schema breakage on `envB` raw telemetry)
-3. `ZDT transfer` (flow-centric transfer task using raw-vs-CSTS features)
+```text
+heterogeneous source telemetry
+    -> source-specific parser or adapter
+    -> canonical CSTS objects
+    -> model-specific views
+    -> downstream analysis
+```
 
-## Current Status (Implemented So Far)
+CSTS owns stable entities and directed relationships, observations, event/ingestion/valid time, provenance, raw-artifact lineage, explicit observability, temporal history, lifecycle, and externally linked annotations. Domain extensions add governed vocabulary without expanding the global core for every data source.
 
-### Milestone 1: Repo Bootstrapping
-Implemented:
-- editable install support via `pyproject.toml`
-- `experiments/run_build_substrate.py` CLI scaffold (later expanded into real substrate builder)
+The legacy LM/ZDT pipelines retain their original compact parquet schemas. Rich canonical objects use additive tables, preserving existing imports and outputs.
 
-Validation used:
-- `python -m pip install -e .`
-- `python -m experiments.run_build_substrate --help`
+## Quick Start
 
-### Milestone 2: Synthetic Raw Data Generation (EnvA / EnvB)
-Implemented:
-- `experiments/make_synth_data.py`
-- deterministic synthetic generation (`--seed`, default `42`)
-- raw CSVs for auth, flow, proc/file telemetry for `envA` and `envB`
-- schema differences between `envA` and `envB`
-- labels (`label=0/1`) in each raw file
-- injected attack motifs / malicious windows
+Python 3.11 or newer is recommended. Install and test:
 
-Outputs:
-- `data/raw/envA/auth_envA.csv`
-- `data/raw/envA/flow_envA.csv`
-- `data/raw/envA/procfile_envA.csv`
-- `data/raw/envB/auth_envB.csv`
-- `data/raw/envB/flow_envB.csv`
-- `data/raw/envB/procfile_envB.csv`
-
-### Milestone 3: CSTS Substrate Builder (Canonical Entities / Edges)
-Implemented:
-- canonical schema enums in `src/csts/schema.py`
-- stable hashing and normalization in `src/csts/ids.py`
-- adapters for auth / flow / procfile in `src/csts/adapters/`
-- substrate orchestration and parquet writing in `src/csts/graph_builder.py`
-- real CLI in `experiments/run_build_substrate.py`
-
-Canonical output schemas (column order enforced):
-- entities parquet: `[entity_id, entity_type, attrs_json, t_start, t_end, source]`
-- edges parquet: `[src_id, dst_id, rel_type, attrs_json, ts, source, confidence]`
-
-Key properties:
-- deterministic IDs (`sha256` with type prefixes)
-- `attrs_json` stored as JSON strings (not nested structs)
-- entity dedup by `entity_id`
-- edge exact dedup by `(src,dst,rel_type,ts,attrs_json)`
-- provenance in `source`
-
-Outputs:
-- `data/csts/envA_entities.parquet`
-- `data/csts/envA_edges.parquet`
-- `data/csts/envB_entities.parquet`
-- `data/csts/envB_edges.parquet`
-
-### Milestone 4: Event-Centric Baseline LM Pipeline
-Implemented:
-- `src/baselines/event_features.py`
-- `experiments/run_train_eval_lm.py` with `--baseline`
-- deterministic logistic-regression fallback trainer (pure Python) if sklearn unavailable
-- threshold sweep metrics (`best_f1`, `best_f1_threshold`)
-- diagnostics (class distribution, score stats, predictions)
-- leakage checks and guardrails
-
-Outputs:
-- `results/metrics/lm_baseline_envA_to_envA.json`
-- `results/metrics/lm_baseline_envA_to_envB.json`
-
-### Milestone 5: CSTS LM Features + Transfer Table
-Implemented:
-- `src/csts/features_lm.py`
-- `experiments/run_train_eval_lm.py` with `--csts`
-- `experiments/run_all_transfer.py`
-- `results/tables/table_transfer.csv`
-
-CSTS LM features include:
-- auth graph counts / unique destinations / new destination ratio
-- connectivity reachability and destination rarity
-- proc/file edge counts
-- graph degree and two-hop expansion
-- train-only history enforcement for historical features
-
-Outputs:
-- `results/metrics/lm_csts_envA_to_envA.json`
-- `results/metrics/lm_csts_envA_to_envB.json`
-- `results/tables/table_transfer.csv`
-
-### Robustness Extension: Schema-Breakage Targeted Perturbation Harness
-Implemented (beyond original plan milestone naming):
-- `experiments/run_schema_perturb.py`
-- `experiments/run_robustness_eval.py`
-- targeted perturbations for `envB` raw test telemetry (`P0..P3`)
-
-Perturbations include:
-- baseline-critical field rename/delete targeting
-- timestamp format shifts
-- nested JSON reshapes
-- value-type coercions
-- label fields protected (not perturbed)
-
-CSTS robustness additions:
-- alias recovery in adapters for renamed `envB` fields
-- tolerant parsing for nested JSON wrappers and type coercions
-
-Outputs:
-- `data/perturb/envB/P0..P3/*`
-- `results/tables/table_robustness.csv`
-
-### ZDT Transfer Extension (Flow-Centric)
-Implemented:
-- `src/baselines/event_features_zdt.py`
-- `src/csts/features_zdt.py`
-- `experiments/run_train_eval_zdt.py`
-- `experiments/run_zdt_transfer.py`
-- `results/tables/table_zdt_transfer.csv`
-
-ZDT baseline features:
-- `src_ip_count`
-- `dst_ip_count`
-- `unique_ports`
-- `total_bytes`
-- `new_dst_ratio` (raw-field based)
-
-ZDT CSTS features:
-- canonical host / `CONNECTS_TO` graph features
-- `two_hop_expansion`
-- `dst_host_rarity_score` (training-only)
-- degree metrics
-- `new_dst_ratio`
-
-Additional diagnostics added:
-- score means by class (positive vs negative)
-- `AUROC(scores)` vs `AUROC(1-scores)`
-- score inversion detection flag
-
-## Repository Structure
-
-- `experiments/`
-  - CLI entrypoints for data generation, substrate builds, and evaluations
-- `src/csts/`
-  - schema, ID normalization, adapters, substrate builder, CSTS feature pipelines
-- `src/baselines/`
-  - event-centric baseline feature pipelines (LM and ZDT)
-- `data/raw/`
-  - synthetic raw telemetry per environment
-- `data/csts/`
-  - canonical substrate parquet outputs
-- `data/perturb/`
-  - schema perturbation variants for robustness experiments
-- `results/metrics/`
-  - JSON metrics outputs and run manifest
-- `results/tables/`
-  - aggregate CSV tables for paper/reporting
-
-## How To Reproduce (End-to-End)
-
-### 1) Install (Editable)
 ```powershell
 python -m pip install -e .
+python -m pytest -q
 ```
 
-### 2) Generate Synthetic Data
+Reproduce all synthetic experiments:
+
 ```powershell
 python -m experiments.make_synth_data --seed 42
-```
-
-### 3) Build CSTS Substrates
-Run sequentially (recommended) to avoid accidental races while data is being regenerated.
-
-```powershell
 python -m experiments.run_build_substrate --env envA
 python -m experiments.run_build_substrate --env envB
-```
-
-### 4) LM Transfer (Baseline and CSTS)
-Run combined transfer table:
-
-```powershell
 python -m experiments.run_all_transfer --seed 42
+python -m experiments.run_zdt_transfer --seed 42
+python -m experiments.run_robustness_eval --seed 42
+python -m experiments.run_required_tables
 ```
 
-Or run directly:
+## Synthetic Experiments
+
+The deterministic generator creates authentication, flow, and process/file telemetry for two environments:
+
+- `envA`: the reference/training schema and distribution;
+- `envB`: alternate fields, representational gaps, and different missingness.
+
+| Method | Representation |
+|---|---|
+| Baseline | Features built directly from source CSV fields |
+| CSTS | Features built from canonical entities and relationships |
+
+Experiment families:
+
+1. **LM transfer** evaluates a lateral-movement proxy in-domain and across environments.
+2. **Schema robustness** applies deterministic P0-P3 perturbations to isolated EnvB copies.
+3. **ZDT transfer** evaluates a flow-centric task and reports score-polarity diagnostics.
+
+The robustness runner never replaces `data/raw/envB`. Each level runs in a disposable workspace with isolated inputs, substrates, and metrics. `results/metrics/robustness_status.json` classifies each stage as `success`, `expected_failure`, or `unexpected_failure`.
+
+## Email Ingestion
+
+### Support matrix
+
+| Dataset family | Adapter | Acquisition | Mailbox policy |
+|---|---:|---|---|
+| Sting9 | Available | Authorized local/public export | Source-scoped |
+| Phishing Pot | Available | Authorized local/public EML | Redacted |
+| Enron | Available | Authorized local/public EML | Retained |
+| EPVME | Available | Authorized local/public EML | Source-scoped |
+| MeAJOR | Available | Authorized local/public CSV | Source-scoped |
+| 2025 merged phishing benchmark | Available | Authorized local/public CSV | Source-scoped |
+| 2026 LLM phishing corpus | Available | Authorized local/public CSV | Source-scoped |
+| Cambridge phishing/spam/Abusix | Contract only | Restricted authorization required | Redacted |
+
+“Adapter available” means a compatible local EML file, EML directory, or CSV export can be ingested. It does not mean the corpus is bundled or downloaded.
+
+### 1. Review capability manifests
+
+`configs/email_datasets/` records whether source concepts are observed, derived, redacted, unavailable, missing, or not applicable.
 
 ```powershell
-python -m experiments.run_train_eval_lm --baseline --train envA --test envA --seed 42
-python -m experiments.run_train_eval_lm --baseline --train envA --test envB --seed 42
-python -m experiments.run_train_eval_lm --csts --train envA --test envA --seed 42
-python -m experiments.run_train_eval_lm --csts --train envA --test envB --seed 42
+python -m experiments.generate_email_manifests
 ```
 
-### 5) Schema-Perturbation Robustness
+### 2. Freeze an authorized snapshot
+
 ```powershell
+python -m experiments.acquire_email_dataset `
+  --dataset enron `
+  --snapshot 2026-09-03 `
+  --source C:\path\to\authorized\enron `
+  --source-uri https://example.org/source `
+  --release release-name `
+  --license-name "Dataset license" `
+  --license-uri https://example.org/license
+```
+
+Acquisition preserves filenames, computes SHA-256 checksums, records retrieval/source/license/adapter versions, and refuses to overwrite snapshots. Restricted Cambridge data is never presented as acquired. Large raw corpora are ignored by Git.
+
+### 3. Materialize CSTS
+
+```powershell
+python -m experiments.ingest_email_dataset --dataset enron --snapshot 2026-09-03
+```
+
+For local staging:
+
+```powershell
+python -m experiments.ingest_email_dataset `
+  --dataset phishing_pot `
+  --snapshot local-test `
+  --input C:\path\to\eml-directory
+```
+
+Outputs remain physically source-scoped:
+
+```text
+data/csts/email/<dataset>/<snapshot>/
+    entities.parquet
+    edges.parquet
+    observations.parquet
+    attribute_history.parquet
+    annotations.parquet
+    provenance.parquet
+    artifacts.parquet
+```
+
+There is deliberately no canonical “giant email dataset.” Federation is a derived view over shared semantics and retained lineage.
+
+### 4. Profile materializations
+
+```powershell
+python -m experiments.profile_email_datasets
+```
+
+Profiles report message/time coverage, identities, domains, URLs, attachments, authentication coverage, annotations, observability, and parsing issues where supported. Absent corpora are listed as unavailable, never assigned invented counts.
+
+## Canonical Semantics
+
+### Core vocabulary
+
+Core entities: `Host`, `User`, `Process`, `File`, `NetworkFlow`, `CloudResource`, `Credential`, and `ExternalEntity`.
+
+Core relationships: `AUTHENTICATES_TO`, `EXECUTES`, `CONNECTS_TO`, `READS`, `WRITES`, `MODIFIES`, `SPAWNS`, `OWNS`, and `ASSOCIATED_WITH`.
+
+### Email vocabulary
+
+Email entities include `EmailMessage`, `Mailbox`, `Domain`, `URL`, `DKIMSelector`, `IPAddress`, and `ASN`. Relationships include `SENT_BY`, `SENT_TO`, `HAS_MAILBOX`, `USES_DOMAIN`, `CONTAINS_URL`, `HAS_ATTACHMENT`, `SIGNED_BY`, `REPLY_TO`, `RESOLVES_TO`, `USES_IP`, and `ANNOUNCED_BY`.
+
+`COMMUNICATES_WITH` is derived aggregation, not a message event.
+
+`IPAddress` is not `Host`. Time-bounded `USES_IP` and `ANNOUNCED_BY` facts support NAT, dynamic assignment, shared addresses, cloud reassignment, and changing ASN announcements without inventing host identity.
+
+### Authentication and missingness
+
+SPF, DKIM, DMARC, and ARC are observations, not entities. Unobserved authentication never becomes failure. Enron authentication is explicitly `UNAVAILABLE`; the adapter does not synthesize modern results.
+
+Evidence provenance describes how a fact was obtained: `OBSERVED`, `DERIVED`, `RECONSTRUCTED`, or `SYNTHETIC`.
+
+Observability independently describes visibility: `OBSERVED`, `MISSING`, `REDACTED`, `UNAVAILABLE`, or `NOT_APPLICABLE`.
+
+### Time, identity, and privacy
+
+- `event_time` records occurrence time.
+- `ingestion_time` records arrival into CSTS.
+- `valid_from` and `valid_to` bound historical validity.
+- Legacy `ts`, `t_start`, and `t_end` remain supported.
+- Trustworthy Message-IDs are normalized and dataset-scoped.
+- Missing/malformed Message-IDs use deterministic evidence fingerprints.
+- Reused IDs with different evidence are not aggressively merged.
+- Mailboxes support `RETAIN`, `HASH`, `REDACT`, and `SOURCE_SCOPED`.
+- Display names alone never establish human identity.
+- Labels and LLM origin remain annotations, outside canonical state.
+
+### Safe parsing
+
+The RFC/MIME parser preserves addresses, routing/authentication headers, DKIM/ARC evidence, MIME text, URL extraction, attachment metadata and hashes, raw header evidence, and warnings. It never executes attachments, scripts, or active HTML.
+
+## Repository Layout
+
+```text
+configs/email_datasets/       capability manifests
+data/raw/                     immutable snapshots and synthetic inputs
+data/csts/                    canonical parquet materializations
+data/perturb/                 deterministic schema perturbations
+experiments/                  runnable CLIs
+results/email_mappings/       source-to-CSTS mapping reports
+results/email_profiles/       per-dataset profiles
+results/metrics/              metrics and run manifests
+results/tables/               LaTeX-ready CSV tables
+src/baselines/                event-centric feature builders
+src/csts/adapters/            legacy telemetry adapters
+src/csts/core/                domain-neutral semantics
+src/csts/domains/email/       email parser, policies, and adapters
+tests/                        unit and compatibility tests
+```
+
+## Outputs
+
+| Output | Purpose |
+|---|---|
+| `table_transfer.csv` | LM baseline/CSTS transfer metrics |
+| `table_robustness.csv` | P0-P3 perturbation results |
+| `table_zdt_transfer.csv` | ZDT transfer comparison |
+| `table_email_dataset_profiles.csv` | Email snapshot availability and profiles |
+| `table_email_mapping_coverage.csv` | Source-to-CSTS engineering coverage |
+| `table_perturb.csv` | Workspace alias for robustness results |
+| `table_integration.csv` | Workspace alias for ZDT integration results |
+
+Mapping coverage is an engineering artifact, not a measure of dataset quality, scientific validity, or model performance.
+
+## Validation
+
+Most experiment commands accept `--seed`; the default is `42`. IDs use deterministic normalization and SHA-256 derivation. Parquet tables enforce stable column ordering.
+
+The test suite covers legacy compatibility, IDs, temporal validity, provenance, observability, authentication, annotations, serialization, EML parsing, attachment hashing, privacy, all public/manual adapter families, Cambridge refusal, Message-ID collisions, and robustness isolation.
+
+Full regression gate:
+
+```powershell
+python -m pytest -q
+python -m experiments.make_synth_data --seed 42
+python -m experiments.run_build_substrate --env envA
+python -m experiments.run_build_substrate --env envB
+python -m experiments.run_all_transfer --seed 42
+python -m experiments.run_zdt_transfer --seed 42
 python -m experiments.run_robustness_eval --seed 42
 ```
 
-This generates:
-- perturbed `envB` variants (`P0..P3`)
-- robustness evaluation table (`results/tables/table_robustness.csv`)
+## Known Limitations
 
-### 6) ZDT Transfer (Baseline and CSTS)
-```powershell
-python -m experiments.run_zdt_transfer --seed 42
-```
+- Real email corpora are not redistributed. Profiles remain unavailable until authorized snapshots are materialized.
+- Exact structured releases may require small, versioned field-alias additions after their frozen schemas are inspected.
+- Enron alias resolution is deliberately conservative.
+- Cross-corpus duplicate detection uses checksums, Message-ID behavior, and source evidence; semantic similarity is not canonical identity resolution.
+- ZDT cross-environment polarity can be unstable. Diagnostics report class score means, direct/flipped AUROC, and inversion flags.
+- This is a research harness, not a production email-processing service.
 
-This generates:
-- `results/metrics/zdt_*`
-- `results/tables/table_zdt_transfer.csv`
-
-## Key Outputs and What They Mean
-
-### `results/tables/table_transfer.csv`
-LM transfer summary for baseline vs CSTS:
-- in-domain (`envA->envA`)
-- cross-domain (`envA->envB`)
-
-Columns:
-- `f1_at_0p5`, `precision_at_0p5`, `recall_at_0p5`
-- `auroc`
-- `best_f1`, `best_f1_threshold`
-
-### `results/tables/table_robustness.csv`
-Schema perturbation robustness summary across perturb levels `P0..P3` for baseline and CSTS.
-
-Use this to compare degradation trends as schema-breakage severity increases.
-
-### `results/tables/table_zdt_transfer.csv`
-Flow-centric ZDT transfer summary for baseline vs CSTS:
-- in-domain (`envA->envA`)
-- cross-domain (`envA->envB`)
-
-This table should be interpreted with the score diagnostics printed by `run_train_eval_zdt`, especially when inversion is detected.
-
-## Reproducibility and Determinism
-
-Most CLIs accept `--seed` (default `42`).
-
-Metrics runs write a manifest:
-- `results/metrics/run_manifest.json`
-
-Manifest fields include:
-- `git_commit` (if available)
-- `seed`
-- `window_minutes`
-- `train_env` / `test_env`
-- `method`
-- `timestamp`
-
-## Diagnostics and Guardrails Implemented
-
-### Leakage guardrails
-- label column is excluded from feature matrices (explicit checks)
-- CSTS history-based features (`new_dst_*`, rarity) use train-only history/statistics
-- train-only history mode is asserted in CSTS feature builders
-
-### Threshold robustness
-Metrics include both:
-- `f1_at_0p5`
-- `best_f1` with `best_f1_threshold`
-
-### Score inversion diagnostics (especially ZDT)
-For ZDT runs the evaluator prints:
-- mean predicted score for positives vs negatives
-- `AUROC(scores)`
-- `AUROC(1-scores)`
-- `score_inversion_likely`
-
-This prevents misinterpreting inverted scoring as complete failure.
-
-## Current Caveats / Known Issues
-
-### 1) ZDT CSTS cross-domain polarity / inversion remains unresolved
-Current state:
-- ZDT synthetic data was improved to reduce sparsity and avoid trivial separability for the baseline
-- baseline ZDT now produces plausible non-degenerate metrics
-- CSTS ZDT cross-domain still exhibits score inversion in some runs/settings
-
-A minimal polarity-stability patch was attempted in `experiments/run_train_eval_zdt.py`:
-- prints per-feature class means in train/test
-- detects sign flips
-- applies train-only transform to flipped features (clip to train p5/p95 then abs deviation from train mean)
-
-This patch did **not** fully resolve the CSTS ZDT cross-domain inversion issue.
-
-Implication:
-- `table_zdt_transfer.csv` is useful for diagnosis and method iteration,
-- but ZDT CSTS cross-domain results should be treated as a work-in-progress until inversion is corrected.
-
-### 2) This repo intentionally includes generated artifacts
-The current commit includes generated:
-- raw data
-- CSTS parquet outputs
-- perturbation variants
-- metrics and tables
-
-That is helpful for reproducibility/review, but it increases repo size and churn.
-
-### 3) Local temp artifacts are not part of committed outputs
-Examples left untracked locally (if present):
-- `__pycache__/`
-- `data/perturb/_envB_backup_tmp/`
-- `experiments/_write_test.tmp`
-
-## Suggested Next Steps
-
-1. Fix ZDT CSTS cross-domain inversion (train-only rank/orientation stabilization)
-2. Add a clean `.gitignore` for caches/temp backups while keeping intentional generated artifacts tracked
-3. Add a small `Makefile`/`justfile` for reproducible experiment commands
-4. Add unit tests for ZDT feature builders and polarity diagnostics
-
-## Quick Command Reference
+## Command Reference
 
 ```powershell
-# Install
+# Installation and tests
 python -m pip install -e .
+python -m pytest -q
 
-# Generate synthetic raw telemetry
+# Synthetic telemetry and CSTS substrate
 python -m experiments.make_synth_data --seed 42
-
-# Build CSTS substrates
 python -m experiments.run_build_substrate --env envA
 python -m experiments.run_build_substrate --env envB
 
-# LM transfer summary table
+# Transfer and robustness experiments
 python -m experiments.run_all_transfer --seed 42
-
-# Schema perturbation robustness table
-python -m experiments.run_robustness_eval --seed 42
-
-# ZDT transfer summary table
 python -m experiments.run_zdt_transfer --seed 42
+python -m experiments.run_robustness_eval --seed 42
+python -m experiments.run_required_tables
+
+# Email ingestion
+python -m experiments.generate_email_manifests
+python -m experiments.acquire_email_dataset --help
+python -m experiments.ingest_email_dataset --help
+python -m experiments.profile_email_datasets
 ```
