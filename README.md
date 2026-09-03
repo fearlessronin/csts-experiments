@@ -6,6 +6,27 @@ CSTS Experiments is a reproducible research harness for evaluating a Canonical S
 
 > Representation transformation is necessary; repeated source-semantic remapping should not be.
 
+## At a glance
+
+| Area | Current status |
+|---|---|
+| Core CSTS substrate | Implemented and regression-tested |
+| LM and ZDT experiments | Reproducible with deterministic synthetic data |
+| Email-CSTS | RFC/MIME, CSV, identity, authentication, time quality, and lineage implemented |
+| Real snapshots | EPVME and MeAJOR materialized locally; payloads excluded from Git |
+| Real two-class baseline | Complete on 18,650 MeAJOR messages |
+| Learning objects | Entity, interaction, subgraph, and motif states validated |
+| Paper package | Tables, SVG figures, manifest, refresh notes, and handoff generated |
+| Test status | 35 tests passing |
+
+## Navigation
+
+- **Concepts:** [What CSTS is](#1-what-csts-is), [problem](#2-the-problem-csts-solves), [architecture](#3-core-architectural-principle), and [event normalization comparison](#4-csts-vs-event-normalization)
+- **Semantics:** [substrate](#5-canonical-substrate), [entities](#6-entities), [relations](#7-relations), [observations](#8-observations), [time](#9-time), and [provenance](#10-provenance-and-observability)
+- **Email and modeling:** [Email-CSTS](#12-email-csts), [learning objects](#13-learning-objects), and [model views](#14-model-views)
+- **Data and experiments:** [datasets](#15-supported-datasets), [snapshot policy](#16-dataset-storage-and-snapshot-policy), [email experiments](#18-email-experiments), and [results](#19-results-summary)
+- **Using the repository:** [reproduction](#20-reproduction-instructions), [repository structure](#21-repository-structure), [Cyber Dynamics boundary](#22-relationship-to-cyber-dynamics), and [limitations](#23-limitations)
+
 ## 1. What CSTS is
 
 CSTS is the stable semantic layer between raw telemetry and analytical models:
