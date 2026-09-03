@@ -6,6 +6,11 @@ data/raw/epvme/*/
 data/raw/major/*/
 data/raw/phishing_merged_2025/*/
 data/raw/llm_phishing_2026/*/
+data/staged/
+data/csts/email/
+# Tiny, license-safe fixtures remain tracked despite the broad data policy.
+!data/fixtures/
+!data/fixtures/**
 __pycache__/
 *.py[cod]
 *.egg-info/

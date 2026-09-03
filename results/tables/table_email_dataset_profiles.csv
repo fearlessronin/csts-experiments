@@ -2,7 +2,7 @@ dataset,snapshot,status,messages,date_min,date_max,unique_senders,unique_recipie
 sting9,,unavailable,,,,,,,,,,,,,,,,,,,,,,
 phishing_pot,,unavailable,,,,,,,,,,,,,,,,,,,,,,
 enron,,unavailable,,,,,,,,,,,,,,,,,,,,,,
-epvme,,unavailable,,,,,,,,,,,,,,,,,,,,,,
+epvme,git-f559178d-20260903,available,49136,0102-02-02T11:39:51+02:00,2102-03-16T23:16:56+08:00,50711,89058,139769,16554,37453,9214,0.00038668186258547705,0.00028492347769456204,0.00024422012373819603,0.0,0.14588082057961577,1.0,not_materialized,0.9287894822533377,True,"{""attack_scenario"": 49136}","{""OBSERVED"": 45}",23163,0
 major,,unavailable,,,,,,,,,,,,,,,,,,,,,,
 phishing_merged_2025,,unavailable,,,,,,,,,,,,,,,,,,,,,,
 llm_phishing_2026,,unavailable,,,,,,,,,,,,,,,,,,,,,,

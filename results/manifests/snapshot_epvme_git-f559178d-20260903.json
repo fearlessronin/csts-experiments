@@ -1,0 +1,57 @@
+﻿{
+    "dataset_id":  "epvme",
+    "display_name":  "EPVME",
+    "source_uri":  "https://github.com/sunknighteric/EPVME-Dataset",
+    "snapshot_id":  "git-f559178d-20260903",
+    "release":  "f559178dafb015df4e6b35627c495237e6e2c560",
+    "retrieved_at":  "2026-09-03T19:19:39.801656+00:00",
+    "license_name":  "GPL-3.0",
+    "license_uri":  "https://github.com/sunknighteric/EPVME-Dataset/blob/f559178dafb015df4e6b35627c495237e6e2c560/LICENSE",
+    "license_text_hash":  "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
+    "artifacts":  [
+                      {
+                          "filename":  "EPVME_1.zip",
+                          "sha256":  "3e4e18371f2dc08a9668b1c0309c91e19a612a5068021e245cb6005e92958b97"
+                      },
+                      {
+                          "filename":  "EPVME_2.zip",
+                          "sha256":  "6e47779c7810aa02bac83e064abc6bef1ad5d599b9d32d0744d4595dc19caeac"
+                      },
+                      {
+                          "filename":  "EPVME_3.zip",
+                          "sha256":  "6c3993b1624b42d9832ee4f4119b4dc05702f1d6ece4f644b69abf9b15973e95"
+                      },
+                      {
+                          "filename":  "EPVME_4.zip",
+                          "sha256":  "c58075919e1b2e349515f78529b9099e727ea70aca4790523604e1b3f10e9fcc"
+                      },
+                      {
+                          "filename":  "EPVME_5.zip",
+                          "sha256":  "e3ede08059236238c2c8815ea57c6afab6dd0af05834d93d97949f1dccb9b800"
+                      },
+                      {
+                          "filename":  "EPVME_6.zip",
+                          "sha256":  "4d0bb77d6a21ec80a31f714e704dbfcb2c035bd5318527621409f11ffa0990a2"
+                      },
+                      {
+                          "filename":  "EPVME_7.zip",
+                          "sha256":  "7ce8668590f66a86bcd79301ebaefce7101adfb469b4ad70b7e339b3d01ace8f"
+                      },
+                      {
+                          "filename":  "EPVME_8.zip",
+                          "sha256":  "45204efa6841b43580860ae28c3d002e26fedb38098ff52cc0fa5ffd7afe41ca"
+                      },
+                      {
+                          "filename":  "LICENSE",
+                          "sha256":  "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+                      },
+                      {
+                          "filename":  "README.md",
+                          "sha256":  "d1868a34e783ca118dd785aabb7155b09f8f4b4c765cc74695aebfcba322f6ea"
+                      }
+                  ],
+    "adapter_name":  "epvme_adapter",
+    "adapter_version":  "1",
+    "mapping_profile_version":  "1",
+    "notes":  "Raw artifacts are immutable after acquisition."
+}

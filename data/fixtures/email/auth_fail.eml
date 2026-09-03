@@ -1,0 +1,9 @@
+Message-ID: <fixture-fail@example.test>
+Date: Tue, 2 Jan 2024 11:00:00 +0000
+From: Notice <notice@example.test>
+To: redacted-recipient@example.invalid
+Authentication-Results: mx.example.net; spf=fail; dkim=none; dmarc=fail
+Subject: Synthetic security notice
+Content-Type: text/plain; charset=utf-8
+
+Synthetic fixture. Review https://example.test/review only in a test parser.

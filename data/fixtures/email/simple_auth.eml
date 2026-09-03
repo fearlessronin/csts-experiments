@@ -1,0 +1,11 @@
+Message-ID: <fixture-auth@example.test>
+Date: Tue, 2 Jan 2024 10:00:00 +0000
+From: Alice <alice@example.test>
+To: Bob <bob@example.net>
+Received: from relay.example.test by mx.example.net
+Authentication-Results: mx.example.net; spf=pass; dkim=pass; dmarc=pass
+DKIM-Signature: v=1; d=example.test; s=fixture;
+Subject: Synthetic benign fixture
+Content-Type: text/plain; charset=utf-8
+
+This synthetic message exists only for tests and demonstrations.

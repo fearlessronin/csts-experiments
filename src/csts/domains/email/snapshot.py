@@ -23,4 +23,8 @@ def load_snapshot_manifest(path: Path) -> SnapshotManifest:
 
 def write_snapshot_manifest(path: Path, manifest: SnapshotManifest) -> None:
     if path.exists(): raise FileExistsError(f"refusing to overwrite frozen snapshot manifest: {path}")
-    manifest.validate(); path.parent.mkdir(parents=True,exist_ok=True); path.write_text(json.dumps(asdict(manifest),indent=2)+"\n",encoding="utf-8")
+    manifest.validate(); path.parent.mkdir(parents=True,exist_ok=True); payload=json.dumps(asdict(manifest),indent=2)+"\n"; path.write_text(payload,encoding="utf-8")
+    # JSON is valid YAML 1.2; retain both conventional names for tooling interoperability.
+    (path.parent/"snapshot.yaml").write_text(payload,encoding="utf-8")
+    checks="".join(f"{item['sha256']}  {item['filename']}\n" for item in manifest.artifacts)
+    (path.parent/"checksums.sha256").write_text(checks,encoding="utf-8")

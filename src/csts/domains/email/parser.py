@@ -24,9 +24,17 @@ class ParsedEmail:
     raw_headers: str; warnings: list[str]=field(default_factory=list)
 
 def _addresses(msg: Message, name: str, warnings: list[str]) -> list[str]:
-    values=msg.get_all(name, [])
-    try: return [addr.strip().lower() for _,addr in getaddresses(values) if addr.strip()]
+    try:
+        values=msg.get_all(name, [])
+        return [addr.strip().lower() for _,addr in getaddresses(values) if addr.strip()]
     except Exception as exc: warnings.append(f"{name}: {exc}"); return []
+
+def _headers(msg: Message,name: str,warnings: list[str]) -> list[str]:
+    try: return [str(v) for v in msg.get_all(name,[])]
+    except Exception as exc: warnings.append(f"{name}: {exc}"); return []
+
+def _header(msg: Message,name: str,warnings: list[str]) -> str | None:
+    values=_headers(msg,name,warnings); return values[0].strip() if values and values[0].strip() else None
 
 def parse_eml(raw: bytes) -> ParsedEmail:
     warnings: list[str]=[]
@@ -36,8 +44,9 @@ def parse_eml(raw: bytes) -> ParsedEmail:
     defects=getattr(msg, "defects", ())
     warnings.extend(f"defect:{type(d).__name__}:{d}" for d in defects)
     date=None
-    if msg.get("Date"):
-        try: date=parsedate_to_datetime(str(msg["Date"])).isoformat()
+    raw_date=_header(msg,"Date",warnings)
+    if raw_date:
+        try: date=parsedate_to_datetime(raw_date).isoformat()
         except Exception as exc: warnings.append(f"Date: {exc}")
     plain: list[str]=[]; html: list[str]=[]; attachments: list[ParsedAttachment]=[]
     for part in msg.walk():
@@ -54,5 +63,7 @@ def parse_eml(raw: bytes) -> ParsedEmail:
     raw_headers=raw[:header_end if header_end >= 0 else len(raw)].decode("utf-8", errors="replace")
     texts=plain+html
     urls=sorted({u.rstrip(".,);]") for text in texts for u in URL_RE.findall(text)})
-    raw_mid=str(msg.get("Message-ID", "")).strip() or None
-    return ParsedEmail(raw_mid, date, _addresses(msg,"From",warnings), _addresses(msg,"To",warnings), _addresses(msg,"Cc",warnings), _addresses(msg,"Bcc",warnings), _addresses(msg,"Reply-To",warnings), str(msg.get("Return-Path", "")).strip() or None, str(msg.get("Subject", "")).strip() or None, [str(v) for v in msg.get_all("Received",[])], [str(v) for v in msg.get_all("Authentication-Results",[])], [f"{k}: {v}" for k,v in msg.items() if k.lower().startswith("arc-")], [str(v) for v in msg.get_all("DKIM-Signature",[])], plain, html, attachments, urls, raw_headers, warnings)
+    raw_mid=_header(msg,"Message-ID",warnings)
+    try: arc_headers=[f"{k}: {v}" for k,v in msg.items() if k.lower().startswith("arc-")]
+    except Exception as exc: warnings.append(f"ARC: {exc}"); arc_headers=[]
+    return ParsedEmail(raw_mid, date, _addresses(msg,"From",warnings), _addresses(msg,"To",warnings), _addresses(msg,"Cc",warnings), _addresses(msg,"Bcc",warnings), _addresses(msg,"Reply-To",warnings), _header(msg,"Return-Path",warnings), _header(msg,"Subject",warnings), _headers(msg,"Received",warnings), _headers(msg,"Authentication-Results",warnings), arc_headers, _headers(msg,"DKIM-Signature",warnings), plain, html, attachments, urls, raw_headers, warnings)

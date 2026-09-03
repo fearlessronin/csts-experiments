@@ -14,6 +14,7 @@ Forecasting, macrostates, regimes, random walks, transition kernels, first-passa
 - [Quick start](#quick-start)
 - [Synthetic experiments](#synthetic-experiments)
 - [Email ingestion](#email-ingestion)
+- [Temporal learning objects](#temporal-learning-objects)
 - [Canonical semantics](#canonical-semantics)
 - [Repository layout](#repository-layout)
 - [Outputs](#outputs)
@@ -77,6 +78,18 @@ Experiment families:
 The robustness runner never replaces `data/raw/envB`. Each level runs in a disposable workspace with isolated inputs, substrates, and metrics. `results/metrics/robustness_status.json` classifies each stage as `success`, `expected_failure`, or `unexpected_failure`.
 
 ## Email Ingestion
+
+### Frozen real-data snapshot
+
+One public corpus has been acquired and validated locally:
+
+| Dataset | Snapshot | Raw size | Messages | Git status |
+|---|---|---:|---:|---|
+| EPVME | `git-f559178d-20260903` | 171,870,261 bytes | 49,136 | Raw data and full CSTS output ignored |
+
+The snapshot is pinned to upstream commit `f559178dafb015df4e6b35627c495237e6e2c560` and its original GPL-3.0 ZIP artifacts. The committed `results/manifests/` records contain the source URI, retrieval time, license information, filenames, and SHA-256 checksums. Full real datasets are **not stored in Git**.
+
+The real EPVME CSTS materialization contains 404,891 entities, 396,396 relations, 45 authentication observations, 49,136 annotations, 49,136 provenance rows, and 49,136 artifact references. Real-schema validation found malformed address groups, invalid IDNA domain characters, malformed URL ports, and historically implausible source dates. These are retained as warnings/raw evidence instead of crashing ingestion or being silently repaired.
 
 ### Support matrix
 
@@ -154,6 +167,52 @@ python -m experiments.profile_email_datasets
 
 Profiles report message/time coverage, identities, domains, URLs, attachments, authentication coverage, annotations, observability, and parsing issues where supported. Absent corpora are listed as unavailable, never assigned invented counts.
 
+Validate a frozen source schema explicitly:
+
+```powershell
+python -m experiments.validate_email_schemas `
+  --dataset epvme `
+  --snapshot git-f559178d-20260903
+```
+
+## Temporal Learning Objects
+
+The generic temporal layer operates only on canonical CSTS event and valid time. It provides tumbling/sliding windows, sessionization, entity and interaction histories, bounded temporal joins, and adjacent-window traces.
+
+The four paper learning objects are derived views, not ontology entities:
+
+```text
+Sources
+   |
+   v
+CSTS canonical substrate
+   |
+   +--> EntityState
+   +--> InteractionState
+   +--> SubgraphState
+   +--> MotifState
+           |
+           +--> tabular
+           +--> graph
+           +--> sequence
+           +--> temporal trace
+           +--> downstream Cyber Dynamics
+```
+
+Each object retains its focal object, entity/relation membership, bounded temporal support, derived summaries, provenance references, observability summary, and versioned construction policy. Labels are rejected from learning-object summaries.
+
+Email wrappers provide message, sender, mailbox, domain, authentication, interaction, subgraph, and motif state policies without creating a parallel state model. Supported motif templates cover sender fan-out, repeated sender-recipient interaction, domain-to-many-mailboxes, repeated URL/domain use, authentication instability, and repeated message/domain interaction.
+
+All four model exports reuse the same canonical objects and never reparse raw messages or repeat identity resolution.
+
+Run the conditional email suite with:
+
+```powershell
+python -m experiments.run_email_baselines --all --seed 42
+```
+
+Unsupported experiments are explicit. EPVME is controlled malicious/synthetic data with no benign class, so snapshot classification is not forced. MeAJOR-to-merged transfer, Enron temporal analysis, and LLM-origin stratification remain skipped until their required immutable snapshots are available.
+
 ## Canonical Semantics
 
 ### Core vocabulary
@@ -211,6 +270,8 @@ src/baselines/                event-centric feature builders
 src/csts/adapters/            legacy telemetry adapters
 src/csts/core/                domain-neutral semantics
 src/csts/domains/email/       email parser, policies, and adapters
+src/csts/learning/            label-free CSTS learning objects and model views
+src/csts/temporal/            generic event/valid-time operators
 tests/                        unit and compatibility tests
 ```
 
@@ -223,6 +284,13 @@ tests/                        unit and compatibility tests
 | `table_zdt_transfer.csv` | ZDT transfer comparison |
 | `table_email_dataset_profiles.csv` | Email snapshot availability and profiles |
 | `table_email_mapping_coverage.csv` | Source-to-CSTS engineering coverage |
+| `table_email_snapshot_baseline.csv` | Conditional snapshot-classification results/status |
+| `table_email_transfer.csv` | Explicit cross-dataset train/test results/status |
+| `table_email_schema_robustness.csv` | Email source representation perturbation coverage |
+| `table_email_substrate_reuse.csv` | Tabular/graph/sequence/trace reuse accounting |
+| `table_email_authentication.csv` | Canonical authentication coverage |
+| `table_enron_temporal.csv` | Enron relational/temporal analysis status |
+| `table_email_llm_shift.csv` | LLM-origin evaluation status |
 | `table_perturb.csv` | Workspace alias for robustness results |
 | `table_integration.csv` | Workspace alias for ZDT integration results |
 
@@ -278,4 +346,6 @@ python -m experiments.generate_email_manifests
 python -m experiments.acquire_email_dataset --help
 python -m experiments.ingest_email_dataset --help
 python -m experiments.profile_email_datasets
+python -m experiments.validate_email_schemas --dataset epvme --snapshot git-f559178d-20260903
+python -m experiments.run_email_baselines --all --seed 42
 ```

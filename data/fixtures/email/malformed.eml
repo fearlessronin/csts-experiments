@@ -1,0 +1,5 @@
+From: Broken Group: user@example.test;
+Date: not-a-date
+Subject: Synthetic malformed fixture
+
+This intentionally malformed synthetic message tests recovery behavior.

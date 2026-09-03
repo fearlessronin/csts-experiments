@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-09-03T19:36:08.023978+00:00",
+  "seed": 42,
+  "available": [
+    {
+      "dataset": "epvme",
+      "snapshot": "git-f559178d-20260903"
+    }
+  ],
+  "status": "complete"
+}

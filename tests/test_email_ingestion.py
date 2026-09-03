@@ -19,6 +19,10 @@ def test_parser_multipart_attachment_and_malformed():
     malformed=parse_eml(b"Bad Header\nbody"); assert malformed.warnings
     assert parse_eml(b"From: a@example.com\n\nbody").message_id is None
 
+def test_real_schema_defects_are_recoverable():
+    parsed=parse_eml(b"From: Broken Group: user@example.test;\nDate: bad\n\nbody http://example.test:%38%37/x")
+    assert parsed.warnings
+
 def test_message_identity_paths_and_snapshot_behavior():
     assert normalize_message_id("<A@B.COM>")=="a@b.com"; assert normalize_message_id("bad") is None
     first,method=message_identity(dataset="d",snapshot="s1",message_id="<a@b>",source_record_id="1",raw_sha256="x"); second,_=message_identity(dataset="d",snapshot="s2",message_id="<a@b>",source_record_id="2",raw_sha256="y")

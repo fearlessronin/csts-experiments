@@ -1,6 +1,6 @@
 """Source-specific policies over a shared, evidence-preserving EML mapper."""
 from __future__ import annotations
-import csv, hashlib, json, re
+import csv, hashlib, json, re, zipfile
 from pathlib import Path
 from typing import Any, Iterable
 from csts.core.observability import Observability
@@ -33,16 +33,22 @@ def _map_parsed(bundle: EmailCSTSBundle, parsed: ParsedEmail, raw: bytes, *, dat
     msg_id,id_method=message_identity(dataset=dataset,snapshot=snapshot,message_id=parsed.message_id,source_record_id=source_record_id,raw_sha256=raw_hash,key_headers=parsed.raw_headers)
     bundle.artifacts.append({"artifact_id":artifact_id,"dataset_id":dataset,"dataset_version":snapshot,"location":source_record_id,"checksum":raw_hash,"media_type":"message/rfc822","record_type":"email","ingestion_time":None})
     bundle.provenance.append(Provenance(prov_id,dataset,snapshot,dataset,source_record_id,artifact_id,f"{dataset}_adapter","1",dataset,"1",None,None,1.0,evidence_class,dataset).to_record())
-    bundle.entities.append(_entity(msg_id,"EmailMessage",{"subject":parsed.subject,"message_id_raw":parsed.message_id,"identity_method":id_method,"has_content":bool(parsed.text_plain or parsed.text_html),"parse_warnings":parsed.warnings},prov_id,parsed.date))
+    message_row=_entity(msg_id,"EmailMessage",{"subject":parsed.subject,"message_id_raw":parsed.message_id,"identity_method":id_method,"has_content":bool(parsed.text_plain or parsed.text_html),"parse_warnings":parsed.warnings},prov_id,parsed.date); bundle.entities.append(message_row)
     for role,addresses in (("SENT_BY",parsed.senders),("SENT_TO",parsed.to+parsed.cc+parsed.bcc)):
         for index,address in enumerate(addresses):
             mailbox_id,stored=mailbox_identity(address,privacy,dataset=dataset,source_key=f"{source_record_id}:{role}:{index}")
             if mailbox_id:
                 bundle.entities.append(_entity(mailbox_id,"Mailbox",{"address":stored},prov_id,observability="OBSERVED" if stored not in {"HASHED"} else "REDACTED")); bundle.edges.append(_edge(msg_id,mailbox_id,role,prov_id,parsed.date))
                 if "@" in address:
-                    domain=normalize_domain(address.rsplit("@",1)[1]); did=domain_id(domain); bundle.entities.append(_entity(did,"Domain",{"domain":domain},prov_id)); bundle.edges.append(_edge(mailbox_id,did,"USES_DOMAIN",prov_id,parsed.date))
+                    try:
+                        domain=normalize_domain(address.rsplit("@",1)[1]); did=domain_id(domain); bundle.entities.append(_entity(did,"Domain",{"domain":domain},prov_id)); bundle.edges.append(_edge(mailbox_id,did,"USES_DOMAIN",prov_id,parsed.date))
+                    except UnicodeError:
+                        parsed.warnings.append(f"invalid IDNA domain preserved only in raw evidence for {role}")
     for url in parsed.urls:
-        uid=url_id(url); bundle.entities.append(_entity(uid,"URL",{"url":url},prov_id)); bundle.edges.append(_edge(msg_id,uid,"CONTAINS_URL",prov_id,parsed.date))
+        try:
+            uid=url_id(url); bundle.entities.append(_entity(uid,"URL",{"url":url},prov_id)); bundle.edges.append(_edge(msg_id,uid,"CONTAINS_URL",prov_id,parsed.date))
+        except (ValueError,UnicodeError):
+            parsed.warnings.append("invalid URL preserved only in raw evidence")
     for attachment in parsed.attachments:
         fid=canonical_id("file",sha256=attachment.sha256); bundle.entities.append(_entity(fid,"File",{"filename":attachment.filename,"sha256":attachment.sha256,"content_type":attachment.content_type,"size":attachment.size},prov_id)); bundle.edges.append(_edge(msg_id,fid,"HAS_ATTACHMENT",prov_id,parsed.date))
     for sig in parsed.dkim_signatures:
@@ -60,13 +66,20 @@ def _map_parsed(bundle: EmailCSTSBundle, parsed: ParsedEmail, raw: bytes, *, dat
     for key,value in (labels or {}).items():
         if value not in (None,""):
             bundle.annotations.append({"annotation_id":canonical_id("annotation",message=msg_id,type=key,value=value,source=dataset),"subject_id":msg_id,"annotation_type":key,"value_json":json.dumps(value),"source":dataset,"confidence":1.0,"event_time":parsed.date,"valid_from":None,"valid_to":None,"provenance_id":prov_id})
+    # Mapping may discover additional recoverable defects after initial parsing.
+    message_attrs=json.loads(message_row["attrs_json"]); message_attrs["parse_warnings"]=parsed.warnings; message_row["attrs_json"]=json.dumps(message_attrs,sort_keys=True)
     bundle.parse_warnings.extend(f"{source_record_id}:{w}" for w in parsed.warnings)
 
 def ingest_dataset(raw_path: Path, *, dataset: str, snapshot: str) -> EmailCSTSBundle:
     if dataset not in DATASET_POLICIES: raise ValueError(f"unsupported dataset: {dataset}")
     if not raw_path.exists(): raise FileNotFoundError(f"raw artifacts absent: {raw_path}")
     privacy,evidence=DATASET_POLICIES[dataset]; bundle=EmailCSTSBundle(); items=[]
-    if raw_path.is_dir(): items=[(str(p.relative_to(raw_path)),p.read_bytes(),{}) for p in sorted(raw_path.rglob("*.eml"))]
+    if raw_path.is_dir():
+        items=[(str(p.relative_to(raw_path)),p.read_bytes(),{}) for p in sorted(raw_path.rglob("*.eml"))]
+        for archive in sorted(raw_path.rglob("*.zip")):
+            with zipfile.ZipFile(archive) as zipped:
+                for name in sorted(n for n in zipped.namelist() if n.lower().endswith(".eml") and not n.endswith("/")):
+                    items.append((f"{archive.name}!{name}",zipped.read(name),{"attack_scenario":Path(name).parts[0] if len(Path(name).parts)>1 else "unknown"}))
     elif raw_path.suffix.lower()==".eml": items=[(raw_path.name,raw_path.read_bytes(),{})]
     elif raw_path.suffix.lower()==".csv":
         with raw_path.open(encoding="utf-8-sig",newline="") as handle:

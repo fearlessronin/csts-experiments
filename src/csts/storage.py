@@ -15,7 +15,7 @@ TABLE_COLUMNS={
 def write_canonical_table(output_dir: str|Path, dataset: str, table: str, records: Iterable[Mapping[str,Any]]) -> Path:
     if table not in TABLE_COLUMNS: raise ValueError(f"unsupported canonical table: {table}")
     columns=TABLE_COLUMNS[table]; rows=[{c:r.get(c) for c in columns} for r in records]
-    frame=pl.DataFrame(rows, strict=False) if rows else pl.DataFrame({c:[] for c in columns})
+    frame=pl.DataFrame(rows, strict=False, infer_schema_length=None) if rows else pl.DataFrame({c:[] for c in columns})
     path=Path(output_dir)/f"{dataset}_{table}.parquet"; path.parent.mkdir(parents=True, exist_ok=True); frame.select(columns).write_parquet(path); return path
 def read_canonical_table(path: str|Path, table: str) -> list[dict[str,Any]]:
     if table not in TABLE_COLUMNS: raise ValueError(f"unsupported canonical table: {table}")
