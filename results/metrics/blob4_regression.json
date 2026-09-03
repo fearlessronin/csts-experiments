@@ -1,0 +1,26 @@
+{
+  "repository_base_commit": "50f368cf79dbc5b79b8dd9a70cb2fdc6e7cdcba1",
+  "python": "3.12.10",
+  "packages": {
+    "polars": "1.44.1",
+    "numpy": "2.4.3",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "pytest": "9.0.2"
+  },
+  "seed": 42,
+  "tests": {"status": "success", "passed": 35},
+  "synthetic_generation": "success",
+  "envA_substrate": "success",
+  "envB_substrate": "success",
+  "lm_regression": "success",
+  "zdt_regression": "success",
+  "robustness_regression": "success_with_documented_expected_source_failures",
+  "email_baseline_suite": "success",
+  "email_consolidation": "success",
+  "artifact_sha256": {
+    "table_email_snapshot_baseline.csv": "5c9f5c2517557e9c296bfe475abcdbb34d7a6653f3618f866c386cb01a3be917",
+    "table_email_authentication.csv": "65a844abd732110536fb167dc68d4180fb62b7ad7d00f8f977394ebb10d5cf6",
+    "email_experiment_manifest.json": "af6b2d9854ced7ce779b1de0c07873683274b93ae8b172bdcf10419ba823a2c6"
+  }
+}

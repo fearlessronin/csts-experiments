@@ -1,0 +1,42 @@
+{
+  "dataset": "epvme",
+  "snapshot": "git-f559178d-20260903",
+  "expected_concepts": [
+    "message",
+    "sender",
+    "recipient",
+    "message_time",
+    "raw_headers",
+    "authentication",
+    "attachments",
+    "urls",
+    "labels"
+  ],
+  "actual_source_fields": "see results/manifests/schema_epvme_git-f559178d-20260903.json",
+  "mapped_concepts": [
+    "message",
+    "sender",
+    "recipient",
+    "message_time",
+    "raw_headers",
+    "authentication",
+    "attachments",
+    "urls",
+    "labels"
+  ],
+  "preserved_residuals": [
+    "raw RFC/MIME headers",
+    "raw artifacts"
+  ],
+  "derived_values": [
+    "canonical identity",
+    "timestamp quality"
+  ],
+  "dropped_fields": [],
+  "unrepresentable_fields": [],
+  "parse_warnings": 23163,
+  "additive_mapping_changes": [
+    "alternate Authentication-Results headers",
+    "Received-SPF syntax"
+  ]
+}

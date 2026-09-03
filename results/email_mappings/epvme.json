@@ -1,5 +1,6 @@
 {
   "dataset": "epvme",
+  "basis": "actual schema when available; otherwise planned capability contract",
   "mappings": [
     {
       "source": "message",

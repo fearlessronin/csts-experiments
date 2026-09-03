@@ -1,351 +1,181 @@
 # CSTS Experiments
 
-CSTS Experiments is a reproducible research harness for testing whether a canonical cyber-semantic substrate transfers more reliably across heterogeneous telemetry environments than source-specific, event-centric representations.
-
-It includes deterministic synthetic telemetry, CSTS graph construction, lateral-movement (LM) and zero-day telemetry (ZDT) transfer experiments, isolated schema perturbations, a domain-neutral semantic core, governed email semantics, safe RFC/MIME parsing, source-scoped email adapters, and reproducible profile/mapping reports.
+CSTS Experiments is a reproducible research harness for evaluating a Canonical Security Telemetry Substrate across heterogeneous cyber data. It contains deterministic LM/ZDT benchmarks, a domain-neutral semantic core, an Email-CSTS extension, temporal learning objects, real-corpus ingestion, and paper-ready evidence.
 
 > CSTS standardizes canonical cyber semantics; it does not standardize downstream analytical models.
 
-Forecasting, macrostates, regimes, random walks, transition kernels, first-passage analysis, and intervention models belong to downstream consumers.
+> Representation transformation is necessary; repeated source-semantic remapping should not be.
 
-## Contents
+## 1. What CSTS is
 
-- [Architecture](#architecture)
-- [Quick start](#quick-start)
-- [Synthetic experiments](#synthetic-experiments)
-- [Email ingestion](#email-ingestion)
-- [Temporal learning objects](#temporal-learning-objects)
-- [Canonical semantics](#canonical-semantics)
-- [Repository layout](#repository-layout)
-- [Outputs](#outputs)
-- [Validation](#validation)
-- [Known limitations](#known-limitations)
-- [Command reference](#command-reference)
-
-## Architecture
+CSTS is the stable semantic layer between raw telemetry and analytical models:
 
 ```text
-heterogeneous source telemetry
-    -> source-specific parser or adapter
-    -> canonical CSTS objects
-    -> model-specific views
-    -> downstream analysis
+raw sources -> source adapters -> CSTS canonical substrate -> learning/state objects -> model views
 ```
 
-CSTS owns stable entities and directed relationships, observations, event/ingestion/valid time, provenance, raw-artifact lineage, explicit observability, temporal history, lifecycle, and externally linked annotations. Domain extensions add governed vocabulary without expanding the global core for every data source.
+It owns identity, typed relations, observations, time, provenance, observability, and external annotation links. It does not prescribe a classifier, graph network, sequence model, or dynamical system.
 
-The legacy LM/ZDT pipelines retain their original compact parquet schemas. Rich canonical objects use additive tables, preserving existing imports and outputs.
+## 2. The problem CSTS solves
 
-## Quick Start
+Cyber pipelines commonly repeat parsing, identity resolution, graph construction, and feature semantics for every source/model pair. This couples models to source schemas and makes transfer claims difficult to audit. CSTS performs source interpretation once, preserves the evidence, and lets downstream consumers project fit-for-purpose views.
 
-Python 3.11 or newer is recommended. Install and test:
+## 3. Core architectural principle
+
+Canonical semantics are stable; downstream representations are disposable. Raw evidence stays source-scoped, canonical objects retain lineage, labels stay external, and unavailable evidence is never converted into a negative fact.
+
+## 4. CSTS vs event normalization
+
+Event normalization aligns field names. CSTS additionally represents persistent entities, directed typed relations, observations, lifecycle and valid time, evidence provenance, explicit missingness, and reproducible identity policy. The included source/event baselines provide the comparison rather than being treated as straw men.
+
+## 5. Canonical substrate
+
+Materializations use seven parquet tables: `entities`, `edges`, `observations`, `attribute_history`, `annotations`, `provenance`, and `artifacts`. Stable IDs and fixed column order make snapshots reproducible.
+
+## 6. Entities
+
+The neutral core includes `Host`, `User`, `Process`, `File`, `NetworkFlow`, `CloudResource`, `Credential`, and `ExternalEntity`. Domain extensions add vocabulary without redefining the core.
+
+## 7. Relations
+
+Core relations include `AUTHENTICATES_TO`, `EXECUTES`, `CONNECTS_TO`, `READS`, `WRITES`, `MODIFIES`, `SPAWNS`, `OWNS`, and `ASSOCIATED_WITH`. Relations are directed, typed, time-aware, and provenance-linked.
+
+## 8. Observations
+
+Measurements and assessments are observations, not entities. Email authentication and timestamp quality are examples. Observations retain evidence, confidence, provenance, and observability.
+
+## 9. Time
+
+CSTS separates event, ingestion, and validity time. The temporal package supplies windows, sessions, histories, bounded joins, and traces. Source timestamps are preserved exactly; derived quality is one of `PLAUSIBLE`, `IMPLAUSIBLE`, `MALFORMED`, `MISSING`, or `AMBIGUOUS` with reason codes.
+
+## 10. Provenance and observability
+
+Evidence classes are `OBSERVED`, `DERIVED`, `RECONSTRUCTED`, and `SYNTHETIC`. Observability independently records `OBSERVED`, `MISSING`, `REDACTED`, `UNAVAILABLE`, or `NOT_APPLICABLE`. Missing authentication is therefore not authentication failure.
+
+## 11. Domain extensions
+
+Extensions live under `src/csts/domains/`. They add governed vocabulary, policies, and adapters while reusing the same core tables and learning-object machinery.
+
+## 12. Email-CSTS
+
+Email entities include messages, mailboxes, domains, URLs, files, IP addresses, ASNs, and DKIM selectors. Relations include sending, receiving, domain use, URL containment, attachments, signatures, resolution, and IP/ASN use. SPF, DKIM, DMARC, and ARC remain observations. The safe RFC/MIME parser never executes HTML, scripts, or attachments.
+
+Mailbox policies support retention, hashing, redaction, and source scoping. Message-ID collision handling falls back to source evidence. Labels and model origin remain annotations and never enter canonical state.
+
+## 13. Learning objects
+
+`EntityState`, `InteractionState`, `SubgraphState`, and `MotifState` are label-free derived objects. Each retains canonical membership, temporal support, provenance, observability, and a versioned construction policy.
+
+## 14. Model views
+
+The same learning objects export to tabular, graph, sequence, and temporal-trace views. View construction does not reread raw messages, repeat identity resolution, or introduce source-specific transformations.
+
+## 15. Supported datasets
+
+| Dataset | Snapshot/status | Role |
+|---|---|---|
+| EPVME | `git-f559178d-20260903` | Controlled adversarial/malicious email |
+| MeAJOR | `hf-34085a0-20260903` | Real benign/phishing snapshot benchmark |
+| Enron | Manual acquisition documented | Persistent relational/time corpus |
+| Phishing Pot, Sting9 | Adapter ready; unavailable locally | Cross-format/authentication candidates |
+| 2025 merged, 2026 LLM | Adapter ready; unavailable locally | Transfer/shift candidates |
+| Cambridge corpora | Restricted contract only | No acquisition claim |
+
+EPVME is pinned to upstream commit `f559178dafb015df4e6b35627c495237e6e2c560`. MeAJOR is pinned to Hugging Face revision `34085a032c123ca237f314a01a67909cdea35e34`. Unavailable experiments produce explicit status rows, never invented metrics.
+
+## 16. Dataset storage and snapshot policy
+
+Raw real corpora live at `data/raw/<dataset>/<snapshot>/`; complete CSTS outputs live at `data/csts/email/<dataset>/<snapshot>/`. Both are Git-ignored. Acquisition records source/release/license metadata and SHA-256 checksums and refuses overwrite. Only small manifests, aggregate results, and license-safe fixtures belong in Git.
 
 ```powershell
-python -m pip install -e .
-python -m pytest -q
-```
-
-Reproduce all synthetic experiments:
-
-```powershell
-python -m experiments.make_synth_data --seed 42
-python -m experiments.run_build_substrate --env envA
-python -m experiments.run_build_substrate --env envB
-python -m experiments.run_all_transfer --seed 42
-python -m experiments.run_zdt_transfer --seed 42
-python -m experiments.run_robustness_eval --seed 42
-python -m experiments.run_required_tables
-```
-
-## Synthetic Experiments
-
-The deterministic generator creates authentication, flow, and process/file telemetry for two environments:
-
-- `envA`: the reference/training schema and distribution;
-- `envB`: alternate fields, representational gaps, and different missingness.
-
-| Method | Representation |
-|---|---|
-| Baseline | Features built directly from source CSV fields |
-| CSTS | Features built from canonical entities and relationships |
-
-Experiment families:
-
-1. **LM transfer** evaluates a lateral-movement proxy in-domain and across environments.
-2. **Schema robustness** applies deterministic P0-P3 perturbations to isolated EnvB copies.
-3. **ZDT transfer** evaluates a flow-centric task and reports score-polarity diagnostics.
-
-The robustness runner never replaces `data/raw/envB`. Each level runs in a disposable workspace with isolated inputs, substrates, and metrics. `results/metrics/robustness_status.json` classifies each stage as `success`, `expected_failure`, or `unexpected_failure`.
-
-## Email Ingestion
-
-### Frozen real-data snapshot
-
-One public corpus has been acquired and validated locally:
-
-| Dataset | Snapshot | Raw size | Messages | Git status |
-|---|---|---:|---:|---|
-| EPVME | `git-f559178d-20260903` | 171,870,261 bytes | 49,136 | Raw data and full CSTS output ignored |
-
-The snapshot is pinned to upstream commit `f559178dafb015df4e6b35627c495237e6e2c560` and its original GPL-3.0 ZIP artifacts. The committed `results/manifests/` records contain the source URI, retrieval time, license information, filenames, and SHA-256 checksums. Full real datasets are **not stored in Git**.
-
-The real EPVME CSTS materialization contains 404,891 entities, 396,396 relations, 45 authentication observations, 49,136 annotations, 49,136 provenance rows, and 49,136 artifact references. Real-schema validation found malformed address groups, invalid IDNA domain characters, malformed URL ports, and historically implausible source dates. These are retained as warnings/raw evidence instead of crashing ingestion or being silently repaired.
-
-### Support matrix
-
-| Dataset family | Adapter | Acquisition | Mailbox policy |
-|---|---:|---|---|
-| Sting9 | Available | Authorized local/public export | Source-scoped |
-| Phishing Pot | Available | Authorized local/public EML | Redacted |
-| Enron | Available | Authorized local/public EML | Retained |
-| EPVME | Available | Authorized local/public EML | Source-scoped |
-| MeAJOR | Available | Authorized local/public CSV | Source-scoped |
-| 2025 merged phishing benchmark | Available | Authorized local/public CSV | Source-scoped |
-| 2026 LLM phishing corpus | Available | Authorized local/public CSV | Source-scoped |
-| Cambridge phishing/spam/Abusix | Contract only | Restricted authorization required | Redacted |
-
-“Adapter available” means a compatible local EML file, EML directory, or CSV export can be ingested. It does not mean the corpus is bundled or downloaded.
-
-### 1. Review capability manifests
-
-`configs/email_datasets/` records whether source concepts are observed, derived, redacted, unavailable, missing, or not applicable.
-
-```powershell
-python -m experiments.generate_email_manifests
-```
-
-### 2. Freeze an authorized snapshot
-
-```powershell
-python -m experiments.acquire_email_dataset `
-  --dataset enron `
-  --snapshot 2026-09-03 `
-  --source C:\path\to\authorized\enron `
-  --source-uri https://example.org/source `
-  --release release-name `
-  --license-name "Dataset license" `
-  --license-uri https://example.org/license
-```
-
-Acquisition preserves filenames, computes SHA-256 checksums, records retrieval/source/license/adapter versions, and refuses to overwrite snapshots. Restricted Cambridge data is never presented as acquired. Large raw corpora are ignored by Git.
-
-### 3. Materialize CSTS
-
-```powershell
-python -m experiments.ingest_email_dataset --dataset enron --snapshot 2026-09-03
-```
-
-For local staging:
-
-```powershell
-python -m experiments.ingest_email_dataset `
-  --dataset phishing_pot `
-  --snapshot local-test `
-  --input C:\path\to\eml-directory
-```
-
-Outputs remain physically source-scoped:
-
-```text
-data/csts/email/<dataset>/<snapshot>/
-    entities.parquet
-    edges.parquet
-    observations.parquet
-    attribute_history.parquet
-    annotations.parquet
-    provenance.parquet
-    artifacts.parquet
-```
-
-There is deliberately no canonical “giant email dataset.” Federation is a derived view over shared semantics and retained lineage.
-
-### 4. Profile materializations
-
-```powershell
-python -m experiments.profile_email_datasets
-```
-
-Profiles report message/time coverage, identities, domains, URLs, attachments, authentication coverage, annotations, observability, and parsing issues where supported. Absent corpora are listed as unavailable, never assigned invented counts.
-
-Validate a frozen source schema explicitly:
-
-```powershell
-python -m experiments.validate_email_schemas `
-  --dataset epvme `
-  --snapshot git-f559178d-20260903
-```
-
-## Temporal Learning Objects
-
-The generic temporal layer operates only on canonical CSTS event and valid time. It provides tumbling/sliding windows, sessionization, entity and interaction histories, bounded temporal joins, and adjacent-window traces.
-
-The four paper learning objects are derived views, not ontology entities:
-
-```text
-Sources
-   |
-   v
-CSTS canonical substrate
-   |
-   +--> EntityState
-   +--> InteractionState
-   +--> SubgraphState
-   +--> MotifState
-           |
-           +--> tabular
-           +--> graph
-           +--> sequence
-           +--> temporal trace
-           +--> downstream Cyber Dynamics
-```
-
-Each object retains its focal object, entity/relation membership, bounded temporal support, derived summaries, provenance references, observability summary, and versioned construction policy. Labels are rejected from learning-object summaries.
-
-Email wrappers provide message, sender, mailbox, domain, authentication, interaction, subgraph, and motif state policies without creating a parallel state model. Supported motif templates cover sender fan-out, repeated sender-recipient interaction, domain-to-many-mailboxes, repeated URL/domain use, authentication instability, and repeated message/domain interaction.
-
-All four model exports reuse the same canonical objects and never reparse raw messages or repeat identity resolution.
-
-Run the conditional email suite with:
-
-```powershell
-python -m experiments.run_email_baselines --all --seed 42
-```
-
-Unsupported experiments are explicit. EPVME is controlled malicious/synthetic data with no benign class, so snapshot classification is not forced. MeAJOR-to-merged transfer, Enron temporal analysis, and LLM-origin stratification remain skipped until their required immutable snapshots are available.
-
-## Canonical Semantics
-
-### Core vocabulary
-
-Core entities: `Host`, `User`, `Process`, `File`, `NetworkFlow`, `CloudResource`, `Credential`, and `ExternalEntity`.
-
-Core relationships: `AUTHENTICATES_TO`, `EXECUTES`, `CONNECTS_TO`, `READS`, `WRITES`, `MODIFIES`, `SPAWNS`, `OWNS`, and `ASSOCIATED_WITH`.
-
-### Email vocabulary
-
-Email entities include `EmailMessage`, `Mailbox`, `Domain`, `URL`, `DKIMSelector`, `IPAddress`, and `ASN`. Relationships include `SENT_BY`, `SENT_TO`, `HAS_MAILBOX`, `USES_DOMAIN`, `CONTAINS_URL`, `HAS_ATTACHMENT`, `SIGNED_BY`, `REPLY_TO`, `RESOLVES_TO`, `USES_IP`, and `ANNOUNCED_BY`.
-
-`COMMUNICATES_WITH` is derived aggregation, not a message event.
-
-`IPAddress` is not `Host`. Time-bounded `USES_IP` and `ANNOUNCED_BY` facts support NAT, dynamic assignment, shared addresses, cloud reassignment, and changing ASN announcements without inventing host identity.
-
-### Authentication and missingness
-
-SPF, DKIM, DMARC, and ARC are observations, not entities. Unobserved authentication never becomes failure. Enron authentication is explicitly `UNAVAILABLE`; the adapter does not synthesize modern results.
-
-Evidence provenance describes how a fact was obtained: `OBSERVED`, `DERIVED`, `RECONSTRUCTED`, or `SYNTHETIC`.
-
-Observability independently describes visibility: `OBSERVED`, `MISSING`, `REDACTED`, `UNAVAILABLE`, or `NOT_APPLICABLE`.
-
-### Time, identity, and privacy
-
-- `event_time` records occurrence time.
-- `ingestion_time` records arrival into CSTS.
-- `valid_from` and `valid_to` bound historical validity.
-- Legacy `ts`, `t_start`, and `t_end` remain supported.
-- Trustworthy Message-IDs are normalized and dataset-scoped.
-- Missing/malformed Message-IDs use deterministic evidence fingerprints.
-- Reused IDs with different evidence are not aggressively merged.
-- Mailboxes support `RETAIN`, `HASH`, `REDACT`, and `SOURCE_SCOPED`.
-- Display names alone never establish human identity.
-- Labels and LLM origin remain annotations, outside canonical state.
-
-### Safe parsing
-
-The RFC/MIME parser preserves addresses, routing/authentication headers, DKIM/ARC evidence, MIME text, URL extraction, attachment metadata and hashes, raw header evidence, and warnings. It never executes attachments, scripts, or active HTML.
-
-## Repository Layout
-
-```text
-configs/email_datasets/       capability manifests
-data/raw/                     immutable snapshots and synthetic inputs
-data/csts/                    canonical parquet materializations
-data/perturb/                 deterministic schema perturbations
-experiments/                  runnable CLIs
-results/email_mappings/       source-to-CSTS mapping reports
-results/email_profiles/       per-dataset profiles
-results/metrics/              metrics and run manifests
-results/tables/               LaTeX-ready CSV tables
-src/baselines/                event-centric feature builders
-src/csts/adapters/            legacy telemetry adapters
-src/csts/core/                domain-neutral semantics
-src/csts/domains/email/       email parser, policies, and adapters
-src/csts/learning/            label-free CSTS learning objects and model views
-src/csts/temporal/            generic event/valid-time operators
-tests/                        unit and compatibility tests
-```
-
-## Outputs
-
-| Output | Purpose |
-|---|---|
-| `table_transfer.csv` | LM baseline/CSTS transfer metrics |
-| `table_robustness.csv` | P0-P3 perturbation results |
-| `table_zdt_transfer.csv` | ZDT transfer comparison |
-| `table_email_dataset_profiles.csv` | Email snapshot availability and profiles |
-| `table_email_mapping_coverage.csv` | Source-to-CSTS engineering coverage |
-| `table_email_snapshot_baseline.csv` | Conditional snapshot-classification results/status |
-| `table_email_transfer.csv` | Explicit cross-dataset train/test results/status |
-| `table_email_schema_robustness.csv` | Email source representation perturbation coverage |
-| `table_email_substrate_reuse.csv` | Tabular/graph/sequence/trace reuse accounting |
-| `table_email_authentication.csv` | Canonical authentication coverage |
-| `table_enron_temporal.csv` | Enron relational/temporal analysis status |
-| `table_email_llm_shift.csv` | LLM-origin evaluation status |
-| `table_perturb.csv` | Workspace alias for robustness results |
-| `table_integration.csv` | Workspace alias for ZDT integration results |
-
-Mapping coverage is an engineering artifact, not a measure of dataset quality, scientific validity, or model performance.
-
-## Validation
-
-Most experiment commands accept `--seed`; the default is `42`. IDs use deterministic normalization and SHA-256 derivation. Parquet tables enforce stable column ordering.
-
-The test suite covers legacy compatibility, IDs, temporal validity, provenance, observability, authentication, annotations, serialization, EML parsing, attachment hashing, privacy, all public/manual adapter families, Cambridge refusal, Message-ID collisions, and robustness isolation.
-
-Full regression gate:
-
-```powershell
-python -m pytest -q
-python -m experiments.make_synth_data --seed 42
-python -m experiments.run_build_substrate --env envA
-python -m experiments.run_build_substrate --env envB
-python -m experiments.run_all_transfer --seed 42
-python -m experiments.run_zdt_transfer --seed 42
-python -m experiments.run_robustness_eval --seed 42
-```
-
-## Known Limitations
-
-- Real email corpora are not redistributed. Profiles remain unavailable until authorized snapshots are materialized.
-- Exact structured releases may require small, versioned field-alias additions after their frozen schemas are inspected.
-- Enron alias resolution is deliberately conservative.
-- Cross-corpus duplicate detection uses checksums, Message-ID behavior, and source evidence; semantic similarity is not canonical identity resolution.
-- ZDT cross-environment polarity can be unstable. Diagnostics report class score means, direct/flipped AUROC, and inversion flags.
-- This is a research harness, not a production email-processing service.
-
-## Command Reference
-
-```powershell
-# Installation and tests
-python -m pip install -e .
-python -m pytest -q
-
-# Synthetic telemetry and CSTS substrate
-python -m experiments.make_synth_data --seed 42
-python -m experiments.run_build_substrate --env envA
-python -m experiments.run_build_substrate --env envB
-
-# Transfer and robustness experiments
-python -m experiments.run_all_transfer --seed 42
-python -m experiments.run_zdt_transfer --seed 42
-python -m experiments.run_robustness_eval --seed 42
-python -m experiments.run_required_tables
-
-# Email ingestion
-python -m experiments.generate_email_manifests
 python -m experiments.acquire_email_dataset --help
-python -m experiments.ingest_email_dataset --help
+python -m experiments.ingest_email_dataset --dataset major --snapshot hf-34085a0-20260903
 python -m experiments.profile_email_datasets
-python -m experiments.validate_email_schemas --dataset epvme --snapshot git-f559178d-20260903
-python -m experiments.run_email_baselines --all --seed 42
 ```
+
+## 17. Existing LM and ZDT experiments
+
+The synthetic suite retains lateral-movement transfer, P0-P3 schema robustness, and zero-day telemetry transfer experiments. EnvA is the reference environment; EnvB changes schema, distributions, and missingness. Baseline and CSTS paths use deterministic seed 42.
+
+## 18. Email experiments
+
+The email suite covers actual-schema validation, timestamp quality, authentication recovery, two-class snapshot classification, schema robustness, substrate reuse, learning-object consistency, and pipeline accounting. Transfer, Enron temporal state, cross-format EML reuse, and LLM-origin shift run only when their required snapshots exist.
+
+```powershell
+python -m experiments.run_email_baselines --all --seed 42
+python -m experiments.run_email_consolidation
+python -m experiments.generate_email_figures
+```
+
+## 19. Results summary
+
+MeAJOR contains 18,650 labeled messages (7,328 phishing; 11,322 safe). On a shared stratified 80/20 split, the random-forest source representation reaches AUROC 0.8287 and the CSTS-derived representation 0.8291. Logistic regression reaches approximately 0.7295 for both. Bootstrap intervals are in the result table; these results demonstrate functional reuse, not state of the art.
+
+EPVME materializes 49,136 messages, 404,891 entities, and 396,396 relations. Timestamp quality marks 32.40% plausible under the documented 1970-2030 policy. Conservative alternate-header parsing increases observed SPF/DKIM/DMARC/ARC results from 19/14/12/0 to 46/18/16/4 while inferring zero ambiguous results.
+
+Schema robustness retains the Blob-3 result: CSTS/source semantic coverage is P0 1.0/1.0, P1 1.0/0.667, P2 1.0/1.0, and P3 1.0/1.0 on the tested EML fixture.
+
+## 20. Reproduction instructions
+
+Python 3.10+ is supported. Real-data commands require locally acquired ignored snapshots.
+
+```powershell
+python -m pip install -e .
+python -m pytest -q
+python -m experiments.make_synth_data --seed 42
+python -m experiments.run_build_substrate --env envA
+python -m experiments.run_build_substrate --env envB
+python -m experiments.run_all_transfer --seed 42
+python -m experiments.run_zdt_transfer --seed 42
+python -m experiments.run_robustness_eval --seed 42
+python -m experiments.run_required_tables
+python -m experiments.profile_email_datasets
+python -m experiments.run_email_baselines --all --seed 42
+python -m experiments.run_email_consolidation
+python -m experiments.generate_email_figures
+```
+
+## 21. Repository structure
+
+```text
+configs/email_datasets/          capability manifests
+experiments/                     reproducible command-line experiments
+src/csts/core/                   neutral objects, time, lineage, quality
+src/csts/domains/email/          RFC/MIME and dataset adapters
+src/csts/learning/               learning objects and view projections
+src/csts/temporal/               temporal operators
+data/fixtures/                   tiny tracked test data
+results/tables/                  CSV tables for LaTeX
+results/figures/                 reproducible SVG figures
+results/email_schema_validation/ actual-schema reports
+results/paper_refresh/           manuscript-refresh evidence index
+tests/                           unit and regression tests
+```
+
+## 22. Relationship to Cyber Dynamics
+
+```text
+CSTS objects -> Phi -> X_t -> downstream Cyber Dynamics analysis
+```
+
+CSTS represents data and system semantics. A downstream coarse-graining map `Phi` may derive macrostates `X_t`; Cyber Dynamics then analyzes their evolution. This repository deliberately implements no macrostate equations, regimes, random walks, transition matrices, first-passage analysis, SDEs, forecasting, or control.
+
+## 23. Limitations
+
+- Enron was not copied into this workspace: the official distribution is large, contains historical personal communications, and requires an explicit local acquisition decision. No temporal findings are fabricated.
+- Only one available real corpus has two classes, so cross-dataset transfer is unsupported.
+- MeAJOR exposes normalized text and labels but no reliable sender, recipient, or event time.
+- EPVME is controlled/synthetic malicious email, not a natural prevalence sample.
+- Mapping coverage is descriptive engineering coverage, not scientific validity or dataset quality.
+- Derived text statistics are deliberately simple and should not be read as a competitive phishing detector.
+
+## 24. Citation and references
+
+When using results, cite the upstream datasets and preserve their license terms:
+
+- [EPVME repository](https://github.com/sunknighteric/EPVME-Dataset)
+- [MeAJOR Corpus paper](https://arxiv.org/abs/2507.17978)
+- [Pinned MeAJOR distribution](https://huggingface.co/datasets/zefang-liu/phishing-email-dataset)
+- [CMU Enron Email Dataset](https://www.cs.cmu.edu/~enron/)
+
+Repository-specific paper-refresh facts and artifact paths are indexed in `results/paper_refresh/`.

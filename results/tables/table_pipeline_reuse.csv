@@ -1,0 +1,3 @@
+architecture,source_adapters,semantic_mapping_profiles,identity_resolution_implementations,graph_construction_implementations,view_transformations,raw_rereads_after_ingestion,basis
+without_csts,2,2,2,2,4,4,one source-specific path per available source/view
+with_csts,2,2,1,1,4,0,"actual shared adapters, identity.py, builders.py, and views.py paths"

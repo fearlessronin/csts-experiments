@@ -1,9 +1,9 @@
-dataset,snapshot,status,messages,date_min,date_max,unique_senders,unique_recipients,unique_mailboxes,unique_domains,unique_urls,attachment_count,spf_coverage,dkim_coverage,dmarc_coverage,arc_coverage,message_id_availability,raw_header_availability,routing_header_availability,content_availability,persistent_identity_availability,annotations,observability,parse_warnings,parse_errors
+dataset,snapshot,status,raw_size_bytes,message_count,time_start,time_end,unique_senders,unique_recipients,unique_domains,unique_urls,attachment_count,entity_count,relation_count,observation_count,annotation_count,SPF_count,DKIM_count,DMARC_count,ARC_count,parse_warning_count,plausible_timestamp_rate,persistent_identity_available,benign_class_available,malicious_class_available
 sting9,,unavailable,,,,,,,,,,,,,,,,,,,,,,
 phishing_pot,,unavailable,,,,,,,,,,,,,,,,,,,,,,
 enron,,unavailable,,,,,,,,,,,,,,,,,,,,,,
-epvme,git-f559178d-20260903,available,49136,0102-02-02T11:39:51+02:00,2102-03-16T23:16:56+08:00,50711,89058,139769,16554,37453,9214,0.00038668186258547705,0.00028492347769456204,0.00024422012373819603,0.0,0.14588082057961577,1.0,not_materialized,0.9287894822533377,True,"{""attack_scenario"": 49136}","{""OBSERVED"": 45}",23163,0
-major,,unavailable,,,,,,,,,,,,,,,,,,,,,,
+epvme,git-f559178d-20260903,available,171872067,49136,0102-02-02T11:39:51+02:00,2102-03-16T23:16:56+08:00,50711,89058,16554,37453,9214,404891,396396,49220,49136,46,18,16,4,23163,0.32403940084662974,True,False,False
+major,hf-34085a0-20260903,available,52037187,18650,,,0,0,0,7807,0,31342,12678,18650,18650,0,0,0,0,9,0.0,False,True,True
 phishing_merged_2025,,unavailable,,,,,,,,,,,,,,,,,,,,,,
 llm_phishing_2026,,unavailable,,,,,,,,,,,,,,,,,,,,,,
 cambridge_phishing,,unavailable,,,,,,,,,,,,,,,,,,,,,,

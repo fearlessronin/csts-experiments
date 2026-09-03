@@ -42,7 +42,7 @@ def test_dataset_adapter_fixture(dataset: str,tmp_path: Path):
     assert all(e["src_id"] in entity_ids and e["dst_id"] in entity_ids for e in bundle.edges)
     prov_ids={p["provenance_id"] for p in bundle.provenance}; artifact_ids={a["artifact_id"] for a in bundle.artifacts}
     assert all(p["raw_artifact_ref"] in artifact_ids for p in bundle.provenance); assert all(o["provenance_id"] in prov_ids for o in bundle.observations)
-    if dataset=="enron": assert all(o["observability"]=="UNAVAILABLE" for o in bundle.observations)
+    if dataset=="enron": assert all(o["observability"]=="UNAVAILABLE" for o in bundle.observations if o["observation_type"].endswith("_RESULT"))
     output=tmp_path/"out"; write_email_materialization(output,bundle); assert read_canonical_table(output/"entities.parquet","entities")
 
 def test_labels_are_annotations_and_reused_message_id_is_not_merged(tmp_path: Path):

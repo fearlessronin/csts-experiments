@@ -1,0 +1,8 @@
+{
+  "dataset": "enron",
+  "status": "manual_acquisition_required",
+  "official_source": "https://www.cs.cmu.edu/~enron/",
+  "reason": "Large historical corpus with personal communications; no silent download or redistribution.",
+  "adapter_status": "ready",
+  "counts_fabricated": false
+}

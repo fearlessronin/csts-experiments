@@ -1,0 +1,25 @@
+{
+  "dataset_id": "major",
+  "display_name": "MeAJOR",
+  "source_uri": "https://huggingface.co/datasets/zefang-liu/phishing-email-dataset",
+  "snapshot_id": "hf-34085a0-20260903",
+  "release": "34085a032c123ca237f314a01a67909cdea35e34",
+  "retrieved_at": "2026-09-03T19:48:46.843097+00:00",
+  "license_name": "LGPL-3.0",
+  "license_uri": "https://huggingface.co/datasets/zefang-liu/phishing-email-dataset",
+  "license_text_hash": null,
+  "artifacts": [
+    {
+      "filename": "Phishing_Email.csv",
+      "sha256": "18ef4fff1acb8986f0ab01e83ede6025420c829656af5a377560fce17e153b97"
+    },
+    {
+      "filename": "README.md",
+      "sha256": "433abee5b8fee6517d324165b4d33d2605496d62d3ac492bcfc5195d2875908c"
+    }
+  ],
+  "adapter_name": "major_adapter",
+  "adapter_version": "1",
+  "mapping_profile_version": "1",
+  "notes": "Raw artifacts are immutable after acquisition."
+}

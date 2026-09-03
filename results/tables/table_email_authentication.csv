@@ -1,2 +1,3 @@
-dataset,snapshot,status,spf,dkim,dmarc,arc,observed,missing,unavailable
-epvme,git-f559178d-20260903,success,19,14,12,0,45,0,0
+dataset,snapshot,status,SPF_before,SPF_after,DKIM_before,DKIM_after,DMARC_before,DMARC_after,ARC_before,ARC_after,additional_results_recovered,timestamp_quality,raw_evidence_preserved,ambiguous_results_inferred
+epvme,git-f559178d-20260903,success,19,46,14,18,12,16,0,4,39,"{""AMBIGUOUS"": 216, ""IMPLAUSIBLE"": 56, ""MALFORMED"": 242, ""MISSING"": 32700, ""PLAUSIBLE"": 15922}",True,0
+major,hf-34085a0-20260903,success,0,0,0,0,0,0,0,0,0,"{""MISSING"": 18650}",True,0

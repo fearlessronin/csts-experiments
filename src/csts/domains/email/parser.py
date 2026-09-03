@@ -21,7 +21,7 @@ class ParsedEmail:
     reply_to: list[str]; return_path: str | None; subject: str | None; received: list[str]
     authentication_results: list[str]; arc_headers: list[str]; dkim_signatures: list[str]
     text_plain: list[str]; text_html: list[str]; attachments: list[ParsedAttachment]; urls: list[str]
-    raw_headers: str; warnings: list[str]=field(default_factory=list)
+    raw_headers: str; warnings: list[str]=field(default_factory=list); date_raw: str | None=None
 
 def _addresses(msg: Message, name: str, warnings: list[str]) -> list[str]:
     try:
@@ -66,4 +66,7 @@ def parse_eml(raw: bytes) -> ParsedEmail:
     raw_mid=_header(msg,"Message-ID",warnings)
     try: arc_headers=[f"{k}: {v}" for k,v in msg.items() if k.lower().startswith("arc-")]
     except Exception as exc: warnings.append(f"ARC: {exc}"); arc_headers=[]
-    return ParsedEmail(raw_mid, date, _addresses(msg,"From",warnings), _addresses(msg,"To",warnings), _addresses(msg,"Cc",warnings), _addresses(msg,"Bcc",warnings), _addresses(msg,"Reply-To",warnings), _header(msg,"Return-Path",warnings), _header(msg,"Subject",warnings), _headers(msg,"Received",warnings), _headers(msg,"Authentication-Results",warnings), arc_headers, _headers(msg,"DKIM-Signature",warnings), plain, html, attachments, urls, raw_headers, warnings)
+    auth_headers=[]
+    for name in ("Authentication-Results","Authentication-Results-Original","ARC-Authentication-Results","Received-SPF","X-SPF-Result"):
+        auth_headers.extend(f"{name}: {value}" for value in _headers(msg,name,warnings))
+    return ParsedEmail(raw_mid, date, _addresses(msg,"From",warnings), _addresses(msg,"To",warnings), _addresses(msg,"Cc",warnings), _addresses(msg,"Bcc",warnings), _addresses(msg,"Reply-To",warnings), _header(msg,"Return-Path",warnings), _header(msg,"Subject",warnings), _headers(msg,"Received",warnings), auth_headers, arc_headers, _headers(msg,"DKIM-Signature",warnings), plain, html, attachments, urls, raw_headers, warnings, raw_date)

@@ -1,5 +1,6 @@
 {
   "dataset": "llm_phishing_2026",
+  "basis": "actual schema when available; otherwise planned capability contract",
   "mappings": [
     {
       "source": "message",

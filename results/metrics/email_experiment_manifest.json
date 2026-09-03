@@ -1,0 +1,186 @@
+{
+  "generated_at": "2026-09-03T20:01:34.111860+00:00",
+  "repository_python": "3.12.10",
+  "experiments": [
+    {
+      "experiment_id": "snapshot_baseline",
+      "datasets": [
+        "major"
+      ],
+      "snapshots": [
+        "hf-34085a0-20260903"
+      ],
+      "train_test_source": "stratified 80/20",
+      "model": "logistic regression; random forest",
+      "seed": 42,
+      "features_view": "canonical content statistics",
+      "csts_schema_version": "1",
+      "adapter_versions": {
+        "major": "1",
+        "epvme": "1"
+      },
+      "mapping_profile_versions": {
+        "major": "1",
+        "epvme": "1"
+      },
+      "status": "success",
+      "result_artifacts": [
+        "results/tables/table_email_snapshot_baseline.csv"
+      ]
+    },
+    {
+      "experiment_id": "cross_dataset_transfer",
+      "datasets": [],
+      "snapshots": [],
+      "train_test_source": null,
+      "model": null,
+      "seed": 42,
+      "features_view": null,
+      "csts_schema_version": "1",
+      "adapter_versions": {
+        "major": "1",
+        "epvme": "1"
+      },
+      "mapping_profile_versions": {
+        "major": "1",
+        "epvme": "1"
+      },
+      "status": "unsupported",
+      "result_artifacts": [
+        "results/tables/table_email_transfer.csv"
+      ]
+    },
+    {
+      "experiment_id": "schema_robustness",
+      "datasets": [],
+      "snapshots": [],
+      "train_test_source": null,
+      "model": null,
+      "seed": 42,
+      "features_view": null,
+      "csts_schema_version": "1",
+      "adapter_versions": {
+        "major": "1",
+        "epvme": "1"
+      },
+      "mapping_profile_versions": {
+        "major": "1",
+        "epvme": "1"
+      },
+      "status": "success",
+      "result_artifacts": [
+        "results/tables/table_email_schema_robustness.csv"
+      ]
+    },
+    {
+      "experiment_id": "substrate_reuse",
+      "datasets": [],
+      "snapshots": [],
+      "train_test_source": null,
+      "model": null,
+      "seed": 42,
+      "features_view": null,
+      "csts_schema_version": "1",
+      "adapter_versions": {
+        "major": "1",
+        "epvme": "1"
+      },
+      "mapping_profile_versions": {
+        "major": "1",
+        "epvme": "1"
+      },
+      "status": "success",
+      "result_artifacts": [
+        "results/tables/table_email_substrate_reuse.csv"
+      ]
+    },
+    {
+      "experiment_id": "learning_objects",
+      "datasets": [],
+      "snapshots": [],
+      "train_test_source": null,
+      "model": null,
+      "seed": 42,
+      "features_view": null,
+      "csts_schema_version": "1",
+      "adapter_versions": {
+        "major": "1",
+        "epvme": "1"
+      },
+      "mapping_profile_versions": {
+        "major": "1",
+        "epvme": "1"
+      },
+      "status": "success",
+      "result_artifacts": [
+        "results/tables/table_learning_object_validation.csv"
+      ]
+    },
+    {
+      "experiment_id": "pipeline_reuse",
+      "datasets": [],
+      "snapshots": [],
+      "train_test_source": null,
+      "model": null,
+      "seed": 42,
+      "features_view": null,
+      "csts_schema_version": "1",
+      "adapter_versions": {
+        "major": "1",
+        "epvme": "1"
+      },
+      "mapping_profile_versions": {
+        "major": "1",
+        "epvme": "1"
+      },
+      "status": "success",
+      "result_artifacts": [
+        "results/tables/table_pipeline_reuse.csv"
+      ]
+    },
+    {
+      "experiment_id": "enron_temporal",
+      "datasets": [],
+      "snapshots": [],
+      "train_test_source": null,
+      "model": null,
+      "seed": 42,
+      "features_view": null,
+      "csts_schema_version": "1",
+      "adapter_versions": {
+        "major": "1",
+        "epvme": "1"
+      },
+      "mapping_profile_versions": {
+        "major": "1",
+        "epvme": "1"
+      },
+      "status": "unsupported",
+      "result_artifacts": [
+        "results/tables/table_enron_temporal.csv"
+      ]
+    },
+    {
+      "experiment_id": "llm_shift",
+      "datasets": [],
+      "snapshots": [],
+      "train_test_source": null,
+      "model": null,
+      "seed": 42,
+      "features_view": null,
+      "csts_schema_version": "1",
+      "adapter_versions": {
+        "major": "1",
+        "epvme": "1"
+      },
+      "mapping_profile_versions": {
+        "major": "1",
+        "epvme": "1"
+      },
+      "status": "unsupported",
+      "result_artifacts": [
+        "results/tables/table_email_llm_shift.csv"
+      ]
+    }
+  ]
+}

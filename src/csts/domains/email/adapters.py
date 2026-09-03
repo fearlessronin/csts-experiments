@@ -1,10 +1,12 @@
 """Source-specific policies over a shared, evidence-preserving EML mapper."""
 from __future__ import annotations
-import csv, hashlib, json, re, zipfile
+import csv, hashlib, json, re, sys, zipfile
 from pathlib import Path
 from typing import Any, Iterable
 from csts.core.observability import Observability
 from csts.core.provenance import EvidenceClass, Provenance
+from csts.core.observations import Observation
+from csts.core.timestamp_quality import assess_timestamp
 from csts.domains.email.authentication import AuthenticationObservation, AuthenticationResult, AuthenticationType
 from csts.domains.email.bundle import EmailCSTSBundle
 from csts.domains.email.identity import MailboxPrivacyPolicy, mailbox_identity, message_identity, normalize_message_id
@@ -20,7 +22,9 @@ DATASET_POLICIES={
  "phishing_merged_2025": (MailboxPrivacyPolicy.SOURCE_SCOPED, EvidenceClass.OBSERVED),
  "llm_phishing_2026": (MailboxPrivacyPolicy.SOURCE_SCOPED, EvidenceClass.SYNTHETIC),
 }
-AUTH_RESULT_RE=re.compile(r"\b(spf|dkim|dmarc|arc)\s*=\s*(pass|fail|neutral|softfail|none|temperror|permerror)\b",re.I)
+csv.field_size_limit(min(sys.maxsize,2_147_483_647))
+AUTH_RESULT_RE=re.compile(r"\b(spf|dkim|dmarc|arc)\s*(?:=|:)\s*(pass|fail|neutral|softfail|none|temperror|permerror)\b",re.I)
+RECEIVED_SPF_RE=re.compile(r"received-spf\s*:\s*(pass|fail|neutral|softfail|none|temperror|permerror)\b",re.I)
 DKIM_SELECTOR_RE=re.compile(r"\bs=([^;\s]+)",re.I); DKIM_DOMAIN_RE=re.compile(r"\bd=([^;\s]+)",re.I)
 
 def _entity(entity_id: str, entity_type: str, attrs: dict[str,Any], provenance_id: str, event_time: str|None=None, observability: str="OBSERVED") -> dict[str,Any]:
@@ -33,7 +37,11 @@ def _map_parsed(bundle: EmailCSTSBundle, parsed: ParsedEmail, raw: bytes, *, dat
     msg_id,id_method=message_identity(dataset=dataset,snapshot=snapshot,message_id=parsed.message_id,source_record_id=source_record_id,raw_sha256=raw_hash,key_headers=parsed.raw_headers)
     bundle.artifacts.append({"artifact_id":artifact_id,"dataset_id":dataset,"dataset_version":snapshot,"location":source_record_id,"checksum":raw_hash,"media_type":"message/rfc822","record_type":"email","ingestion_time":None})
     bundle.provenance.append(Provenance(prov_id,dataset,snapshot,dataset,source_record_id,artifact_id,f"{dataset}_adapter","1",dataset,"1",None,None,1.0,evidence_class,dataset).to_record())
-    message_row=_entity(msg_id,"EmailMessage",{"subject":parsed.subject,"message_id_raw":parsed.message_id,"identity_method":id_method,"has_content":bool(parsed.text_plain or parsed.text_html),"parse_warnings":parsed.warnings},prov_id,parsed.date); bundle.entities.append(message_row)
+    content="\n".join(parsed.text_plain+parsed.text_html); lowered=content.lower()
+    content_stats={"character_count":len(content),"word_count":len(content.split()),"url_count":len(parsed.urls),"attachment_count":len(parsed.attachments),"currency_token_count":sum(lowered.count(token) for token in ("$","usd","payment","invoice")),"credential_token_count":sum(lowered.count(token) for token in ("password","login","verify","account","click"))}
+    message_row=_entity(msg_id,"EmailMessage",{"subject":parsed.subject,"message_id_raw":parsed.message_id,"identity_method":id_method,"has_content":bool(content),"content_statistics":content_stats,"parse_warnings":parsed.warnings},prov_id,parsed.date); bundle.entities.append(message_row)
+    timestamp=assess_timestamp(parsed.date_raw,parsed.date)
+    bundle.observations.append(Observation(canonical_id("observation",message=msg_id,type="TIMESTAMP_QUALITY"),"TIMESTAMP_QUALITY",msg_id,parsed.date,value={"quality":timestamp.quality.value,"reason_codes":timestamp.reason_codes,"source_value":parsed.date_raw},evidence=parsed.date_raw,provenance_id=prov_id,confidence=1.0).to_record())
     for role,addresses in (("SENT_BY",parsed.senders),("SENT_TO",parsed.to+parsed.cc+parsed.bcc)):
         for index,address in enumerate(addresses):
             mailbox_id,stored=mailbox_identity(address,privacy,dataset=dataset,source_key=f"{source_record_id}:{role}:{index}")
@@ -57,7 +65,10 @@ def _map_parsed(bundle: EmailCSTSBundle, parsed: ParsedEmail, raw: bytes, *, dat
             sid=dkim_selector_id(sm.group(1),dm.group(1)); bundle.entities.append(_entity(sid,"DKIMSelector",{"selector":sm.group(1),"domain":normalize_domain(dm.group(1))},prov_id)); bundle.edges.append(_edge(msg_id,sid,"SIGNED_BY",prov_id,parsed.date))
     observed=set()
     for header in (() if dataset=="enron" else parsed.authentication_results):
-        for mechanism,result in AUTH_RESULT_RE.findall(header):
+        matches=AUTH_RESULT_RE.findall(header)
+        received=RECEIVED_SPF_RE.search(header)
+        if received and not any(mechanism.lower()=="spf" for mechanism,_ in matches): matches.append(("spf",received.group(1)))
+        for mechanism,result in matches:
             atype=AuthenticationType[f"{mechanism.upper()}_RESULT"]; observed.add(atype)
             obs=AuthenticationObservation(canonical_id("observation",message=msg_id,type=atype.value,result=result),atype,msg_id,AuthenticationResult(result.lower()),parsed.date,provenance_id=prov_id,raw_evidence=header).to_observation(); bundle.observations.append(obs.to_record())
     if dataset=="enron":
@@ -80,12 +91,16 @@ def ingest_dataset(raw_path: Path, *, dataset: str, snapshot: str) -> EmailCSTSB
             with zipfile.ZipFile(archive) as zipped:
                 for name in sorted(n for n in zipped.namelist() if n.lower().endswith(".eml") and not n.endswith("/")):
                     items.append((f"{archive.name}!{name}",zipped.read(name),{"attack_scenario":Path(name).parts[0] if len(Path(name).parts)>1 else "unknown"}))
+        for csv_path in sorted(raw_path.rglob("*.csv")):
+            nested=ingest_dataset(csv_path,dataset=dataset,snapshot=snapshot)
+            for name in ("entities","edges","observations","annotations","provenance","artifacts","parse_warnings"):
+                getattr(bundle,name).extend(getattr(nested,name))
     elif raw_path.suffix.lower()==".eml": items=[(raw_path.name,raw_path.read_bytes(),{})]
     elif raw_path.suffix.lower()==".csv":
         with raw_path.open(encoding="utf-8-sig",newline="") as handle:
             for i,row in enumerate(csv.DictReader(handle)):
                 lower={str(k).lower():v for k,v in row.items()}
-                content=lower.get("raw_eml") or lower.get("message") or lower.get("content") or lower.get("body") or ""
+                content=lower.get("raw_eml") or lower.get("message") or lower.get("content") or lower.get("body") or lower.get("email text") or ""
                 aliases={"Message-ID":("message-id","message_id"),"Date":("date","timestamp","message_time"),"From":("from","sender","sender_email"),"To":("to","recipient","recipient_email"),"Subject":("subject",)}
                 header_rows=[]
                 for header,names in aliases.items():
@@ -95,10 +110,10 @@ def ingest_dataset(raw_path: Path, *, dataset: str, snapshot: str) -> EmailCSTSB
                 if auth_parts: header_rows.append("Authentication-Results: source; "+"; ".join(auth_parts))
                 if lower.get("dkim_selector") and lower.get("dkim_domain"): header_rows.append(f"DKIM-Signature: v=1; s={lower['dkim_selector']}; d={lower['dkim_domain']};")
                 headers="\n".join(header_rows)
-                raw=(headers+"\n\n"+content).encode(); labels={k:v for k,v in row.items() if k.lower() in {"label","phishing","bec","scam","attack_type","verification","origin","llm_origin","source_corpus"}}
+                raw=(headers+"\n\n"+content).encode(); labels={k:v for k,v in row.items() if k.lower() in {"label","email type","phishing","bec","scam","attack_type","verification","origin","llm_origin","source_corpus"}}
                 items.append((lower.get("id") or lower.get("record_id") or str(i),raw,labels))
     else: raise ValueError("supported inputs are an EML file, EML directory, or CSV")
-    if not items: raise ValueError(f"no ingestible email records found in {raw_path}")
+    if not items and not bundle.entities: raise ValueError(f"no ingestible email records found in {raw_path}")
     seen_message_ids: dict[str,str]={}
     for record,raw,labels in items:
         parsed=parse_eml(raw); normalized_mid=normalize_message_id(parsed.message_id); raw_hash=hashlib.sha256(raw).hexdigest()

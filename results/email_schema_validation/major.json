@@ -1,0 +1,47 @@
+{
+  "dataset": "major",
+  "snapshot": "hf-34085a0-20260903",
+  "expected_concepts": [
+    "message",
+    "content",
+    "labels",
+    "sender",
+    "recipient",
+    "message_time",
+    "authentication"
+  ],
+  "actual_source_fields": [
+    "unnamed_row_index",
+    "Email Text",
+    "Email Type"
+  ],
+  "mapped_concepts": [
+    "message",
+    "content",
+    "labels",
+    "urls"
+  ],
+  "preserved_residuals": [
+    "unnamed_row_index",
+    "raw source artifact"
+  ],
+  "derived_values": [
+    "message identity",
+    "content statistics",
+    "timestamp quality"
+  ],
+  "dropped_fields": [],
+  "unrepresentable_fields": [
+    "sender",
+    "recipient",
+    "message_time",
+    "authentication"
+  ],
+  "parse_warnings": 9,
+  "additive_mapping_changes": [
+    "Email Text alias",
+    "Email Type label alias",
+    "nested CSV discovery",
+    "large-field support"
+  ]
+}

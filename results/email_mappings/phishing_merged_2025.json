@@ -1,5 +1,6 @@
 {
   "dataset": "phishing_merged_2025",
+  "basis": "actual schema when available; otherwise planned capability contract",
   "mappings": [
     {
       "source": "message",

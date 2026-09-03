@@ -1,0 +1,10 @@
+dataset,snapshot,level,method,status,semantic_coverage,raw_source_touched
+epvme,git-f559178d-20260903,P0,source_baseline,success,1.0,False
+epvme,git-f559178d-20260903,P0,csts,success,1.0,False
+epvme,git-f559178d-20260903,P1,source_baseline,success,0.6666666666666666,False
+epvme,git-f559178d-20260903,P1,csts,success,1.0,False
+epvme,git-f559178d-20260903,P2,source_baseline,success,1.0,False
+epvme,git-f559178d-20260903,P2,csts,success,1.0,False
+epvme,git-f559178d-20260903,P3,source_baseline,success,1.0,False
+epvme,git-f559178d-20260903,P3,csts,success,1.0,False
+major,hf-34085a0-20260903,,,skipped,,False

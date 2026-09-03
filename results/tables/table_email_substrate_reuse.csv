@@ -1,2 +1,3 @@
-dataset,snapshot,status,canonical_objects,tabular_rows,graph_nodes,sequence_states,trace_states,raw_reads_after_canonicalization,source_mappings,repeated_identity_resolution,source_specific_transforms
-epvme,git-f559178d-20260903,success,445577,2,2,2,2,0,1,0,0
+dataset,snapshot,status,canonical_objects,downstream_views_generated,state_object_classes_generated,raw_reads_after_canonicalization,source_mappings,repeated_identity_resolution,source_specific_downstream_transforms
+epvme,git-f559178d-20260903,success,850507,tabular|graph|sequence|temporal_trace,EntityState|InteractionState|SubgraphState|MotifState,0,1,0,0
+major,hf-34085a0-20260903,success,62670,tabular|graph|sequence|temporal_trace,EntityState|InteractionState|SubgraphState|MotifState,0,1,0,0
