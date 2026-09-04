@@ -1,0 +1,3 @@
+architecture,identity_resolution_implementations,graph_construction_implementations,view_transformations,raw_rereads_after_ingestion
+Without CSTS,2,2,4,4
+With CSTS,1,1,4,0

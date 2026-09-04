@@ -1,0 +1,3 @@
+dataset,snapshot,messages,entities,relations,role
+EPVME,git-f559178d-20260903,49136,404891,396396,Controlled/adversarial; schema and auth robustness
+MeAJOR,hf-34085a0-20260903,18650,31342,12678,Benign/phishing two-class benchmark

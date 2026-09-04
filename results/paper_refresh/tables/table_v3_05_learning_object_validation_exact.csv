@@ -1,0 +1,5 @@
+object_class,canonical_identity,typed_relations,temporal_support,provenance,observability,labels_excluded,view_export
+EntityState,True,True,True,True,True,True,True
+InteractionState,True,True,True,True,True,True,True
+SubgraphState,True,True,True,True,True,True,True
+MotifState,True,True,True,True,True,True,True

@@ -1,0 +1,13 @@
+part,measure,before,after,count
+Authentication,SPF,19,46,
+Authentication,DKIM,14,18,
+Authentication,DMARC,12,16,
+Authentication,ARC,0,4,
+Authentication,Additional recovered,,,39
+Authentication,Ambiguous inferred,,,0
+Evidence,Raw evidence preserved,,,Yes
+Timestamp quality,Plausible,,,15922
+Timestamp quality,Missing,,,32700
+Timestamp quality,Malformed,,,242
+Timestamp quality,Ambiguous,,,216
+Timestamp quality,Implausible,,,56

@@ -1,0 +1,3 @@
+Architecture,Identity impl.,Graph impl.,View transforms,Raw rereads
+Without CSTS,2,2,4,4
+With CSTS,1,1,4,0

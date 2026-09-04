@@ -1,0 +1,5 @@
+Object,Identity,Typed rel.,Time,Provenance,Observability,Labels out,View export
+EntityState,Yes,Yes,Yes,Yes,Yes,Yes,Yes
+InteractionState,Yes,Yes,Yes,Yes,Yes,Yes,Yes
+SubgraphState,Yes,Yes,Yes,Yes,Yes,Yes,Yes
+MotifState,Yes,Yes,Yes,Yes,Yes,Yes,Yes

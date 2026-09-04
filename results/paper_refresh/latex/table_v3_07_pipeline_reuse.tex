@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Objective source-to-model pipeline reuse accounting.}
+\label{tab:pipeline-reuse}
+\begin{tabular}{lrrrr}
+\hline
+Architecture & Identity impl. & Graph impl. & View transforms & Raw rereads \\
+\hline
+Without CSTS & 2 & 2 & 4 & 4 \\
+With CSTS & 1 & 1 & 4 & 0 \\
+\hline
+\end{tabular}
+\end{table}

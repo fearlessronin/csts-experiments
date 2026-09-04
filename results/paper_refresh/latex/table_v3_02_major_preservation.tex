@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{MeAJOR two-class classification using source/event and CSTS-derived representations. CSTS preserves essentially the same predictive utility while supporting canonical downstream reuse.}
+\label{tab:major-preservation}
+\begin{tabular}{llllllll}
+\hline
+Representation & Model & AUROC & AUPRC & F1@0.5 & Best F1 & AUROC 95\% CI & AUPRC 95\% CI \\
+\hline
+Source/event & Logistic & 0.729 & 0.618 & 0.340 & 0.641 & [0.714, 0.746] & [0.593, 0.648] \\
+CSTS & Logistic & 0.730 & 0.618 & 0.340 & 0.641 & [0.714, 0.746] & [0.593, 0.648] \\
+Source/event & Random forest & 0.829 & 0.766 & 0.683 & 0.701 & [0.818, 0.840] & [0.747, 0.785] \\
+CSTS & Random forest & 0.829 & 0.766 & 0.681 & 0.702 & [0.819, 0.841] & [0.746, 0.787] \\
+\hline
+\end{tabular}
+\end{table*}

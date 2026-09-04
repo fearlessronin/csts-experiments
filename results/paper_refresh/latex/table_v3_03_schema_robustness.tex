@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Semantic coverage under controlled EPVME source-representation perturbations. CSTS retained complete canonical coverage under all tested perturbations; the literal source/event path lost coverage under the P1 alias/case perturbation.}
+\label{tab:email-schema-robustness}
+\begin{tabular}{lcc}
+\hline
+Perturbation & Source/event & CSTS \\
+\hline
+P0 & 1.000 & 1.000 \\
+P1 & 0.667 & 1.000 \\
+P2 & 1.000 & 1.000 \\
+P3 & 1.000 & 1.000 \\
+\hline
+\end{tabular}
+\vspace{2pt}\parbox{0.98\linewidth}{\scriptsize P0: original; P1: aliases/case; P2: timestamp, JSON, or MIME representation; P3: optional-field loss, authentication formatting, or repeated-header ordering.}
+\end{table}

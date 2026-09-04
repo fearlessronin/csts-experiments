@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Evidence-quality characterization for EPVME. Conservative parsing increased recoverable authentication observations while preserving source evidence and inferring no ambiguous authentication result; timestamp anomalies are retained as source truth and characterized separately through derived quality metadata.}
+\label{tab:evidence-quality}
+\begin{tabular}{llrrr}
+\hline
+Part & Measure & Before & After & Count \\
+\hline
+Authentication & SPF & 19 & 46 &  \\
+Authentication & DKIM & 14 & 18 &  \\
+Authentication & DMARC & 12 & 16 &  \\
+Authentication & ARC & 0 & 4 &  \\
+Authentication & Additional recovered &  &  & 39 \\
+Authentication & Ambiguous inferred &  &  & 0 \\
+Evidence & Raw preserved &  &  & Yes \\
+\hline
+Timestamp quality & Plausible &  &  & 15,922 \\
+Timestamp quality & Missing &  &  & 32,700 \\
+Timestamp quality & Malformed &  &  & 242 \\
+Timestamp quality & Ambiguous &  &  & 216 \\
+Timestamp quality & Implausible &  &  & 56 \\
+\hline
+\end{tabular}
+\end{table}
