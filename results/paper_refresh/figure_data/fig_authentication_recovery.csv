@@ -1,0 +1,5 @@
+mechanism,before,after
+SPF,19,46
+DKIM,14,18
+DMARC,12,16
+ARC,0,4

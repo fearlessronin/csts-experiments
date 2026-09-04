@@ -1,0 +1,11 @@
+# Final figure index
+
+| Filename | Section | Placement | Source | Supported claim | Prohibited overclaim | Suggested caption |
+|---|---|---|---|---|---|---|
+| fig_csts_architecture | Architecture / system model | Double-column | Repository architecture | One-time semantic interpretation and reusable projections | CSTS standardizes downstream models | CSTS v3 architecture. Source-specific semantics are mapped once into a canonical substrate, from which reusable state objects and analytical views are projected. |
+| fig_email_csts | Email-CSTS domain extension | Double-column | Email domain implementation | Email extends the shared substrate | Labels/authentication are canonical entities | Email-CSTS governed extension. Email entities and typed relations reuse the canonical substrate, authentication remains observational evidence, and labels remain external annotations. |
+| fig_schema_robustness | Schema robustness | Single-column | table_email_schema_robustness.csv | CSTS retained coverage under tested perturbations | Universal schema robustness | EPVME semantic coverage under controlled source-representation perturbations. |
+| fig_substrate_reuse | Architecture / reuse | Double-column | table_email_substrate_reuse.csv; table_learning_object_validation.csv | One canonicalization supports reusable projections | Object count implies quality | Substrate reuse across EPVME and MeAJOR. Each canonical materialization supports four analytical views and four learning-object classes without raw rereads or repeated identity resolution. |
+| fig_major_predictive_preservation | Predictive evaluation | Single-column | table_email_snapshot_baseline.csv | CSTS preserves predictive utility | Significant improvement or SOTA | MeAJOR AUROC with 95% bootstrap intervals for source/event and CSTS-derived representations. |
+| fig_authentication_recovery | Evidence quality / appendix | Single-column | table_email_authentication.csv | Conservative parsing recovers additional evidence | Natural authentication prevalence | EPVME authentication observations before and after conservative parser expansion. |
+| fig_timestamp_quality | Data quality / appendix | Single-column | table_email_authentication.csv | Explicit quality semantics characterize source time | Dates were corrected | EPVME timestamp-quality distribution; source timestamps remain unchanged. |
