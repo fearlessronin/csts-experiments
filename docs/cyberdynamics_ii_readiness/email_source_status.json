@@ -1,0 +1,72 @@
+{
+  "epvme": {
+    "status": "SUPPORTED_AND_VALIDATED",
+    "source": "https://github.com/sunknighteric/EPVME-Dataset",
+    "terms": "GPL-3.0 per frozen manifest",
+    "next_step": "Reuse verified frozen snapshot",
+    "usage": "Controlled authentication, schema perturbation and synthetic scenario chronology; no natural behavioral baseline."
+  },
+  "major": {
+    "status": "SUPPORTED_AND_VALIDATED",
+    "source": "https://huggingface.co/datasets/zefang-liu/phishing-email-dataset",
+    "terms": "LGPL-3.0 per pinned dataset card and manifest",
+    "next_step": "Reuse pinned CSV",
+    "usage": "Static binary classification; no longitudinal or authentication analysis."
+  },
+  "enron": {
+    "status": "SUPPORTED_BUT_NOT_VALIDATED",
+    "source": "https://www.cs.cmu.edu/~enron/",
+    "terms": "CMU research distribution with privacy notice; no explicit license identified",
+    "next_step": "Follow documented download and maildir staging commands",
+    "usage": "Candidate organizational relational baseline; episode labels and coverage unverified."
+  },
+  "sting9": {
+    "status": "RESTRICTED",
+    "source": "https://sting9.org/research/api-docs",
+    "terms": "ODC-BY-NC and service terms",
+    "next_step": "Confirm permitted noncommercial use and obtain documented export access",
+    "usage": "Candidate campaign chronology; temporal, identity and authentication fields unvalidated."
+  },
+  "phishing_pot": {
+    "status": "RESTRICTED",
+    "source": "https://github.com/rf-peixoto/phishing_pot",
+    "terms": "CC BY-NC 4.0",
+    "next_step": "Confirm noncommercial scope, pin revision, stage email folder as EML; inspect schema before ingestion",
+    "usage": "Candidate honeypot campaign samples; recipient anonymization precludes assuming organizational relationships."
+  },
+  "phishing_merged_2025": {
+    "status": "SUPPORTED_BUT_NOT_VALIDATED",
+    "source": "https://zenodo.org/records/17314806",
+    "terms": "CC BY 4.0 on v2 record",
+    "next_step": "Download Merged_Dataset.csv from publisher, check published MD5 and freeze SHA-256",
+    "usage": "Candidate static labeled text evaluation; timestamps, IDs, authentication and deduplication across source corpora unvalidated."
+  },
+  "llm_phishing_2026": {
+    "status": "UNKNOWN",
+    "source": "https://zenodo.org/records/20250116",
+    "terms": "CC BY 4.0 data; MIT code; publisher specifies defensive research",
+    "next_step": "Review released feature CSV schema and determine availability of compatible message records",
+    "usage": "Candidate static origin-stratified evaluation; feature-only release description cannot establish canonical message support."
+  },
+  "cambridge_phishing": {
+    "status": "RESTRICTED",
+    "source": "https://www.cambridgecybercrime.uk/datasets.html",
+    "terms": "Provider agreement and corpus-specific authorization",
+    "next_step": "Apply for research access and obtain an approved export and schema",
+    "usage": "Potential collection chronology; provider approval and actual fields required."
+  },
+  "cambridge_spam": {
+    "status": "RESTRICTED",
+    "source": "https://www.cambridgecybercrime.uk/datasets.html",
+    "terms": "Provider agreement and corpus-specific authorization",
+    "next_step": "Apply for research access and obtain an approved export and schema",
+    "usage": "Potential collection chronology; provider approval and actual fields required."
+  },
+  "cambridge_abusix": {
+    "status": "RESTRICTED",
+    "source": "https://www.cambridgecybercrime.uk/datasets.html",
+    "terms": "Provider agreement and corpus-specific authorization",
+    "next_step": "Apply for research access and obtain an approved export and schema",
+    "usage": "Potential collection chronology; provider approval and actual fields required."
+  }
+}

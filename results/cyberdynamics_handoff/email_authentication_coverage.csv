@@ -1,0 +1,9 @@
+dataset,snapshot,mechanism,reported_observations,messages_with_report,strict_eligible_observations,messages_with_any_report_header,arc_seal_header_messages,alignment_observations_all_mechanisms,trusted_observations
+epvme,git-f559178d-20260903,SPF,46,38,32,57,0,0,
+epvme,git-f559178d-20260903,DKIM,18,18,9,57,0,0,
+epvme,git-f559178d-20260903,DMARC,16,16,9,57,0,0,
+epvme,git-f559178d-20260903,ARC,4,4,0,57,0,0,
+major,hf-34085a0-20260903,SPF,0,0,0,,,0,
+major,hf-34085a0-20260903,DKIM,0,0,0,,,0,
+major,hf-34085a0-20260903,DMARC,0,0,0,,,0,
+major,hf-34085a0-20260903,ARC,0,0,0,,,0,

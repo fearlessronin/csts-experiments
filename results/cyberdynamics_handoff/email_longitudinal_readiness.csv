@@ -1,0 +1,7 @@
+dataset,snapshot,scope,identities_with_eligible_messages,candidate_repeated_sequences,messages_per_identity,eligible_messages_per_repeated_sequence,span_seconds_per_repeated_sequence,successive_gap_seconds,occupied_utc_days_per_repeated_sequence,sequences_with_multiple_occupied_days,authentication_reports_per_repeated_sequence,compatible_joint_messages_per_repeated_sequence,continuous_recording_verified,independent_trajectories_verified
+epvme,git-f559178d-20260903,sender,18769,0,"{""max"": 1, ""median"": 1, ""min"": 1}",,,,,0,,,False,False
+epvme,git-f559178d-20260903,recipient,31737,0,"{""max"": 1, ""median"": 1, ""min"": 1}",,,,,0,,,False,False
+epvme,git-f559178d-20260903,sender_recipient_pair,37453,0,"{""max"": 1, ""median"": 1, ""min"": 1}",,,,,0,,,False,False
+major,hf-34085a0-20260903,sender,0,0,,,,,,0,,,False,False
+major,hf-34085a0-20260903,recipient,0,0,,,,,,0,,,False,False
+major,hf-34085a0-20260903,sender_recipient_pair,0,0,,,,,,0,,,False,False

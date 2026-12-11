@@ -3,6 +3,7 @@ from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 import hashlib, json
 from pathlib import Path
+import re
 
 @dataclass(frozen=True)
 class SnapshotManifest:
@@ -19,7 +20,33 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 def load_snapshot_manifest(path: Path) -> SnapshotManifest:
-    data=json.loads(path.read_text(encoding="utf-8")); manifest=SnapshotManifest(**data); manifest.validate(); return manifest
+    data=json.loads(path.read_text(encoding="utf-8-sig")); manifest=SnapshotManifest(**data); manifest.validate(); return manifest
+
+
+def verify_snapshot(directory: Path, dataset: str, snapshot: str) -> SnapshotManifest:
+    manifest = load_snapshot_manifest(directory / "snapshot.json")
+    if (manifest.dataset_id, manifest.snapshot_id) != (dataset, snapshot):
+        raise ValueError("snapshot identity mismatch")
+    expected = {}
+    root = directory.resolve()
+    for item in manifest.artifacts:
+        name, digest = item["filename"], item["sha256"]
+        path = (root / name).resolve()
+        if (not path.is_relative_to(root) or path == root or name in expected
+                or not re.fullmatch(r"[0-9a-f]{64}", digest)):
+            raise ValueError("invalid snapshot artifact declaration")
+        if not path.is_file() or sha256_file(path) != digest:
+            raise ValueError(f"missing artifact or SHA-256 mismatch: {name}")
+        expected[name] = digest
+    checksums = (root / "checksums.sha256").read_text(encoding="utf-8-sig").splitlines()
+    if not expected or sorted(checksums) != sorted(f"{digest}  {name}" for name, digest in expected.items()):
+        raise ValueError("checksum inventory differs from manifest")
+    if manifest.license_text_hash and not any(
+        Path(name).name in {"LICENSE", "LICENSE.txt", "COPYING"} and digest == manifest.license_text_hash
+        for name, digest in expected.items()
+    ):
+        raise ValueError("license text checksum differs from manifest")
+    return manifest
 
 def write_snapshot_manifest(path: Path, manifest: SnapshotManifest) -> None:
     if path.exists(): raise FileExistsError(f"refusing to overwrite frozen snapshot manifest: {path}")
