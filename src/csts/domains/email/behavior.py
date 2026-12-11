@@ -38,7 +38,8 @@ def _novelty(current, previous):
             "relationship_persistence": _ratio(overlap, len(previous))}
 
 
-def _state(window, focal, role, messages, summaries, *, history=None, historical_messages=(), pair=None):
+def _state(window, focal, role, messages, summaries, *, history=None, historical_messages=(), pair=None,
+           identity_context=None):
     rows = window.evidence(messages)
     if history is not None:
         rows.extend(history.evidence(historical_messages))
@@ -59,7 +60,7 @@ def _state(window, focal, role, messages, summaries, *, history=None, historical
         policy, focal=focal, dataset=window.dataset, snapshot=window.snapshot,
         start=support.start_time, end=support.end_time, history=history_support,
         quality_policy=window.policy.identifier, quality_version=window.policy.version,
-        allowed_qualities=sorted(window.policy.allowed), version="2"
+        allowed_qualities=sorted(window.policy.allowed), version="2", **(identity_context or {})
     )
     summaries.update(
         dataset=window.dataset, snapshot=window.snapshot, message_ids=sorted(messages),

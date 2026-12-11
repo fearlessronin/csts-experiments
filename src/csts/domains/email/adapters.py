@@ -7,7 +7,8 @@ from csts.core.observability import Observability
 from csts.core.provenance import EvidenceClass, Provenance
 from csts.core.observations import Observation
 from csts.core.timestamp_quality import assess_timestamp
-from csts.domains.email.authentication import AuthenticationObservation, AuthenticationResult, AuthenticationType
+from csts.domains.email.authentication import AuthenticationObservation, AuthenticationType, VerificationBasis
+from csts.domains.email.auth_headers import reported_results
 from csts.domains.email.bundle import EmailCSTSBundle
 from csts.domains.email.identity import MailboxPrivacyPolicy, mailbox_identity, message_identity, normalize_message_id
 from csts.domains.email.parser import ParsedEmail, parse_eml
@@ -23,8 +24,6 @@ DATASET_POLICIES={
  "llm_phishing_2026": (MailboxPrivacyPolicy.SOURCE_SCOPED, EvidenceClass.SYNTHETIC),
 }
 csv.field_size_limit(min(sys.maxsize,2_147_483_647))
-AUTH_RESULT_RE=re.compile(r"\b(spf|dkim|dmarc|arc)\s*(?:=|:)\s*(pass|fail|neutral|softfail|none|temperror|permerror)\b",re.I)
-RECEIVED_SPF_RE=re.compile(r"received-spf\s*:\s*(pass|fail|neutral|softfail|none|temperror|permerror)\b",re.I)
 DKIM_SELECTOR_RE=re.compile(r"\bs=([^;\s]+)",re.I); DKIM_DOMAIN_RE=re.compile(r"\bd=([^;\s]+)",re.I)
 
 def _entity(entity_id: str, entity_type: str, attrs: dict[str,Any], provenance_id: str, event_time: str|None=None, observability: str="OBSERVED") -> dict[str,Any]:
@@ -64,17 +63,19 @@ def _map_parsed(bundle: EmailCSTSBundle, parsed: ParsedEmail, raw: bytes, *, dat
         sm,dm=DKIM_SELECTOR_RE.search(sig),DKIM_DOMAIN_RE.search(sig)
         if sm and dm:
             sid=dkim_selector_id(sm.group(1),dm.group(1)); bundle.entities.append(_entity(sid,"DKIMSelector",{"selector":sm.group(1),"domain":normalize_domain(dm.group(1))},prov_id)); bundle.edges.append(_edge(msg_id,sid,"SIGNED_BY",prov_id,parsed.date))
-    observed=set()
-    for header in (() if dataset=="enron" else parsed.authentication_results):
-        matches=AUTH_RESULT_RE.findall(header)
-        received=RECEIVED_SPF_RE.search(header)
-        if received and not any(mechanism.lower()=="spf" for mechanism,_ in matches): matches.append(("spf",received.group(1)))
-        for mechanism,result in matches:
-            atype=AuthenticationType[f"{mechanism.upper()}_RESULT"]; observed.add(atype)
-            obs=AuthenticationObservation(canonical_id("observation",message=msg_id,type=atype.value,result=result),atype,msg_id,AuthenticationResult(result.lower()),parsed.date,provenance_id=prov_id,raw_evidence=header).to_observation(); bundle.observations.append(obs.to_record())
+    headers = parsed.authentication_results if dataset != "enron" else ()
+    for header_index, clause_index, mechanism, result, context in reported_results(headers):
+        observation_id = canonical_id("observation", message=msg_id, provenance=prov_id,
+                                      header=header_index, clause=clause_index, type=mechanism.value)
+        observation = AuthenticationObservation(
+            observation_id, mechanism, msg_id, result, parsed.date, provenance_id=prov_id,
+            raw_evidence=headers[header_index], raw_evidence_ref=artifact_id, source_dataset=dataset,
+            evidence_class=evidence_class.value, **context,
+        )
+        bundle.observations.append(observation.to_observation().to_record())
     if dataset=="enron":
         for atype in AuthenticationType:
-            obs=AuthenticationObservation(canonical_id("observation",message=msg_id,type=atype.value),atype,msg_id,observability=Observability.UNAVAILABLE,provenance_id=prov_id).to_observation(); bundle.observations.append(obs.to_record())
+            obs=AuthenticationObservation(canonical_id("observation",message=msg_id,type=atype.value),atype,msg_id,observability=Observability.UNAVAILABLE,provenance_id=prov_id,verification_basis=VerificationBasis.UNAVAILABLE,source_dataset=dataset,raw_evidence_ref=artifact_id,evidence_class=evidence_class.value).to_observation(); bundle.observations.append(obs.to_record())
     for key,value in (labels or {}).items():
         if value not in (None,""):
             bundle.annotations.append({"annotation_id":canonical_id("annotation",message=msg_id,type=key,value=value,source=dataset),"subject_id":msg_id,"annotation_type":key,"value_json":json.dumps(value),"source":dataset,"confidence":1.0,"event_time":parsed.date,"valid_from":None,"valid_to":None,"provenance_id":prov_id})

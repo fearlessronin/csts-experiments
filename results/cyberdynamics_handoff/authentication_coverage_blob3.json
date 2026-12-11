@@ -1,0 +1,78 @@
+{
+  "source": "Existing local canonical Parquet, read-only recount",
+  "window": [
+    "1970-01-01T00:00:00Z",
+    "2031-01-01T00:00:00Z"
+  ],
+  "policy": "strict/1",
+  "mechanism_order": [
+    "SPF",
+    "DKIM",
+    "DMARC",
+    "ARC"
+  ],
+  "snapshots": [
+    {
+      "dataset": "epvme",
+      "snapshot": "git-f559178d-20260903",
+      "all_messages": 49136,
+      "eligible_messages": 15922,
+      "historical_reported_observations": [
+        46,
+        18,
+        16,
+        4
+      ],
+      "strict_reported_observations": [
+        32,
+        9,
+        9,
+        0
+      ],
+      "strict_messages_with_reports": [
+        26,
+        9,
+        9,
+        0
+      ],
+      "strict_messages_without_reports": [
+        15896,
+        15913,
+        15913,
+        15922
+      ],
+      "trusted_results": null
+    },
+    {
+      "dataset": "major",
+      "snapshot": "hf-34085a0-20260903",
+      "all_messages": 18650,
+      "eligible_messages": 0,
+      "historical_reported_observations": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "strict_reported_observations": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "strict_messages_with_reports": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "strict_messages_without_reports": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "trusted_results": null
+    }
+  ]
+}
