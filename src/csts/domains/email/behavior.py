@@ -64,6 +64,8 @@ def _state(window, focal, role, messages, summaries, *, history=None, historical
     )
     summaries.update(
         dataset=window.dataset, snapshot=window.snapshot, message_ids=sorted(messages),
+        temporal_policy={"identifier": window.policy.identifier, "version": window.policy.version,
+                         "allowed": sorted(window.policy.allowed)},
         historical_message_ids=sorted(historical_messages), historical_support=history_support,
         historical_coverage=("eligible_evidence" if historical_messages else
                              "no_eligible_evidence" if history else "unavailable"),

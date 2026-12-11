@@ -247,7 +247,8 @@ def build_email_motif_state(motif_type, focal_id, start, end, relations, observa
                      "newly_observed_ids": sorted(current - previous) if current and previous else None,
                      "no_longer_observed_ids": sorted(previous - current) if current and previous else None}
 
-    summaries.update(occurrence_count=len(messages), supporting_message_count=len(messages),
+    summaries.update(recipient_id=recipient_id, other_domain_relations=other_domain_relations,
+                     occurrence_count=len(messages), supporting_message_count=len(messages),
                      historical_message_count=len(historical) if history else None,
                      historical_observation_coverage=("eligible_evidence" if historical else
                                                      "no_eligible_evidence" if history else "unavailable"))

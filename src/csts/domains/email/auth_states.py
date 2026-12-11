@@ -167,6 +167,7 @@ def build_authentication_state(subject_id, start, end, relations, observations, 
         })
     summaries = {
         "authentication_scope": scope_kind, "trust_policy_id": trust_policy_id,
+        "organization_mailboxes": sorted(set(organization_mailboxes or ())),
         "eligible_message_count": len(messages), "mechanisms": distributions,
         "mechanism_counts": dict(Counter(kind for rows in by_message.values() for kind, _, _ in rows)),
         "authentication_observability": dict(Counter(
