@@ -1,0 +1,11 @@
+adjacency,cached_payload_bytes,canonical_status,continuous_adjacency,dataset,downloaded_bytes,multi_observation_traces,publisher_payload_bytes,release,seconds,state_objects,state_smoke_status,status,traces,campaign_transferred_bytes,derived_snapshot,archive_message_files,full_canonical_status,initial_full_ingestion_seconds
+0,,REUSED_VALIDATED,0,epvme,0,0,,git-f559178d-20260903,6.54,6,PASS,ALREADY_ACQUIRED,6,0,,,,
+,,REUSED_VALIDATED,,major,0,,,hf-34085a0-20260903,0.328,,NO_ELIGIBLE_MESSAGE_IN_SAMPLE,ALREADY_ACQUIRED,,0,,,,
+2,443254787,BOUNDED_VALIDATED,0,enron,0,1,443254787,cmu-20150507,1.402,9,PASS,ALREADY_ACQUIRED,7,443254787,cmu-20150507--portfolio-v1-sample-2000,517401,IN_PROGRESS_AT_CHECKPOINT,
+,391009420,FULL_VALIDATED,,phishing_merged_2025,0,,391009420,zenodo-17314806-v2,5.107,,NO_ELIGIBLE_MESSAGE_IN_SAMPLE,ALREADY_ACQUIRED,,391009420,zenodo-17314806-v2--portfolio-v1,,,263.814
+,7283980,FULL_VALIDATED,,llm_phishing_2026,0,,7283980,zenodo-20250116-v1,0.218,,NO_ELIGIBLE_MESSAGE_IN_SAMPLE,ALREADY_ACQUIRED,,7283980,zenodo-20250116-v1--portfolio-v1,,,12.862
+,,,,phishing_pot,0,,,78be141545ed9e56eefb857808ac78e83eb81b81,0.001,,,LICENSE_CONFIRMATION_REQUIRED,,0,,,,
+,,,,sting9,0,,,22f0f0f6d84ceefc2fa6d42510591f0f916d18e8,0.001,,,AUTHORIZATION_REQUIRED,,0,,,,
+,,,,cambridge_phishing,0,,,,0.001,,,AUTHORIZATION_REQUIRED,,0,,,,
+,,,,cambridge_spam,0,,,,0.001,,,AUTHORIZATION_REQUIRED,,0,,,,
+,,,,cambridge_abusix,0,,,,0.001,,,AUTHORIZATION_REQUIRED,,0,,,,

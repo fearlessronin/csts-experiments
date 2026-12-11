@@ -1,0 +1,112 @@
+{
+  "cambridge_abusix": {},
+  "cambridge_phishing": {},
+  "cambridge_spam": {},
+  "enron": {
+    "format": "Maildir tar.gz",
+    "header_fields": [
+      "Bcc",
+      "Cc",
+      "Content-Transfer-Encoding",
+      "Content-Type",
+      "Date",
+      "From",
+      "Message-ID",
+      "Mime-Version",
+      "Subject",
+      "To",
+      "X-FileName",
+      "X-Folder",
+      "X-From",
+      "X-Origin",
+      "X-To",
+      "X-bcc",
+      "X-cc"
+    ],
+    "sample_records": 64
+  },
+  "epvme": {
+    "csv_columns": [],
+    "header_presence_counts": {
+      "any_report_header": 57,
+      "arc-authentication-results": 4,
+      "arc-message-signature": 0,
+      "arc-seal": 0,
+      "authentication-results": 36,
+      "date": 19406,
+      "dkim-signature": 3,
+      "eml_records": 49136,
+      "from": 47932,
+      "in-reply-to": 64,
+      "received-spf": 26,
+      "references": 88,
+      "to": 49136,
+      "x-spf-result": 0
+    }
+  },
+  "llm_phishing_2026": {
+    "csv_fields": {
+      "corpus_features.csv": [
+        "id",
+        "text",
+        "label_origin",
+        "source",
+        "category",
+        "ttr",
+        "mean_word_len",
+        "mean_sentence_len_tokens",
+        "yules_k",
+        "clause_density",
+        "noun_ratio",
+        "verb_ratio",
+        "mean_parse_depth",
+        "imperative_count",
+        "first_person_ratio",
+        "second_person_ratio",
+        "politeness_density",
+        "urgency_density",
+        "url_density",
+        "cta_density",
+        "authority_density",
+        "time_pressure_density"
+      ],
+      "human_corpus_sampled.csv": [
+        "text",
+        "subject",
+        "body",
+        "label",
+        "source"
+      ],
+      "llm_corpus_sampled.csv": [
+        "text",
+        "subject",
+        "body",
+        "label",
+        "source",
+        "model",
+        "category"
+      ]
+    },
+    "eml_files": 0,
+    "message_csv_supported": true
+  },
+  "major": {
+    "csv_columns": [
+      "",
+      "Email Text",
+      "Email Type"
+    ],
+    "header_presence_counts": {}
+  },
+  "phishing_merged_2025": {
+    "csv_fields": {
+      "Merged_Dataset.csv": [
+        "body",
+        "label"
+      ]
+    },
+    "eml_files": 0
+  },
+  "phishing_pot": {},
+  "sting9": {}
+}

@@ -1,0 +1,4 @@
+dataset,comparison_dataset,exact_normalized_text_overlap,distinct_texts_left,distinct_texts_right,near_duplicate_template_candidates,near_duplicate_status
+llm_phishing_2026,major,0,9974,17514,0,TEMPLATE_HEURISTIC
+llm_phishing_2026,phishing_merged_2025,4403,9974,205649,421,TEMPLATE_HEURISTIC
+major,phishing_merged_2025,280,17514,205649,190,TEMPLATE_HEURISTIC

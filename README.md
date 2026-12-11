@@ -179,11 +179,11 @@ See the [trace and export contracts](docs/cyberdynamics_ii_readiness/temporal_tr
 |---|---|---|
 | [EPVME](https://github.com/sunknighteric/EPVME-Dataset) | `git-f559178d-20260903`, frozen raw and canonical verified | Partial time, record-scoped identities, sparse reports. Controlled synthetic scenario evidence |
 | [MeAJOR](https://huggingface.co/datasets/zefang-liu/phishing-email-dataset) | `hf-34085a0-20260903`, frozen raw and canonical verified | Static labels and text. No eligible event time, persistent sender/recipient identity, or authentication evidence |
-| [Enron](https://www.cs.cmu.edu/~enron/) | CMU May 2015, acquisition pending | Candidate organizational baseline. Local time, identity and continuity unvalidated |
+| [Enron](https://www.cs.cmu.edu/~enron/) | CMU May 2015, complete archive frozen locally | A 2,000-record sample validates timestamps and repeating identities. Recording continuity remains unverified |
 | [Sting9](https://sting9.org/research/api-docs) | Export pending under noncommercial terms | Campaign candidate. Time, identity and authentication fields unverified |
-| [Phishing Pot](https://github.com/rf-peixoto/phishing_pot) | Revision pending under noncommercial terms | Honeypot EML candidate. Recipient identities are anonymized, report coverage unverified |
-| [2025 merged phishing](https://zenodo.org/records/17314806) | Zenodo v2, acquisition pending | Static text candidate. Temporal and identity fields and authentication unvalidated |
-| [2026 LLM phishing](https://zenodo.org/records/20250116) | Zenodo v1, acquisition pending | Stylometric and origin evaluation candidate. Canonical message compatibility unverified |
+| [Phishing Pot](https://github.com/rf-peixoto/phishing_pot) | Pinned archive reachable, noncommercial use confirmation pending | Honeypot EML candidate. Recipient identities are anonymized, report coverage unverified |
+| [2025 merged phishing](https://zenodo.org/records/17314806) | Zenodo v2, frozen and ingested locally on the acquisition branch | 213,189 static message records. No structured event time, identities or authentication in the published CSV |
+| [2026 LLM phishing](https://zenodo.org/records/20250116) | Zenodo v1, frozen and ingested locally on the acquisition branch | 9,986 message records. Origin retained as evaluation metadata. No temporal or identity coverage |
 | [Cambridge phishing](https://www.cambridgecybercrime.uk/datasets.html) | Restricted, no authorized snapshot | Collection chronology candidate, actual fields unverified |
 | [Cambridge spam](https://www.cambridgecybercrime.uk/datasets.html) | Restricted, no authorized snapshot | Actual time, identity and authentication fields unverified |
 | [Cambridge Abusix](https://www.cambridgecybercrime.uk/datasets.html) | Restricted, no authorized snapshot | Actual time, identity and authentication fields unverified |
@@ -199,9 +199,15 @@ Raw real corpora live at `data/raw/<dataset>/<snapshot>/`; complete CSTS outputs
 
 ```powershell
 python -m experiments.acquire_email_dataset --help
+python -m experiments.acquire_cdii_email_portfolio --all-public --probe-only
 python -m experiments.ingest_email_dataset --dataset major --snapshot hf-34085a0-20260903
 python -m experiments.profile_email_datasets
 ```
+
+The portfolio runner probes publishers, reuses verified frozen snapshots, stages public
+downloads, and supports versioned canonical ingestion and aggregate reports. See the
+[acquisition report](results/cdii_dataset_acquisition/final_acquisition_report.md)
+for measured availability and commands.
 
 ## 17. Existing LM and ZDT experiments
 
@@ -324,7 +330,7 @@ warning, and control and intervention. See the
 
 ## 23. Limitations
 
-- Enron was not copied into this workspace: the official distribution is large, contains historical personal communications, and requires an explicit local acquisition decision. No temporal findings are fabricated.
+- The Enron archive contains historical personal communications and stays in ignored local storage. See the acquisition report for the scope of measured temporal coverage.
 - Only one available real corpus has two classes, so cross-dataset transfer is unsupported.
 - MeAJOR exposes normalized text and labels but no reliable sender, recipient, or event time.
 - EPVME is controlled/synthetic malicious email, not a natural prevalence sample.

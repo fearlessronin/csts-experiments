@@ -1,0 +1,11 @@
+dataset,authentication_observations,strict_authentication_reports,strict_compatible_spf_dkim_messages,auth_header_messages
+epvme,"{""ARC_RESULT"": 4, ""DKIM_RESULT"": 18, ""DMARC_RESULT"": 16, ""SPF_RESULT"": 46}",50,,
+major,{},0,,
+enron,{},0,,0
+phishing_merged_2025,{},0,,0
+llm_phishing_2026,{},0,,0
+phishing_pot,,,,
+sting9,,,,
+cambridge_phishing,,,,
+cambridge_spam,,,,
+cambridge_abusix,,,,

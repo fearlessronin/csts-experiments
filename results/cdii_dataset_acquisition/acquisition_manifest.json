@@ -1,0 +1,811 @@
+{
+  "campaign_transferred_bytes": 841548187,
+  "canonical": [
+    {
+      "authentication_observations": {
+        "ARC_RESULT": 4,
+        "DKIM_RESULT": 18,
+        "DMARC_RESULT": 16,
+        "SPF_RESULT": 46
+      },
+      "canonical_counts": {
+        "annotations": 49136,
+        "artifacts": 49136,
+        "attribute_history": 0,
+        "edges": 396396,
+        "entities": 404891,
+        "observations": 49220,
+        "provenance": 49136
+      },
+      "canonical_messages": 49136,
+      "canonical_payload_bytes": 30851800,
+      "dataset": "epvme",
+      "event_span": [
+        "1980-01-03T23:09:51+00:00",
+        "2027-04-26T08:17:10+00:00"
+      ],
+      "evidence_classes": {
+        "SYNTHETIC": 49136
+      },
+      "independently_annotated_security_episodes": null,
+      "infrastructure_edges": 2,
+      "longitudinal": {
+        "pair": {
+          "authentication_reports_per_repeated_sequence": null,
+          "candidate_repeated_sequences": 0,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": null,
+          "identities_with_eligible_messages": 37453,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": {
+            "max": 1,
+            "median": 1,
+            "min": 1
+          },
+          "occupied_utc_days_per_repeated_sequence": null,
+          "sequences_with_multiple_occupied_days": 0,
+          "span_seconds_per_repeated_sequence": null,
+          "successive_gap_seconds": null
+        },
+        "recipient": {
+          "authentication_reports_per_repeated_sequence": null,
+          "candidate_repeated_sequences": 0,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": null,
+          "identities_with_eligible_messages": 31737,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": {
+            "max": 1,
+            "median": 1,
+            "min": 1
+          },
+          "occupied_utc_days_per_repeated_sequence": null,
+          "sequences_with_multiple_occupied_days": 0,
+          "span_seconds_per_repeated_sequence": null,
+          "successive_gap_seconds": null
+        },
+        "sender": {
+          "authentication_reports_per_repeated_sequence": null,
+          "candidate_repeated_sequences": 0,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": null,
+          "identities_with_eligible_messages": 18769,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": {
+            "max": 1,
+            "median": 1,
+            "min": 1
+          },
+          "occupied_utc_days_per_repeated_sequence": null,
+          "sequences_with_multiple_occupied_days": 0,
+          "span_seconds_per_repeated_sequence": null,
+          "successive_gap_seconds": null
+        }
+      },
+      "referential_integrity": "PASS",
+      "reply_edges": 0,
+      "source_records": 49136,
+      "strict_authentication_reports": 50,
+      "strict_compatible_spf_dkim_messages": null,
+      "strict_eligible_messages": 15922,
+      "timestamp_quality_observations": {
+        "AMBIGUOUS": 216,
+        "IMPLAUSIBLE": 56,
+        "MALFORMED": 242,
+        "MISSING": 32700,
+        "PLAUSIBLE": 15922
+      },
+      "unique_recipients": 89058,
+      "unique_senders": 50711,
+      "verified_continuous_recording": false,
+      "verified_post_episode_coverage": null,
+      "verified_pre_episode_coverage": null
+    },
+    {
+      "authentication_observations": {},
+      "canonical_counts": {
+        "annotations": 18650,
+        "artifacts": 18650,
+        "attribute_history": 0,
+        "edges": 12678,
+        "entities": 31342,
+        "observations": 18650,
+        "provenance": 18650
+      },
+      "canonical_messages": 18650,
+      "canonical_payload_bytes": 3986758,
+      "dataset": "major",
+      "event_span": null,
+      "evidence_classes": {
+        "OBSERVED": 18650
+      },
+      "independently_annotated_security_episodes": null,
+      "infrastructure_edges": 0,
+      "longitudinal": {
+        "pair": {
+          "authentication_reports_per_repeated_sequence": null,
+          "candidate_repeated_sequences": 0,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": null,
+          "identities_with_eligible_messages": 0,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": null,
+          "occupied_utc_days_per_repeated_sequence": null,
+          "sequences_with_multiple_occupied_days": 0,
+          "span_seconds_per_repeated_sequence": null,
+          "successive_gap_seconds": null
+        },
+        "recipient": {
+          "authentication_reports_per_repeated_sequence": null,
+          "candidate_repeated_sequences": 0,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": null,
+          "identities_with_eligible_messages": 0,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": null,
+          "occupied_utc_days_per_repeated_sequence": null,
+          "sequences_with_multiple_occupied_days": 0,
+          "span_seconds_per_repeated_sequence": null,
+          "successive_gap_seconds": null
+        },
+        "sender": {
+          "authentication_reports_per_repeated_sequence": null,
+          "candidate_repeated_sequences": 0,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": null,
+          "identities_with_eligible_messages": 0,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": null,
+          "occupied_utc_days_per_repeated_sequence": null,
+          "sequences_with_multiple_occupied_days": 0,
+          "span_seconds_per_repeated_sequence": null,
+          "successive_gap_seconds": null
+        }
+      },
+      "referential_integrity": "PASS",
+      "reply_edges": 0,
+      "source_records": 18650,
+      "strict_authentication_reports": 0,
+      "strict_compatible_spf_dkim_messages": null,
+      "strict_eligible_messages": 0,
+      "timestamp_quality_observations": {
+        "MISSING": 18650
+      },
+      "unique_recipients": 0,
+      "unique_senders": 0,
+      "verified_continuous_recording": false,
+      "verified_post_episode_coverage": null,
+      "verified_pre_episode_coverage": null
+    },
+    {
+      "auth_header_messages": 0,
+      "authentication_observations": {},
+      "batches": 1,
+      "canonical_counts": {
+        "annotations": 0,
+        "artifacts": 2000,
+        "attribute_history": 0,
+        "edges": 21541,
+        "entities": 14782,
+        "observations": 10000,
+        "provenance": 2000
+      },
+      "canonical_messages": 2000,
+      "canonical_payload_bytes": 1003403,
+      "dataset": "enron",
+      "distinct_body_or_message_hashes": 2000,
+      "distinct_model_categories": 0,
+      "distinct_source_categories": 0,
+      "event_span": [
+        "2001-05-29T16:00:00+00:00",
+        "2002-01-02T08:02:10+00:00"
+      ],
+      "evidence_classes": {
+        "OBSERVED": 2000
+      },
+      "independently_annotated_security_episodes": null,
+      "infrastructure_edges": 0,
+      "label_counts": {},
+      "longitudinal": {
+        "pair": {
+          "authentication_reports_per_repeated_sequence": {
+            "max": 0,
+            "median": 0,
+            "min": 0
+          },
+          "candidate_repeated_sequences": 1599,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": {
+            "max": 130,
+            "median": 3,
+            "min": 2
+          },
+          "identities_with_eligible_messages": 3450,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": {
+            "max": 130,
+            "median": 1.0,
+            "min": 1
+          },
+          "occupied_utc_days_per_repeated_sequence": {
+            "max": 67,
+            "median": 3,
+            "min": 1
+          },
+          "sequences_with_multiple_occupied_days": 1540,
+          "span_seconds_per_repeated_sequence": {
+            "max": 18683539.0,
+            "median": 4236160.0,
+            "min": 0.0
+          },
+          "successive_gap_seconds": {
+            "max": 17185302.0,
+            "median": 609453.0,
+            "min": 0.0
+          }
+        },
+        "recipient": {
+          "authentication_reports_per_repeated_sequence": {
+            "max": 0,
+            "median": 0,
+            "min": 0
+          },
+          "candidate_repeated_sequences": 547,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": {
+            "max": 581,
+            "median": 4,
+            "min": 2
+          },
+          "identities_with_eligible_messages": 761,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": {
+            "max": 581,
+            "median": 2,
+            "min": 1
+          },
+          "occupied_utc_days_per_repeated_sequence": {
+            "max": 135,
+            "median": 4,
+            "min": 1
+          },
+          "sequences_with_multiple_occupied_days": 536,
+          "span_seconds_per_repeated_sequence": {
+            "max": 18765582.0,
+            "median": 7838977.0,
+            "min": 179.0
+          },
+          "successive_gap_seconds": {
+            "max": 13162723.0,
+            "median": 94432.0,
+            "min": 0.0
+          }
+        },
+        "sender": {
+          "authentication_reports_per_repeated_sequence": {
+            "max": 0,
+            "median": 0,
+            "min": 0
+          },
+          "candidate_repeated_sequences": 89,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": {
+            "max": 1030,
+            "median": 4,
+            "min": 2
+          },
+          "identities_with_eligible_messages": 132,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": {
+            "max": 1030,
+            "median": 2.0,
+            "min": 1
+          },
+          "occupied_utc_days_per_repeated_sequence": {
+            "max": 116,
+            "median": 3,
+            "min": 1
+          },
+          "sequences_with_multiple_occupied_days": 85,
+          "span_seconds_per_repeated_sequence": {
+            "max": 18683539.0,
+            "median": 5856027.0,
+            "min": 0.0
+          },
+          "successive_gap_seconds": {
+            "max": 11419798.0,
+            "median": 0.0,
+            "min": 0.0
+          }
+        }
+      },
+      "parsed_messages": 2000,
+      "referential_integrity": "PASS",
+      "reply_edges": 0,
+      "reply_to_header_messages": 0,
+      "source_records": 2000,
+      "strict_authentication_reports": 0,
+      "strict_compatible_spf_dkim_messages": null,
+      "strict_eligible_messages": 2000,
+      "thread_header_messages": 0,
+      "timestamp_quality_observations": {
+        "PLAUSIBLE": 2000
+      },
+      "unique_recipients": 761,
+      "unique_senders": 132,
+      "verified_continuous_recording": false,
+      "verified_post_episode_coverage": null,
+      "verified_pre_episode_coverage": null
+    },
+    {
+      "auth_header_messages": 0,
+      "authentication_observations": {},
+      "batches": 107,
+      "canonical_counts": {
+        "annotations": 212417,
+        "artifacts": 213189,
+        "attribute_history": 0,
+        "edges": 273408,
+        "entities": 487023,
+        "observations": 213189,
+        "provenance": 213189
+      },
+      "canonical_messages": 213189,
+      "canonical_payload_bytes": 56825919,
+      "dataset": "phishing_merged_2025",
+      "distinct_body_or_message_hashes": 208292,
+      "event_span": null,
+      "evidence_classes": {
+        "OBSERVED": 213189
+      },
+      "exact_duplicates": 4897,
+      "independently_annotated_security_episodes": null,
+      "infrastructure_edges": 0,
+      "label_counts": {
+        "0.0": 113192,
+        "1.0": 99225
+      },
+      "longitudinal": {
+        "pair": {
+          "authentication_reports_per_repeated_sequence": null,
+          "candidate_repeated_sequences": 0,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": null,
+          "identities_with_eligible_messages": 0,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": null,
+          "occupied_utc_days_per_repeated_sequence": null,
+          "sequences_with_multiple_occupied_days": 0,
+          "span_seconds_per_repeated_sequence": null,
+          "successive_gap_seconds": null
+        },
+        "recipient": {
+          "authentication_reports_per_repeated_sequence": null,
+          "candidate_repeated_sequences": 0,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": null,
+          "identities_with_eligible_messages": 0,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": null,
+          "occupied_utc_days_per_repeated_sequence": null,
+          "sequences_with_multiple_occupied_days": 0,
+          "span_seconds_per_repeated_sequence": null,
+          "successive_gap_seconds": null
+        },
+        "sender": {
+          "authentication_reports_per_repeated_sequence": null,
+          "candidate_repeated_sequences": 0,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": null,
+          "identities_with_eligible_messages": 0,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": null,
+          "occupied_utc_days_per_repeated_sequence": null,
+          "sequences_with_multiple_occupied_days": 0,
+          "span_seconds_per_repeated_sequence": null,
+          "successive_gap_seconds": null
+        }
+      },
+      "parsed_messages": 213189,
+      "referential_integrity": "PASS",
+      "reply_edges": 0,
+      "reply_to_header_messages": 0,
+      "source_records": 213189,
+      "strict_authentication_reports": 0,
+      "strict_compatible_spf_dkim_messages": null,
+      "strict_eligible_messages": 0,
+      "timestamp_quality_observations": {
+        "MISSING": 213189
+      },
+      "unique_recipients": 0,
+      "unique_senders": 0,
+      "verified_continuous_recording": false,
+      "verified_post_episode_coverage": null,
+      "verified_pre_episode_coverage": null
+    },
+    {
+      "auth_header_messages": 0,
+      "authentication_observations": {},
+      "batches": 5,
+      "canonical_counts": {
+        "annotations": 29944,
+        "artifacts": 9986,
+        "attribute_history": 0,
+        "edges": 12269,
+        "entities": 22255,
+        "observations": 9986,
+        "provenance": 9986
+      },
+      "canonical_messages": 9986,
+      "canonical_payload_bytes": 2834887,
+      "dataset": "llm_phishing_2026",
+      "distinct_body_or_message_hashes": 9976,
+      "event_span": null,
+      "evidence_classes": {
+        "OBSERVED": 5000,
+        "SYNTHETIC": 4986
+      },
+      "exact_duplicates": 10,
+      "independently_annotated_security_episodes": null,
+      "infrastructure_edges": 0,
+      "label_counts": {
+        "1": 9986
+      },
+      "longitudinal": {
+        "pair": {
+          "authentication_reports_per_repeated_sequence": null,
+          "candidate_repeated_sequences": 0,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": null,
+          "identities_with_eligible_messages": 0,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": null,
+          "occupied_utc_days_per_repeated_sequence": null,
+          "sequences_with_multiple_occupied_days": 0,
+          "span_seconds_per_repeated_sequence": null,
+          "successive_gap_seconds": null
+        },
+        "recipient": {
+          "authentication_reports_per_repeated_sequence": null,
+          "candidate_repeated_sequences": 0,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": null,
+          "identities_with_eligible_messages": 0,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": null,
+          "occupied_utc_days_per_repeated_sequence": null,
+          "sequences_with_multiple_occupied_days": 0,
+          "span_seconds_per_repeated_sequence": null,
+          "successive_gap_seconds": null
+        },
+        "sender": {
+          "authentication_reports_per_repeated_sequence": null,
+          "candidate_repeated_sequences": 0,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": null,
+          "identities_with_eligible_messages": 0,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": null,
+          "occupied_utc_days_per_repeated_sequence": null,
+          "sequences_with_multiple_occupied_days": 0,
+          "span_seconds_per_repeated_sequence": null,
+          "successive_gap_seconds": null
+        }
+      },
+      "parsed_messages": 9986,
+      "referential_integrity": "PASS",
+      "reply_edges": 0,
+      "reply_to_header_messages": 0,
+      "source_records": 9986,
+      "strict_authentication_reports": 0,
+      "strict_compatible_spf_dkim_messages": null,
+      "strict_eligible_messages": 0,
+      "timestamp_quality_observations": {
+        "MISSING": 9986
+      },
+      "unique_recipients": 0,
+      "unique_senders": 0,
+      "verified_continuous_recording": false,
+      "verified_post_episode_coverage": null,
+      "verified_pre_episode_coverage": null
+    },
+    {
+      "dataset": "phishing_pot"
+    },
+    {
+      "dataset": "sting9"
+    },
+    {
+      "dataset": "cambridge_phishing"
+    },
+    {
+      "dataset": "cambridge_spam"
+    },
+    {
+      "dataset": "cambridge_abusix"
+    }
+  ],
+  "datasets": [
+    "epvme",
+    "major",
+    "enron",
+    "phishing_merged_2025",
+    "llm_phishing_2026",
+    "phishing_pot",
+    "sting9",
+    "cambridge_phishing",
+    "cambridge_spam",
+    "cambridge_abusix"
+  ],
+  "derived_version": "portfolio-v1",
+  "execution": {
+    "archive_utilities": [
+      "Python tarfile",
+      "Python zipfile",
+      "curl"
+    ],
+    "free_disk_bytes": 333062000640,
+    "initial_free_disk_bytes": 338119745536,
+    "initial_free_ram_gib_approximate": 13.2,
+    "input_scope": "publisher releases and verified frozen snapshots",
+    "python": "3.12.10",
+    "ram_gib_approximate": 31.8
+  },
+  "inventory": [
+    {
+      "artifacts": [
+        {
+          "filename": "EPVME_1.zip",
+          "sha256": "3e4e18371f2dc08a9668b1c0309c91e19a612a5068021e245cb6005e92958b97"
+        },
+        {
+          "filename": "EPVME_2.zip",
+          "sha256": "6e47779c7810aa02bac83e064abc6bef1ad5d599b9d32d0744d4595dc19caeac"
+        },
+        {
+          "filename": "EPVME_3.zip",
+          "sha256": "6c3993b1624b42d9832ee4f4119b4dc05702f1d6ece4f644b69abf9b15973e95"
+        },
+        {
+          "filename": "EPVME_4.zip",
+          "sha256": "c58075919e1b2e349515f78529b9099e727ea70aca4790523604e1b3f10e9fcc"
+        },
+        {
+          "filename": "EPVME_5.zip",
+          "sha256": "e3ede08059236238c2c8815ea57c6afab6dd0af05834d93d97949f1dccb9b800"
+        },
+        {
+          "filename": "EPVME_6.zip",
+          "sha256": "4d0bb77d6a21ec80a31f714e704dbfcb2c035bd5318527621409f11ffa0990a2"
+        },
+        {
+          "filename": "EPVME_7.zip",
+          "sha256": "7ce8668590f66a86bcd79301ebaefce7101adfb469b4ad70b7e339b3d01ace8f"
+        },
+        {
+          "filename": "EPVME_8.zip",
+          "sha256": "45204efa6841b43580860ae28c3d002e26fedb38098ff52cc0fa5ffd7afe41ca"
+        },
+        {
+          "filename": "LICENSE",
+          "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+        },
+        {
+          "filename": "README.md",
+          "sha256": "d1868a34e783ca118dd785aabb7155b09f8f4b4c765cc74695aebfcba322f6ea"
+        }
+      ],
+      "canonical_tables_present": true,
+      "dataset": "epvme"
+    },
+    {
+      "artifacts": [
+        {
+          "filename": "Phishing_Email.csv",
+          "sha256": "18ef4fff1acb8986f0ab01e83ede6025420c829656af5a377560fce17e153b97"
+        },
+        {
+          "filename": "README.md",
+          "sha256": "433abee5b8fee6517d324165b4d33d2605496d62d3ac492bcfc5195d2875908c"
+        }
+      ],
+      "canonical_tables_present": true,
+      "dataset": "major"
+    },
+    {
+      "artifacts": [
+        {
+          "filename": "enron_mail_20150507.tar.gz",
+          "sha256": "b3da1b3fe0369ec3140bb4fbce94702c33b7da810ec15d718b3fadf5cd748ca7"
+        }
+      ],
+      "bytes": 443254787,
+      "dataset": "enron",
+      "published_md5_verified": false
+    },
+    {
+      "artifacts": [
+        {
+          "filename": "Merged_Dataset.csv",
+          "sha256": "36ad1e443835f275eab1e7e383114dc6981578506d723eef7d0803b4bb02210f"
+        }
+      ],
+      "bytes": 391009420,
+      "dataset": "phishing_merged_2025",
+      "published_md5_verified": true
+    },
+    {
+      "artifacts": [
+        {
+          "filename": "cross-model-phishing.zip",
+          "sha256": "8366769dd18e8c10a78dc5f30389caa70491116deeda8dd5ec27a361717c2d2d"
+        }
+      ],
+      "bytes": 7283980,
+      "dataset": "llm_phishing_2026",
+      "published_md5_verified": true
+    },
+    {
+      "dataset": "phishing_pot"
+    },
+    {
+      "dataset": "sting9"
+    },
+    {
+      "dataset": "cambridge_phishing"
+    },
+    {
+      "dataset": "cambridge_spam"
+    },
+    {
+      "dataset": "cambridge_abusix"
+    }
+  ],
+  "raw_payloads": "ignored local storage",
+  "reproduce": "python -m experiments.acquire_cdii_email_portfolio --all-public --resume --ingest --profile --snapshot-root <prior-checkout>",
+  "schema_version": 1,
+  "statuses": [
+    {
+      "adjacency": 0,
+      "cached_payload_bytes": null,
+      "campaign_transferred_bytes": 0,
+      "canonical_status": "REUSED_VALIDATED",
+      "continuous_adjacency": 0,
+      "dataset": "epvme",
+      "downloaded_bytes": 0,
+      "multi_observation_traces": 0,
+      "publisher_payload_bytes": null,
+      "release": "git-f559178d-20260903",
+      "seconds": 6.54,
+      "state_objects": 6,
+      "state_smoke_status": "PASS",
+      "status": "ALREADY_ACQUIRED",
+      "traces": 6
+    },
+    {
+      "cached_payload_bytes": null,
+      "campaign_transferred_bytes": 0,
+      "canonical_status": "REUSED_VALIDATED",
+      "dataset": "major",
+      "downloaded_bytes": 0,
+      "publisher_payload_bytes": null,
+      "release": "hf-34085a0-20260903",
+      "seconds": 0.328,
+      "state_smoke_status": "NO_ELIGIBLE_MESSAGE_IN_SAMPLE",
+      "status": "ALREADY_ACQUIRED"
+    },
+    {
+      "adjacency": 2,
+      "archive_message_files": 517401,
+      "cached_payload_bytes": 443254787,
+      "campaign_transferred_bytes": 443254787,
+      "canonical_status": "BOUNDED_VALIDATED",
+      "continuous_adjacency": 0,
+      "dataset": "enron",
+      "derived_snapshot": "cmu-20150507--portfolio-v1-sample-2000",
+      "downloaded_bytes": 0,
+      "full_canonical_status": "IN_PROGRESS_AT_CHECKPOINT",
+      "multi_observation_traces": 1,
+      "publisher_payload_bytes": 443254787,
+      "release": "cmu-20150507",
+      "seconds": 1.402,
+      "state_objects": 9,
+      "state_smoke_status": "PASS",
+      "status": "ALREADY_ACQUIRED",
+      "traces": 7
+    },
+    {
+      "cached_payload_bytes": 391009420,
+      "campaign_transferred_bytes": 391009420,
+      "canonical_status": "FULL_VALIDATED",
+      "dataset": "phishing_merged_2025",
+      "derived_snapshot": "zenodo-17314806-v2--portfolio-v1",
+      "downloaded_bytes": 0,
+      "initial_full_ingestion_seconds": 263.814,
+      "publisher_payload_bytes": 391009420,
+      "release": "zenodo-17314806-v2",
+      "seconds": 5.107,
+      "state_smoke_status": "NO_ELIGIBLE_MESSAGE_IN_SAMPLE",
+      "status": "ALREADY_ACQUIRED"
+    },
+    {
+      "cached_payload_bytes": 7283980,
+      "campaign_transferred_bytes": 7283980,
+      "canonical_status": "FULL_VALIDATED",
+      "dataset": "llm_phishing_2026",
+      "derived_snapshot": "zenodo-20250116-v1--portfolio-v1",
+      "downloaded_bytes": 0,
+      "initial_full_ingestion_seconds": 12.862,
+      "publisher_payload_bytes": 7283980,
+      "release": "zenodo-20250116-v1",
+      "seconds": 0.218,
+      "state_smoke_status": "NO_ELIGIBLE_MESSAGE_IN_SAMPLE",
+      "status": "ALREADY_ACQUIRED"
+    },
+    {
+      "cached_payload_bytes": null,
+      "campaign_transferred_bytes": 0,
+      "dataset": "phishing_pot",
+      "downloaded_bytes": 0,
+      "publisher_payload_bytes": null,
+      "release": "78be141545ed9e56eefb857808ac78e83eb81b81",
+      "seconds": 0.001,
+      "status": "LICENSE_CONFIRMATION_REQUIRED"
+    },
+    {
+      "cached_payload_bytes": null,
+      "campaign_transferred_bytes": 0,
+      "dataset": "sting9",
+      "downloaded_bytes": 0,
+      "publisher_payload_bytes": null,
+      "release": "22f0f0f6d84ceefc2fa6d42510591f0f916d18e8",
+      "seconds": 0.001,
+      "status": "AUTHORIZATION_REQUIRED"
+    },
+    {
+      "cached_payload_bytes": null,
+      "campaign_transferred_bytes": 0,
+      "dataset": "cambridge_phishing",
+      "downloaded_bytes": 0,
+      "publisher_payload_bytes": null,
+      "release": "",
+      "seconds": 0.001,
+      "status": "AUTHORIZATION_REQUIRED"
+    },
+    {
+      "cached_payload_bytes": null,
+      "campaign_transferred_bytes": 0,
+      "dataset": "cambridge_spam",
+      "downloaded_bytes": 0,
+      "publisher_payload_bytes": null,
+      "release": "",
+      "seconds": 0.001,
+      "status": "AUTHORIZATION_REQUIRED"
+    },
+    {
+      "cached_payload_bytes": null,
+      "campaign_transferred_bytes": 0,
+      "dataset": "cambridge_abusix",
+      "downloaded_bytes": 0,
+      "publisher_payload_bytes": null,
+      "release": "",
+      "seconds": 0.001,
+      "status": "AUTHORIZATION_REQUIRED"
+    }
+  ]
+}

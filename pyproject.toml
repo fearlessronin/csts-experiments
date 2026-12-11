@@ -12,6 +12,7 @@ dependencies = ["polars>=0.20", "numpy>=1.26", "scikit-learn>=1.4", "matplotlib>
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+testpaths = ["tests"]
 
 [tool.setuptools]
 include-package-data = false
