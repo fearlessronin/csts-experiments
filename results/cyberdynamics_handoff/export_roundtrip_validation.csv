@@ -1,0 +1,7 @@
+dataset,view,status,records,artifact
+epvme,tabular,PASS,313,epvme/tabular.json
+epvme,sequence,PASS,313,epvme/sequence.json
+epvme,graph,PASS,2,epvme/graph.json
+epvme,trace,PASS,313,epvme/trace.json
+epvme,authentication,PASS,25,epvme/authentication.json
+epvme,motif,PASS,120,epvme/motif.json

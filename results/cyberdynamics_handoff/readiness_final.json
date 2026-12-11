@@ -1,0 +1,94 @@
+{
+  "schema_version": "1",
+  "handoff_version": "cdii-blob7-v1",
+  "validation_base_commit": "645f7bcf28ea74a090bdcc9f9e21c80381ea868e",
+  "commit_reference": "The Blob 7 checkpoint is the commit that introduces this manifest.",
+  "prerequisite_commits": [
+    "15fff2fc3e4622a3b6625f5a3f65cf6a7e9de326",
+    "5ace0d29adc3cd00bbc5e28d2c25ce207e414b62",
+    "e4844b2f92fab341da56c240442c557955b8a44e",
+    "63ba4b569bd700ea06a04f5b168b2bf221c1e748",
+    "c4f60af66b6e5f68a5dce0c49760fba647896960",
+    "d3fe3b0c2f920973d65fa825c566eb2ccbd0b43b",
+    "645f7bcf28ea74a090bdcc9f9e21c80381ea868e"
+  ],
+  "tests": {
+    "command": "python -m pytest -ra",
+    "collected": 73,
+    "passed": 73,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 0,
+    "seconds": 2.46,
+    "baseline_passed": 35,
+    "python": "3.12.10",
+    "polars": "1.44.1",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "pytest": "9.0.2"
+  },
+  "snapshots": {
+    "epvme": "git-f559178d-20260903",
+    "major": "hf-34085a0-20260903"
+  },
+  "canonical_schema": "historical v1 frozen Parquet table contract",
+  "adapter_version": "1",
+  "mapping_profile_version": "1",
+  "construction_version": "1 generic; 2 scoped email builders",
+  "temporal_policy": "strict/1 half-open UTC",
+  "quality_masks": [
+    "timestamp_quality",
+    "observability",
+    "trace_coverage",
+    "continuity",
+    "authentication_receiver_context",
+    "evidence_class"
+  ],
+  "provenance_requirements": "Resolve every provenance reference through the matching snapshot provenance table and retain its raw artifact reference.",
+  "state_and_trace_artifact": "data/staged/cdii-blob7-v1/epvme/states_and_traces.json",
+  "payload_storage": "ignored local staging",
+  "evaluation_annotations": "<snapshot-root>/data/csts/email/<dataset>/<snapshot>/annotations.parquet",
+  "summary_files": [
+    "state_generation_summary.csv",
+    "temporal_trace_summary.csv",
+    "authentication_state_summary.csv",
+    "motif_generation_summary.csv",
+    "learning_object_validation.csv",
+    "export_roundtrip_validation.csv",
+    "regression_comparison.csv",
+    "performance_summary.csv"
+  ],
+  "reproduction": "python -m experiments.validate_cdii_handoff --snapshot-root <root> --summary-dir <reports> --artifact-dir <staging> --limit 24",
+  "epvme": {
+    "sample_messages": 24,
+    "eligible_messages": 15922,
+    "objects": 313,
+    "singleton_traces": 313,
+    "adjacency": 0
+  },
+  "major": {
+    "eligible_messages": 0,
+    "objects": 0,
+    "traces": 0
+  },
+  "acceptance": {
+    "regression": "COMPLETE_AND_VALIDATED",
+    "temporal_correctness": "COMPLETE_AND_VALIDATED",
+    "label_exclusion": "COMPLETE_AND_VALIDATED",
+    "canonical_state_generation": "COMPLETE_AND_VALIDATED",
+    "scope_and_export_roundtrip": "COMPLETE_AND_VALIDATED",
+    "longitudinal_traces": "BLOCKED_BY_DATA",
+    "reported_authentication": "COMPLETE_AND_VALIDATED",
+    "receiver_compatible_joint_outcomes": "BLOCKED_BY_DATA",
+    "structural_motifs": "COMPLETE_AND_VALIDATED",
+    "longitudinal_motifs": "BLOCKED_BY_DATA",
+    "url_domain_recurrence": "BLOCKED_BY_DATA",
+    "organization_scope": "BLOCKED_BY_DATA",
+    "cambridge": "BLOCKED_BY_ACCESS",
+    "snapshot_acquisition_portfolio": "PARTIALLY_COMPLETE",
+    "peak_memory": "NOT_APPLICABLE",
+    "stochastic_models": "NOT_APPLICABLE"
+  }
+}

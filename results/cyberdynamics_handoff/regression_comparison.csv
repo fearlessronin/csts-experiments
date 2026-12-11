@@ -1,0 +1,11 @@
+check,status,baseline,current,notes
+pytest,PASS,35 passed,73 passed,No failures skips or reported warnings
+synthetic generation and EnvA EnvB builds,PASS,completed,completed,Seed 42 in isolated checkout
+lateral movement transfer,PASS,table_transfer.csv,identical rows,Seed 42
+zero-day telemetry transfer,PASS,table_zdt_transfer.csv,identical rows,Seed 42
+synthetic schema robustness,DRIFT,0.6431043663471778,0.6430663319640956,Only P3 CSTS AUROC differed; cause unconfirmed; expected source parser failures retained
+MeAJOR static classification,PASS_WITH_ROUNDING,0.36446278966131906,0.364462789661319,Only source random forest best-F1 threshold changed at floating-point precision; all metric values matched
+EPVME schema robustness,PASS,P1 source 0.667 and CSTS 1.0,P1 source 0.667 and CSTS 1.0,Same four coverage levels
+EPVME historical authentication,PASS,46/18/16/4,46/18/16/4,Frozen observations reused
+EPVME strict authentication,COMPLETE_AND_VALIDATED,46/18/16/4,32/9/9/0,Reduction reflects eligible event times on frozen materialization; no new parser extraction
+conditional email benchmark,PASS,completed,completed,Legacy label detector misses Email Type; separate classification runner succeeded

@@ -8,6 +8,18 @@ CSTS Experiments is a reproducible research harness for evaluating a Canonical S
 
 ## At a glance
 
+The Cyber Dynamics II readiness branch validates half-open UTC windows, explicit timestamp
+quality, bounded history, and causal as-of joins. Canonical email states use message-centered
+relationships. Protocol-specific authentication summaries preserve reported results, missingness,
+and receiver context. Distinct email motifs and scoped traces preserve provenance and
+observation coverage through lossless exports.
+
+The final validation ran 73 tests. Verified local snapshots are EPVME and MeAJOR. EPVME
+supports a controlled evidence study and singleton trace exports. MeAJOR supports static
+classification. Neither verifies longitudinal recording continuity. See the
+[Cyber Dynamics II handoff](results/cyberdynamics_handoff/email_csts_handoff.md) for measured
+coverage, reproducible validation, and remaining acquisition needs.
+
 | Area | Current status |
 |---|---|
 | Core CSTS substrate | Implemented and regression-tested |
@@ -17,7 +29,7 @@ CSTS Experiments is a reproducible research harness for evaluating a Canonical S
 | Real two-class baseline | Complete on 18,650 MeAJOR messages |
 | Learning objects | Entity, interaction, subgraph, and motif states validated |
 | Paper package | Tables, SVG figures, manifest, refresh notes, and handoff generated |
-| Test status | 35 tests passing |
+| Test status | 73 tests passing on the readiness branch |
 
 ## Navigation
 
