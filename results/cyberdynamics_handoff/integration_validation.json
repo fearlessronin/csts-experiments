@@ -1,0 +1,68 @@
+{
+  "repository": "fearlessronin/csts-experiments",
+  "base_main": "99f9d5b6250de1e9880bbc37e441bdd249956186",
+  "readiness_tip": "bfbe0dd8d682aa4c8359268cd4c0a0266f22bdf1",
+  "checkpoint_commits": [
+    "15fff2fc3e4622a3b6625f5a3f65cf6a7e9de326",
+    "5ace0d29adc3cd00bbc5e28d2c25ce207e414b62",
+    "e4844b2f92fab341da56c240442c557955b8a44e",
+    "63ba4b569bd700ea06a04f5b168b2bf221c1e748",
+    "c4f60af66b6e5f68a5dce0c49760fba647896960",
+    "d3fe3b0c2f920973d65fa825c566eb2ccbd0b43b",
+    "645f7bcf28ea74a090bdcc9f9e21c80381ea868e",
+    "bfbe0dd8d682aa4c8359268cd4c0a0266f22bdf1"
+  ],
+  "integration_commit": "Commit introducing this file",
+  "documentation": [
+    "README.md",
+    "dataset_readiness.md",
+    "repository_inventory.md",
+    "final_integration.md"
+  ],
+  "source_changes": [],
+  "premerge": {
+    "python": "3.12.10",
+    "collected": 73,
+    "passed": 73,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 0,
+    "seconds": 3.85,
+    "baseline_passed": 35,
+    "dependencies": {
+      "pytest": "9.0.2",
+      "pluggy": "1.6.0",
+      "anyio": "4.13.0",
+      "polars": "1.44.1",
+      "numpy": "2.4.3",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "matplotlib": "3.10.8"
+    }
+  },
+  "snapshots": [
+    "epvme/git-f559178d-20260903",
+    "major/hf-34085a0-20260903"
+  ],
+  "committed_evidence": [
+    "readiness_final.json",
+    "email_dataset_capability_audit.json",
+    "state_generation_summary.csv",
+    "temporal_trace_summary.csv",
+    "email_authentication_coverage.csv",
+    "export_roundtrip_validation.csv",
+    "regression_comparison.csv"
+  ],
+  "drift": {
+    "metric": "synthetic P3 CSTS AUROC",
+    "baseline": 0.6431043663471778,
+    "rerun": 0.6430663319640956,
+    "cause": "unconfirmed"
+  },
+  "limitations": [
+    "No verified longitudinal or recovery trajectories",
+    "Legacy receiver context insufficient for compatible authentication tuples",
+    "Restricted or pending source acquisitions"
+  ],
+  "merge_readiness": "Pre-merge suite passed; subject to normal GitHub checks and reviews"
+}

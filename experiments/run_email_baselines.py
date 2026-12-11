@@ -6,7 +6,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 import polars as pl
 from csts.learning.builders import build_entity_state,build_subgraph_state
-from csts.learning.views import to_graph,to_sequence,to_tabular,to_temporal_trace
+from csts.learning.views import to_graph,to_sequence,to_tabular,to_temporal_traces
 from csts.domains.email.parser import parse_eml
 
 ROOT=Path(__file__).resolve().parents[1]; TABLES=ROOT/"results/tables"; METRICS=ROOT/"results/metrics/email"
@@ -52,7 +52,7 @@ def main() -> int:
             entities=pl.scan_parquet(path/"entities.parquet").filter(pl.col("entity_id").is_in(endpoint_ids)).collect().to_dicts()
         else: entities=[]; relations=[]
         if focal:
-            start=datetime(1970,1,1,tzinfo=timezone.utc); end=datetime(2100,1,1,tzinfo=timezone.utc); state=build_entity_state(focal,start,end,relations,observations.head(1000).to_dicts(),policy="substrate_reuse_v1"); subgraph=build_subgraph_state(focal,start,end,entities,relations,hop_depth=2); objects=[state,subgraph]; reuse.append({"dataset":dataset,"snapshot":snapshot_id,"status":"success","canonical_objects":messages.height+pl.read_parquet(path/"edges.parquet").height+observations.height,"tabular_rows":len(to_tabular(objects)),"graph_nodes":len(to_graph(objects)["nodes"]),"sequence_states":len(to_sequence(objects)),"trace_states":to_temporal_trace(objects)["length"],"raw_reads_after_canonicalization":0,"source_mappings":1,"repeated_identity_resolution":0,"source_specific_transforms":0})
+            start=datetime(1970,1,1,tzinfo=timezone.utc); end=datetime(2100,1,1,tzinfo=timezone.utc); state=build_entity_state(focal,start,end,relations,observations.head(1000).to_dicts(),policy="substrate_reuse_v1"); subgraph=build_subgraph_state(focal,start,end,entities,relations,hop_depth=2); objects=[state,subgraph]; reuse.append({"dataset":dataset,"snapshot":snapshot_id,"status":"success","canonical_objects":messages.height+pl.read_parquet(path/"edges.parquet").height+observations.height,"tabular_rows":len(to_tabular(objects)),"graph_nodes":len(to_graph(objects)["nodes"]),"sequence_states":len(to_sequence(objects)),"trace_states":sum(trace["length"] for trace in to_temporal_traces(objects)),"raw_reads_after_canonicalization":0,"source_mappings":1,"repeated_identity_resolution":0,"source_specific_transforms":0})
         schema.extend(_schema_experiment(dataset,snapshot_id))
         if dataset=="enron": enron.append({"dataset":dataset,"snapshot":snapshot_id,"status":"success","reason":"descriptive label-free analysis","entity_states":1,"interaction_states":0,"subgraph_states":1})
         if dataset=="llm_phishing_2026": llm.append({"dataset":dataset,"snapshot":snapshot_id,"status":"unsupported","reason":"classification implementation requires two labels and origin strata","origin_used_as_feature":False})

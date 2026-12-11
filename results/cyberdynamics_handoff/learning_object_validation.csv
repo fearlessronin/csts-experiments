@@ -1,0 +1,31 @@
+dataset,snapshot,scope,generated,validated,provenance_objects,temporal_objects,observability_objects,excluded_candidate_messages,sample_messages,status,reason
+epvme,git-f559178d-20260903,message,24,24,24,24,24,33214,24,PASS,
+epvme,git-f559178d-20260903,sender,24,24,24,24,24,33214,24,PASS,
+epvme,git-f559178d-20260903,recipient,24,24,24,24,24,33214,24,PASS,
+epvme,git-f559178d-20260903,mailbox,24,24,24,24,24,33214,24,PASS,
+epvme,git-f559178d-20260903,sender_recipient,24,24,24,24,24,33214,24,PASS,
+epvme,git-f559178d-20260903,domain,24,24,24,24,24,33214,24,PASS,
+epvme,git-f559178d-20260903,subgraph,24,24,24,24,24,33214,24,PASS,
+epvme,git-f559178d-20260903,authentication,24,24,24,24,24,33214,24,PASS,
+epvme,git-f559178d-20260903,sender_fan_out,24,24,24,24,24,33214,24,PASS,
+epvme,git-f559178d-20260903,repeated_sender_recipient,24,24,24,24,24,33214,24,PASS,
+epvme,git-f559178d-20260903,domain_many_mailboxes,24,24,24,24,24,33214,24,PASS,
+epvme,git-f559178d-20260903,repeated_url_domain,0,0,0,0,0,33214,24,BLOCKED_BY_DATA,No supporting canonical links in selected sample
+epvme,git-f559178d-20260903,authentication_instability,24,24,24,24,24,33214,24,PASS,
+epvme,git-f559178d-20260903,repeated_message_domain,24,24,24,24,24,33214,24,PASS,
+epvme,git-f559178d-20260903,authentication_cohort,1,1,1,1,1,33214,24,PASS,
+major,hf-34085a0-20260903,message,0,0,,,,18650,,BLOCKED_BY_DATA,No strict eligible event time
+major,hf-34085a0-20260903,sender,0,0,,,,18650,,BLOCKED_BY_DATA,No strict eligible event time
+major,hf-34085a0-20260903,recipient,0,0,,,,18650,,BLOCKED_BY_DATA,No strict eligible event time
+major,hf-34085a0-20260903,mailbox,0,0,,,,18650,,BLOCKED_BY_DATA,No strict eligible event time
+major,hf-34085a0-20260903,sender_recipient,0,0,,,,18650,,BLOCKED_BY_DATA,No strict eligible event time
+major,hf-34085a0-20260903,domain,0,0,,,,18650,,BLOCKED_BY_DATA,No strict eligible event time
+major,hf-34085a0-20260903,subgraph,0,0,,,,18650,,BLOCKED_BY_DATA,No strict eligible event time
+major,hf-34085a0-20260903,authentication,0,0,,,,18650,,BLOCKED_BY_DATA,No strict eligible event time
+major,hf-34085a0-20260903,sender_fan_out,0,0,,,,18650,,BLOCKED_BY_DATA,No strict eligible event time
+major,hf-34085a0-20260903,repeated_sender_recipient,0,0,,,,18650,,BLOCKED_BY_DATA,No strict eligible event time
+major,hf-34085a0-20260903,domain_many_mailboxes,0,0,,,,18650,,BLOCKED_BY_DATA,No strict eligible event time
+major,hf-34085a0-20260903,repeated_url_domain,0,0,,,,18650,,BLOCKED_BY_DATA,No strict eligible event time
+major,hf-34085a0-20260903,authentication_instability,0,0,,,,18650,,BLOCKED_BY_DATA,No strict eligible event time
+major,hf-34085a0-20260903,repeated_message_domain,0,0,,,,18650,,BLOCKED_BY_DATA,No strict eligible event time
+major,hf-34085a0-20260903,authentication_cohort,0,0,,,,18650,,BLOCKED_BY_DATA,No strict eligible event time

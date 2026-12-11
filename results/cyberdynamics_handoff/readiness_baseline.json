@@ -1,0 +1,70 @@
+{
+  "audit_date": "2026-12-11",
+  "baseline_sha": "99f9d5b6250de1e9880bbc37e441bdd249956186",
+  "initial_branch": "main",
+  "development_branch": "feat/csts-cyberdynamics-ii-readiness",
+  "origin": {
+    "fetch": "https://github.com/fearlessronin/csts-experiments.git",
+    "push": "https://github.com/fearlessronin/csts-experiments.git",
+    "main_ahead": 0,
+    "main_behind": 0,
+    "branches": [
+      "main",
+      "feat/paper-figure-redesign"
+    ]
+  },
+  "working_tree": {
+    "initial_status": "clean",
+    "untracked": [],
+    "other_checkout_changes": 30
+  },
+  "tests": {
+    "command": "python -m pytest -ra",
+    "platform": "win32",
+    "python": "3.12.10",
+    "passed": 35,
+    "failed": 0,
+    "skipped": 0,
+    "warnings_reported": 0,
+    "seconds": 3.15,
+    "environment_dependent_failures": [],
+    "dependencies": {
+      "polars": "1.44.1",
+      "numpy": "2.4.3",
+      "matplotlib": "3.10.8",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.17.1",
+      "pytest": "9.0.2",
+      "anyio": "4.13.0",
+      "pluggy": "1.6.0",
+      "joblib": "1.5.3",
+      "pillow": "12.2.0",
+      "threadpoolctl": "3.6.0"
+    }
+  },
+  "datasets": {
+    "pinned_local": [
+      "epvme/git-f559178d-20260903",
+      "major/hf-34085a0-20260903"
+    ],
+    "raw_only": [
+      "major/hf-main-20260903"
+    ],
+    "unavailable": [
+      "enron",
+      "sting9",
+      "phishing_pot",
+      "phishing_merged_2025",
+      "llm_phishing_2026",
+      "cambridge_phishing",
+      "cambridge_spam",
+      "cambridge_abusix",
+      "CIC-IDS2017"
+    ],
+    "candidate_unverified": [
+      "UNSW-NB15"
+    ],
+    "inventory": "docs/cyberdynamics_ii_readiness/dataset_inventory.md"
+  },
+  "blob_1_ready": true
+}

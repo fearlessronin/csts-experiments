@@ -7,7 +7,8 @@ from csts.core.observability import Observability
 from csts.core.provenance import EvidenceClass, Provenance
 from csts.core.observations import Observation
 from csts.core.timestamp_quality import assess_timestamp
-from csts.domains.email.authentication import AuthenticationObservation, AuthenticationResult, AuthenticationType
+from csts.domains.email.authentication import AuthenticationObservation, AuthenticationType, VerificationBasis
+from csts.domains.email.auth_headers import reported_results
 from csts.domains.email.bundle import EmailCSTSBundle
 from csts.domains.email.identity import MailboxPrivacyPolicy, mailbox_identity, message_identity, normalize_message_id
 from csts.domains.email.parser import ParsedEmail, parse_eml
@@ -23,8 +24,6 @@ DATASET_POLICIES={
  "llm_phishing_2026": (MailboxPrivacyPolicy.SOURCE_SCOPED, EvidenceClass.SYNTHETIC),
 }
 csv.field_size_limit(min(sys.maxsize,2_147_483_647))
-AUTH_RESULT_RE=re.compile(r"\b(spf|dkim|dmarc|arc)\s*(?:=|:)\s*(pass|fail|neutral|softfail|none|temperror|permerror)\b",re.I)
-RECEIVED_SPF_RE=re.compile(r"received-spf\s*:\s*(pass|fail|neutral|softfail|none|temperror|permerror)\b",re.I)
 DKIM_SELECTOR_RE=re.compile(r"\bs=([^;\s]+)",re.I); DKIM_DOMAIN_RE=re.compile(r"\bd=([^;\s]+)",re.I)
 
 def _entity(entity_id: str, entity_type: str, attrs: dict[str,Any], provenance_id: str, event_time: str|None=None, observability: str="OBSERVED") -> dict[str,Any]:
@@ -33,6 +32,7 @@ def _edge(src: str,dst: str,rel: str,prov: str,event_time: str|None=None) -> dic
     return {"relation_id":canonical_id("relation",src=src,dst=dst,rel=rel,event_time=event_time),"src_id":src,"dst_id":dst,"rel_type":rel,"attrs_json":"{}","event_time":event_time,"ingestion_time":None,"valid_from":None,"valid_to":None,"provenance_id":prov,"observability":"OBSERVED","confidence":1.0}
 
 def _map_parsed(bundle: EmailCSTSBundle, parsed: ParsedEmail, raw: bytes, *, dataset: str, snapshot: str, source_record_id: str, privacy: MailboxPrivacyPolicy, evidence_class: EvidenceClass, labels: dict[str,Any]|None=None) -> None:
+    edge_start, observation_start = len(bundle.edges), len(bundle.observations)
     raw_hash=hashlib.sha256(raw).hexdigest(); artifact_id=canonical_id("artifact",dataset=dataset,snapshot=snapshot,record=source_record_id,sha256=raw_hash); prov_id=canonical_id("provenance",artifact=artifact_id,adapter=f"{dataset}_adapter",version="1")
     msg_id,id_method=message_identity(dataset=dataset,snapshot=snapshot,message_id=parsed.message_id,source_record_id=source_record_id,raw_sha256=raw_hash,key_headers=parsed.raw_headers)
     bundle.artifacts.append({"artifact_id":artifact_id,"dataset_id":dataset,"dataset_version":snapshot,"location":source_record_id,"checksum":raw_hash,"media_type":"message/rfc822","record_type":"email","ingestion_time":None})
@@ -63,22 +63,35 @@ def _map_parsed(bundle: EmailCSTSBundle, parsed: ParsedEmail, raw: bytes, *, dat
         sm,dm=DKIM_SELECTOR_RE.search(sig),DKIM_DOMAIN_RE.search(sig)
         if sm and dm:
             sid=dkim_selector_id(sm.group(1),dm.group(1)); bundle.entities.append(_entity(sid,"DKIMSelector",{"selector":sm.group(1),"domain":normalize_domain(dm.group(1))},prov_id)); bundle.edges.append(_edge(msg_id,sid,"SIGNED_BY",prov_id,parsed.date))
-    observed=set()
-    for header in (() if dataset=="enron" else parsed.authentication_results):
-        matches=AUTH_RESULT_RE.findall(header)
-        received=RECEIVED_SPF_RE.search(header)
-        if received and not any(mechanism.lower()=="spf" for mechanism,_ in matches): matches.append(("spf",received.group(1)))
-        for mechanism,result in matches:
-            atype=AuthenticationType[f"{mechanism.upper()}_RESULT"]; observed.add(atype)
-            obs=AuthenticationObservation(canonical_id("observation",message=msg_id,type=atype.value,result=result),atype,msg_id,AuthenticationResult(result.lower()),parsed.date,provenance_id=prov_id,raw_evidence=header).to_observation(); bundle.observations.append(obs.to_record())
+    headers = parsed.authentication_results if dataset != "enron" else ()
+    for header_index, clause_index, mechanism, result, context in reported_results(headers):
+        observation_id = canonical_id("observation", message=msg_id, provenance=prov_id,
+                                      header=header_index, clause=clause_index, type=mechanism.value)
+        observation = AuthenticationObservation(
+            observation_id, mechanism, msg_id, result, parsed.date, provenance_id=prov_id,
+            raw_evidence=headers[header_index], raw_evidence_ref=artifact_id, source_dataset=dataset,
+            evidence_class=evidence_class.value, **context,
+        )
+        bundle.observations.append(observation.to_observation().to_record())
     if dataset=="enron":
         for atype in AuthenticationType:
-            obs=AuthenticationObservation(canonical_id("observation",message=msg_id,type=atype.value),atype,msg_id,observability=Observability.UNAVAILABLE,provenance_id=prov_id).to_observation(); bundle.observations.append(obs.to_record())
+            obs=AuthenticationObservation(canonical_id("observation",message=msg_id,type=atype.value),atype,msg_id,observability=Observability.UNAVAILABLE,provenance_id=prov_id,verification_basis=VerificationBasis.UNAVAILABLE,source_dataset=dataset,raw_evidence_ref=artifact_id,evidence_class=evidence_class.value).to_observation(); bundle.observations.append(obs.to_record())
     for key,value in (labels or {}).items():
         if value not in (None,""):
             bundle.annotations.append({"annotation_id":canonical_id("annotation",message=msg_id,type=key,value=value,source=dataset),"subject_id":msg_id,"annotation_type":key,"value_json":json.dumps(value),"source":dataset,"confidence":1.0,"event_time":parsed.date,"valid_from":None,"valid_to":None,"provenance_id":prov_id})
     # Mapping may discover additional recoverable defects after initial parsing.
-    message_attrs=json.loads(message_row["attrs_json"]); message_attrs["parse_warnings"]=parsed.warnings; message_row["attrs_json"]=json.dumps(message_attrs,sort_keys=True)
+    time_context = {"timestamp_quality": timestamp.quality.value,
+                    "timestamp_basis": "message_date_header"}
+    message_attrs = json.loads(message_row["attrs_json"])
+    message_attrs.update(time_context, parse_warnings=parsed.warnings)
+    message_row["attrs_json"] = json.dumps(message_attrs, sort_keys=True)
+    for edge in bundle.edges[edge_start:]:
+        edge["attrs_json"] = json.dumps(time_context, sort_keys=True)
+    for observation in bundle.observations[observation_start:]:
+        if observation["event_time"] is not None or observation["observation_type"] == "TIMESTAMP_QUALITY":
+            value = json.loads(observation["value_json"])
+            value.update(time_context)
+            observation["value_json"] = json.dumps(value, sort_keys=True)
     bundle.parse_warnings.extend(f"{source_record_id}:{w}" for w in parsed.warnings)
 
 def ingest_dataset(raw_path: Path, *, dataset: str, snapshot: str) -> EmailCSTSBundle:

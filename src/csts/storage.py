@@ -2,6 +2,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Iterable, Mapping, Any
 import polars as pl
+from csts.learning.persistence import read_learning_objects, write_learning_objects
 
 TABLE_COLUMNS={
  "entities":["entity_id","entity_type","attrs_json","event_time","ingestion_time","valid_from","valid_to","provenance_id","observability"],
