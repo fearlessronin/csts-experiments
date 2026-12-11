@@ -1,11 +1,33 @@
 from __future__ import annotations
-from datetime import datetime
-from typing import Any,Iterable,Mapping
-from csts.core.time import parse_time
+from .policy import STRICT, assess_record, bounds
+from .windows import _ordered
 
-def _inside(record: Mapping[str,Any],start: datetime,end: datetime,time_field: str) -> bool:
-    stamp=parse_time(record.get(time_field)); return stamp is not None and start<=stamp<end
-def entity_history(entity_id: str, records: Iterable[Mapping[str,Any]], *, start: datetime,end: datetime,time_field: str="event_time") -> list[Mapping[str,Any]]:
-    return sorted((r for r in records if _inside(r,start,end,time_field) and entity_id in {r.get("subject_id"),r.get("src_id"),r.get("dst_id")}),key=lambda r:(str(r.get(time_field)),str(r.get("relation_id") or r.get("observation_id") or "")))
-def interaction_history(src_id: str,dst_id: str,relation_type: str,relations: Iterable[Mapping[str,Any]], *, start: datetime,end: datetime) -> list[Mapping[str,Any]]:
-    return [r for r in entity_history(src_id,relations,start=start,end=end) if r.get("src_id")==src_id and r.get("dst_id")==dst_id and r.get("rel_type")==relation_type]
+def select_records(records, *, start, end, time_field="event_time", policy=STRICT):
+    """Select points, or overlaps of explicit half-open validity intervals."""
+    left, right = bounds(start, end)
+    interval_fields = {"validity": ("valid_from", "valid_to"),
+                       "observation_interval": ("observation_start", "observation_end")}
+    if time_field in interval_fields:
+        start_field, end_field = interval_fields[time_field]
+        selected = []
+        for stamp, row in _ordered(records, start_field, policy):
+            end_decision = assess_record(row, end_field, policy)
+            open_end = time_field == "validity" and end_decision.quality == "MISSING"
+            if stamp < right and (open_end or
+                                  (end_decision.eligible and end_decision.timestamp > max(stamp, left))):
+                selected.append(row)
+        return selected
+    return [row for stamp, row in _ordered(records, time_field, policy) if left <= stamp < right]
+
+
+def entity_history(entity_id, records, *, start, end, time_field="event_time", policy=STRICT):
+    relevant = (r for r in records if entity_id in
+                {r.get("entity_id"), r.get("subject_id"), r.get("src_id"), r.get("dst_id")})
+    return select_records(relevant, start=start, end=end, time_field=time_field, policy=policy)
+
+
+def interaction_history(src_id, dst_id, relation_type, relations, *, start, end,
+                        time_field="event_time", policy=STRICT):
+    relevant = (r for r in relations if r.get("src_id") == src_id
+                and r.get("dst_id") == dst_id and r.get("rel_type") == relation_type)
+    return select_records(relevant, start=start, end=end, time_field=time_field, policy=policy)

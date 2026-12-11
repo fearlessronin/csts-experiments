@@ -1,0 +1,20 @@
+{
+  "source": "data/fixtures/email",
+  "input_record_count": 3,
+  "temporally_eligible_count": 2,
+  "excluded_by_reason": {
+    "MALFORMED": 1
+  },
+  "timestamp_quality_distribution": {
+    "PLAUSIBLE": 2,
+    "MALFORMED": 1
+  },
+  "number_of_windows": 3,
+  "number_of_empty_windows": 1,
+  "recording_interval": [
+    "2024-01-02T10:00:00+00:00",
+    "2024-01-02T13:00:00+00:00"
+  ],
+  "temporal_policy_identifier": "strict",
+  "temporal_policy_version": "1"
+}

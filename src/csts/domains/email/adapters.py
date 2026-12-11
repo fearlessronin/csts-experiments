@@ -33,6 +33,7 @@ def _edge(src: str,dst: str,rel: str,prov: str,event_time: str|None=None) -> dic
     return {"relation_id":canonical_id("relation",src=src,dst=dst,rel=rel,event_time=event_time),"src_id":src,"dst_id":dst,"rel_type":rel,"attrs_json":"{}","event_time":event_time,"ingestion_time":None,"valid_from":None,"valid_to":None,"provenance_id":prov,"observability":"OBSERVED","confidence":1.0}
 
 def _map_parsed(bundle: EmailCSTSBundle, parsed: ParsedEmail, raw: bytes, *, dataset: str, snapshot: str, source_record_id: str, privacy: MailboxPrivacyPolicy, evidence_class: EvidenceClass, labels: dict[str,Any]|None=None) -> None:
+    edge_start, observation_start = len(bundle.edges), len(bundle.observations)
     raw_hash=hashlib.sha256(raw).hexdigest(); artifact_id=canonical_id("artifact",dataset=dataset,snapshot=snapshot,record=source_record_id,sha256=raw_hash); prov_id=canonical_id("provenance",artifact=artifact_id,adapter=f"{dataset}_adapter",version="1")
     msg_id,id_method=message_identity(dataset=dataset,snapshot=snapshot,message_id=parsed.message_id,source_record_id=source_record_id,raw_sha256=raw_hash,key_headers=parsed.raw_headers)
     bundle.artifacts.append({"artifact_id":artifact_id,"dataset_id":dataset,"dataset_version":snapshot,"location":source_record_id,"checksum":raw_hash,"media_type":"message/rfc822","record_type":"email","ingestion_time":None})
@@ -78,7 +79,18 @@ def _map_parsed(bundle: EmailCSTSBundle, parsed: ParsedEmail, raw: bytes, *, dat
         if value not in (None,""):
             bundle.annotations.append({"annotation_id":canonical_id("annotation",message=msg_id,type=key,value=value,source=dataset),"subject_id":msg_id,"annotation_type":key,"value_json":json.dumps(value),"source":dataset,"confidence":1.0,"event_time":parsed.date,"valid_from":None,"valid_to":None,"provenance_id":prov_id})
     # Mapping may discover additional recoverable defects after initial parsing.
-    message_attrs=json.loads(message_row["attrs_json"]); message_attrs["parse_warnings"]=parsed.warnings; message_row["attrs_json"]=json.dumps(message_attrs,sort_keys=True)
+    time_context = {"timestamp_quality": timestamp.quality.value,
+                    "timestamp_basis": "message_date_header"}
+    message_attrs = json.loads(message_row["attrs_json"])
+    message_attrs.update(time_context, parse_warnings=parsed.warnings)
+    message_row["attrs_json"] = json.dumps(message_attrs, sort_keys=True)
+    for edge in bundle.edges[edge_start:]:
+        edge["attrs_json"] = json.dumps(time_context, sort_keys=True)
+    for observation in bundle.observations[observation_start:]:
+        if observation["event_time"] is not None or observation["observation_type"] == "TIMESTAMP_QUALITY":
+            value = json.loads(observation["value_json"])
+            value.update(time_context)
+            observation["value_json"] = json.dumps(value, sort_keys=True)
     bundle.parse_warnings.extend(f"{source_record_id}:{w}" for w in parsed.warnings)
 
 def ingest_dataset(raw_path: Path, *, dataset: str, snapshot: str) -> EmailCSTSBundle:
