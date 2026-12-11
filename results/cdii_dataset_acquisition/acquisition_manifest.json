@@ -101,8 +101,59 @@
       "strict_reported_observations": 0
     },
     {
+      "compatible_tuple_contexts": {
+        "DKIM_RESULT+DMARC_RESULT": 6678,
+        "SPF_RESULT+DKIM_RESULT": 7311,
+        "SPF_RESULT+DKIM_RESULT+DMARC_RESULT": 6675,
+        "SPF_RESULT+DMARC_RESULT": 6697
+      },
+      "complete_spf_dkim_dmarc_contexts": 6675,
+      "conflicting_contexts": 20,
+      "context_field_message_counts": {
+        "alignment_state": 0,
+        "evaluated_domain": 12839,
+        "evaluated_identity": 12839,
+        "receiver": 5202,
+        "selector_id": 263,
+        "source_ip_id": 8523
+      },
+      "contexts_with_receiver_and_header": 10416,
       "dataset": "phishing_pot",
-      "evidence_scope": "UNAVAILABLE"
+      "evidence_scope": "FULL",
+      "independently_validated_messages": 0,
+      "legacy_observed_results_unclassified": {},
+      "messages_with_alignment": 0,
+      "messages_with_evidence": 12841,
+      "messages_with_multiple_reports": 12823,
+      "messages_with_receiver": 5202,
+      "messages_without_report": 16,
+      "observation_masks": {
+        "ARC_RESULT+DKIM_RESULT+DMARC_RESULT": 1,
+        "ARC_RESULT+DKIM_RESULT+DMARC_RESULT+SPF_RESULT": 4374,
+        "ARC_RESULT+DKIM_RESULT+SPF_RESULT": 23,
+        "ARC_RESULT+DMARC_RESULT+SPF_RESULT": 7,
+        "DKIM_RESULT": 3,
+        "DKIM_RESULT+DMARC_RESULT+SPF_RESULT": 7894,
+        "DKIM_RESULT+SPF_RESULT": 494,
+        "DMARC_RESULT+SPF_RESULT": 21,
+        "SPF_RESULT": 24
+      },
+      "repeated_strict_reported_histories": {
+        "pair": 0,
+        "recipient": 0,
+        "sender": 952
+      },
+      "reported_observations": {
+        "ARC_RESULT": 8931,
+        "DKIM_RESULT": 20330,
+        "DMARC_RESULT": 18249,
+        "SPF_RESULT": 32783
+      },
+      "strict_legacy_results_unclassified": 0,
+      "strict_messages_with_compatible_pair": 5071,
+      "strict_messages_with_report": 12700,
+      "strict_reported_observations": 79658,
+      "trusted_receiver_status": "NO_TRUST_POLICY_APPLIED"
     },
     {
       "dataset": "sting9",
@@ -121,7 +172,7 @@
       "evidence_scope": "UNAVAILABLE"
     }
   ],
-  "campaign_transferred_bytes": 841548187,
+  "campaign_transferred_bytes": 1901110721,
   "canonical": [
     {
       "authentication_observations": {
@@ -812,7 +863,379 @@
       "verified_pre_episode_coverage": null
     },
     {
-      "dataset": "phishing_pot"
+      "acquisition_seconds": 256.54,
+      "adapter_version": "1",
+      "archive_bytes": 1059562534,
+      "archive_sha256": "265099f4af7315b66d72230e9eba3e8db6f065ba3a955a9751d6e57efea88280",
+      "auth_header_messages": 12848,
+      "authentication": {
+        "compatible_tuple_contexts": {
+          "DKIM_RESULT+DMARC_RESULT": 6678,
+          "SPF_RESULT+DKIM_RESULT": 7311,
+          "SPF_RESULT+DKIM_RESULT+DMARC_RESULT": 6675,
+          "SPF_RESULT+DMARC_RESULT": 6697
+        },
+        "complete_spf_dkim_dmarc_contexts": 6675,
+        "conflicting_contexts": 20,
+        "context_field_message_counts": {
+          "alignment_state": 0,
+          "evaluated_domain": 12839,
+          "evaluated_identity": 12839,
+          "receiver": 5202,
+          "selector_id": 263,
+          "source_ip_id": 8523
+        },
+        "contexts_with_receiver_and_header": 10416,
+        "independently_validated_messages": 0,
+        "legacy_observed_results_unclassified": {},
+        "messages_with_alignment": 0,
+        "messages_with_evidence": 12841,
+        "messages_with_multiple_reports": 12823,
+        "messages_with_receiver": 5202,
+        "messages_without_report": 16,
+        "observation_masks": {
+          "ARC_RESULT+DKIM_RESULT+DMARC_RESULT": 1,
+          "ARC_RESULT+DKIM_RESULT+DMARC_RESULT+SPF_RESULT": 4374,
+          "ARC_RESULT+DKIM_RESULT+SPF_RESULT": 23,
+          "ARC_RESULT+DMARC_RESULT+SPF_RESULT": 7,
+          "DKIM_RESULT": 3,
+          "DKIM_RESULT+DMARC_RESULT+SPF_RESULT": 7894,
+          "DKIM_RESULT+SPF_RESULT": 494,
+          "DMARC_RESULT+SPF_RESULT": 21,
+          "SPF_RESULT": 24
+        },
+        "repeated_strict_reported_histories": {
+          "pair": 0,
+          "recipient": 0,
+          "sender": 952
+        },
+        "reported_observations": {
+          "ARC_RESULT": 8931,
+          "DKIM_RESULT": 20330,
+          "DMARC_RESULT": 18249,
+          "SPF_RESULT": 32783
+        },
+        "strict_legacy_results_unclassified": 0,
+        "strict_messages_with_compatible_pair": 5071,
+        "strict_messages_with_report": 12700,
+        "strict_reported_observations": 79658,
+        "trusted_receiver_status": "NO_TRUST_POLICY_APPLIED"
+      },
+      "authentication_observations": {
+        "ARC_RESULT": 8931,
+        "DKIM_RESULT": 20330,
+        "DMARC_RESULT": 18249,
+        "SPF_RESULT": 32783
+      },
+      "batches": 7,
+      "campaign_chronology_status": "UNVERIFIED",
+      "canonical_counts": {
+        "annotations": 0,
+        "artifacts": 12864,
+        "attribute_history": 0,
+        "edges": 124364,
+        "entities": 138363,
+        "observations": 93157,
+        "provenance": 12864
+      },
+      "canonical_messages": 12857,
+      "canonical_payload_bytes": 14448532,
+      "collection_timestamp_status": "UNAVAILABLE",
+      "conflicting_message_ids": 261,
+      "coverage_scope": "FULL",
+      "dataset": "phishing_pot",
+      "deduplicated_records": 0,
+      "distinct_body_or_message_hashes": 12857,
+      "distinct_model_categories": 0,
+      "distinct_source_categories": 0,
+      "event_span": [
+        "2019-09-18T19:04:48+00:00",
+        "2026-12-01T00:00:00+00:00"
+      ],
+      "evidence_classes": {
+        "OBSERVED": 12864
+      },
+      "exact_byte_duplicate_groups": 7,
+      "exact_byte_duplicates": 7,
+      "exact_duplicates": 7,
+      "header_message_counts": {
+        "arc-authentication-results": 4375,
+        "arc-message-signature": 4356,
+        "arc-seal": 4356,
+        "authentication-results": 12826,
+        "dkim-signature": 7114,
+        "from": 12862,
+        "in-reply-to": 902,
+        "message-id": 12849,
+        "received": 12856,
+        "received-spf": 12764,
+        "references": 774,
+        "reply-to": 3588,
+        "return-path": 12833
+      },
+      "independently_annotated_security_episodes": null,
+      "infrastructure_edges": 7610,
+      "label_counts": {},
+      "label_semantics": "Honeypot corpus membership is source metadata, not a verified message-level label.",
+      "logical_duplicate_candidates": 261,
+      "longitudinal": {
+        "pair": {
+          "authentication_reports_per_repeated_sequence": null,
+          "candidate_repeated_sequences": 0,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": null,
+          "identities_with_eligible_messages": 0,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": null,
+          "occupied_utc_days_per_repeated_sequence": null,
+          "sequences_with_multiple_occupied_days": 0,
+          "span_seconds_per_repeated_sequence": null,
+          "successive_gap_seconds": null
+        },
+        "recipient": {
+          "authentication_reports_per_repeated_sequence": null,
+          "candidate_repeated_sequences": 0,
+          "compatible_joint_messages_per_repeated_sequence": null,
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": null,
+          "identities_with_eligible_messages": 0,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": null,
+          "occupied_utc_days_per_repeated_sequence": null,
+          "sequences_with_multiple_occupied_days": 0,
+          "span_seconds_per_repeated_sequence": null,
+          "successive_gap_seconds": null
+        },
+        "sender": {
+          "authentication_reports_per_repeated_sequence": {
+            "max": 3092,
+            "median": 12.0,
+            "min": 6
+          },
+          "candidate_repeated_sequences": 952,
+          "compatible_joint_messages_per_repeated_sequence": {
+            "max": 165,
+            "median": 0.0,
+            "min": 0
+          },
+          "continuous_recording_verified": false,
+          "eligible_messages_per_repeated_sequence": {
+            "max": 488,
+            "median": 2.0,
+            "min": 2
+          },
+          "identities_with_eligible_messages": 9691,
+          "independent_trajectories_verified": false,
+          "messages_per_identity": {
+            "max": 488,
+            "median": 1,
+            "min": 1
+          },
+          "occupied_utc_days_per_repeated_sequence": {
+            "max": 237,
+            "median": 2.0,
+            "min": 1
+          },
+          "sequences_with_multiple_occupied_days": 719,
+          "span_seconds_per_repeated_sequence": {
+            "max": 118435452.0,
+            "median": 288712.0,
+            "min": 0.0
+          },
+          "successive_gap_seconds": {
+            "max": 89883579.0,
+            "median": 86935.0,
+            "min": 0.0
+          }
+        }
+      },
+      "mapping_version": "portfolio-v2",
+      "neighborhood_smoke": {
+        "adjacency": 2,
+        "continuous_adjacency": 0,
+        "multi_observation_traces": 1,
+        "state_objects": 9,
+        "state_smoke_status": "PASS",
+        "traces": 7
+      },
+      "parsed_messages": 12864,
+      "parser_failures": 0,
+      "parser_warning_messages": 203,
+      "raw_messages": 12864,
+      "recipient_identity_status": "REDACTED",
+      "recording_continuity": "UNKNOWN",
+      "referential_integrity": "PASS",
+      "reply_edges": 0,
+      "reply_to_header_messages": 3520,
+      "scope_distributions": [
+        {
+          "at_least_10": 86,
+          "at_least_100": 6,
+          "at_least_25": 19,
+          "at_least_50": 12,
+          "at_least_500": 0,
+          "compatible_messages_per_repeated_history": {
+            "max": 165,
+            "median": 0.0,
+            "min": 0
+          },
+          "distinct_time_histories": 905,
+          "distinct_time_single_outcome_changes": {
+            "ARC_RESULT:source_ip_id": 2,
+            "DKIM_RESULT:evaluated_domain": 408,
+            "DKIM_RESULT:evaluated_identity": 397,
+            "DKIM_RESULT:result": 38,
+            "DKIM_RESULT:selector_id": 7,
+            "DMARC_RESULT:evaluated_domain": 608,
+            "DMARC_RESULT:evaluated_identity": 607,
+            "DMARC_RESULT:result": 51,
+            "SPF_RESULT:evaluated_domain": 1121,
+            "SPF_RESULT:evaluated_identity": 1121,
+            "SPF_RESULT:result": 771,
+            "SPF_RESULT:source_ip_id": 1862
+          },
+          "identities": 9691,
+          "interarrival_seconds": {
+            "max": 89883579,
+            "median": 86935.0,
+            "min": 0
+          },
+          "length": {
+            "max": 488,
+            "median": 1,
+            "min": 1
+          },
+          "occupied_days": {
+            "max": 237,
+            "median": 2.0,
+            "min": 1
+          },
+          "repeated_authentication_histories": 952,
+          "repeated_histories": 952,
+          "reports_per_repeated_history": {
+            "max": 3092,
+            "median": 12.0,
+            "min": 6
+          },
+          "scope": "sender",
+          "span_seconds": {
+            "max": 118435452,
+            "median": 288712.0,
+            "min": 0
+          },
+          "zero_time_adjacencies": 76
+        },
+        {
+          "at_least_10": 0,
+          "at_least_100": 0,
+          "at_least_25": 0,
+          "at_least_50": 0,
+          "at_least_500": 0,
+          "distinct_time_histories": 0,
+          "identities": 0,
+          "interarrival_seconds": null,
+          "length": null,
+          "occupied_days": null,
+          "repeated_histories": 0,
+          "scope": "recipient",
+          "span_seconds": null,
+          "zero_time_adjacencies": 0
+        },
+        {
+          "at_least_10": 0,
+          "at_least_100": 0,
+          "at_least_25": 0,
+          "at_least_50": 0,
+          "at_least_500": 0,
+          "distinct_time_histories": 0,
+          "identities": 0,
+          "interarrival_seconds": null,
+          "length": null,
+          "occupied_days": null,
+          "repeated_histories": 0,
+          "scope": "pair",
+          "span_seconds": null,
+          "zero_time_adjacencies": 0
+        },
+        {
+          "at_least_10": 162,
+          "at_least_100": 6,
+          "at_least_25": 37,
+          "at_least_50": 15,
+          "at_least_500": 0,
+          "compatible_messages_per_repeated_history": {
+            "max": 362,
+            "median": 0.0,
+            "min": 0
+          },
+          "distinct_time_histories": 1039,
+          "distinct_time_single_outcome_changes": {
+            "ARC_RESULT:result": 2,
+            "ARC_RESULT:source_ip_id": 7,
+            "DKIM_RESULT:evaluated_domain": 601,
+            "DKIM_RESULT:evaluated_identity": 593,
+            "DKIM_RESULT:result": 127,
+            "DKIM_RESULT:selector_id": 11,
+            "DMARC_RESULT:evaluated_domain": 225,
+            "DMARC_RESULT:evaluated_identity": 230,
+            "DMARC_RESULT:result": 102,
+            "SPF_RESULT:evaluated_domain": 732,
+            "SPF_RESULT:evaluated_identity": 738,
+            "SPF_RESULT:result": 692,
+            "SPF_RESULT:source_ip_id": 4076
+          },
+          "identities": 5800,
+          "interarrival_seconds": {
+            "max": 93683941,
+            "median": 84506.5,
+            "min": 0
+          },
+          "length": {
+            "max": 488,
+            "median": 1.0,
+            "min": 1
+          },
+          "occupied_days": {
+            "max": 300,
+            "median": 2.0,
+            "min": 1
+          },
+          "repeated_authentication_histories": 1078,
+          "repeated_histories": 1078,
+          "reports_per_repeated_history": {
+            "max": 4930,
+            "median": 22.0,
+            "min": 6
+          },
+          "scope": "domain",
+          "span_seconds": {
+            "max": 161459046,
+            "median": 532574.0,
+            "min": 0
+          },
+          "zero_time_adjacencies": 102
+        }
+      ],
+      "snapshot": "78be141545ed9e56eefb857808ac78e83eb81b81--portfolio-v2",
+      "source_records": 12864,
+      "strict_authentication_reports": 79658,
+      "strict_compatible_spf_dkim_messages": 5063,
+      "strict_eligible_messages": 12706,
+      "thread_header_messages": 949,
+      "timestamp_quality_observations": {
+        "AMBIGUOUS": 57,
+        "IMPLAUSIBLE": 2,
+        "MALFORMED": 90,
+        "MISSING": 2,
+        "PLAUSIBLE": 12713
+      },
+      "unique_recipients": 0,
+      "unique_senders": 9853,
+      "validation_seconds": 20.339,
+      "verified_continuous_recording": false,
+      "verified_post_episode_coverage": null,
+      "verified_pre_episode_coverage": null
     },
     {
       "dataset": "sting9"
@@ -827,6 +1250,7 @@
       "dataset": "cambridge_abusix"
     }
   ],
+  "canonical_message_total": 821219,
   "datasets": [
     "epvme",
     "major",
@@ -903,6 +1327,8 @@
     "python": "3.12.10",
     "ram_gib_approximate": 31.8
   },
+  "historical_five_corpus_canonical_messages": 808362,
+  "integration_base_commit": "97a9e9dbe573d57ed419cf9c5497e5139725c344",
   "inventory": [
     {
       "artifacts": [
@@ -998,7 +1424,15 @@
       "published_md5_verified": true
     },
     {
-      "dataset": "phishing_pot"
+      "artifacts": [
+        {
+          "filename": "phishing-pot.zip",
+          "sha256": "265099f4af7315b66d72230e9eba3e8db6f065ba3a955a9751d6e57efea88280"
+        }
+      ],
+      "bytes": 1059562534,
+      "dataset": "phishing_pot",
+      "published_md5_verified": false
     },
     {
       "dataset": "sting9"
@@ -1017,6 +1451,104 @@
   "raw_payloads": "ignored local storage",
   "reproduce": "python -m experiments.acquire_cdii_email_portfolio --all-public --resume --ingest --profile --snapshot-root <prior-checkout>",
   "schema_version": 1,
+  "six_corpus_overlap": [
+    {
+      "audit_scope": "SIX_CORPORA",
+      "comparison": "within_corpus_exact",
+      "comparison_dataset": "",
+      "dataset": "enron",
+      "groups": "0",
+      "record_memberships": "0"
+    },
+    {
+      "audit_scope": "SIX_CORPORA",
+      "comparison": "within_corpus_exact",
+      "comparison_dataset": "",
+      "dataset": "epvme",
+      "groups": "0",
+      "record_memberships": "0"
+    },
+    {
+      "audit_scope": "SIX_CORPORA",
+      "comparison": "within_corpus_exact",
+      "comparison_dataset": "",
+      "dataset": "llm_phishing_2026",
+      "groups": "8",
+      "record_memberships": "18"
+    },
+    {
+      "audit_scope": "SIX_CORPORA",
+      "comparison": "within_corpus_exact",
+      "comparison_dataset": "",
+      "dataset": "major",
+      "groups": "476",
+      "record_memberships": "1588"
+    },
+    {
+      "audit_scope": "SIX_CORPORA",
+      "comparison": "within_corpus_exact",
+      "comparison_dataset": "",
+      "dataset": "phishing_merged_2025",
+      "groups": "3024",
+      "record_memberships": "7921"
+    },
+    {
+      "audit_scope": "SIX_CORPORA",
+      "comparison": "within_corpus_exact",
+      "comparison_dataset": "",
+      "dataset": "phishing_pot",
+      "groups": "7",
+      "record_memberships": "14"
+    },
+    {
+      "audit_scope": "SIX_CORPORA",
+      "comparison": "cross_corpus_normalized",
+      "comparison_dataset": "",
+      "dataset": "indexed_portfolio",
+      "groups": "30906",
+      "record_memberships": "78026"
+    },
+    {
+      "audit_scope": "SIX_CORPORA",
+      "comparison": "cross_corpus_template",
+      "comparison_dataset": "",
+      "dataset": "indexed_portfolio",
+      "groups": "1232",
+      "record_memberships": "10176"
+    },
+    {
+      "audit_scope": "SIX_CORPORA",
+      "comparison": "pairwise_normalized",
+      "comparison_dataset": "phishing_merged_2025",
+      "dataset": "phishing_pot",
+      "groups": "0",
+      "record_memberships": ""
+    },
+    {
+      "audit_scope": "SIX_CORPORA",
+      "comparison": "pairwise_template",
+      "comparison_dataset": "phishing_merged_2025",
+      "dataset": "phishing_pot",
+      "groups": "0",
+      "record_memberships": ""
+    },
+    {
+      "audit_scope": "SIX_CORPORA",
+      "comparison": "pairwise_normalized",
+      "comparison_dataset": "llm_phishing_2026",
+      "dataset": "phishing_pot",
+      "groups": "0",
+      "record_memberships": ""
+    },
+    {
+      "audit_scope": "SIX_CORPORA",
+      "comparison": "pairwise_template",
+      "comparison_dataset": "llm_phishing_2026",
+      "dataset": "phishing_pot",
+      "groups": "0",
+      "record_memberships": ""
+    }
+  ],
   "statuses": [
     {
       "adjacency": 0,
@@ -1096,14 +1628,24 @@
       "status": "ALREADY_ACQUIRED"
     },
     {
-      "cached_payload_bytes": null,
-      "campaign_transferred_bytes": 0,
+      "adjacency": 2,
+      "cached_payload_bytes": 1059562534,
+      "campaign_transferred_bytes": 1059562534,
+      "canonical_status": "FULL_VALIDATED",
+      "continuous_adjacency": 0,
       "dataset": "phishing_pot",
+      "derived_snapshot": "78be141545ed9e56eefb857808ac78e83eb81b81--portfolio-v2",
       "downloaded_bytes": 0,
-      "publisher_payload_bytes": null,
+      "multi_observation_traces": 1,
+      "noncommercial_research_confirmed": true,
+      "publisher_payload_bytes": 1059562534,
       "release": "78be141545ed9e56eefb857808ac78e83eb81b81",
-      "seconds": 0.001,
-      "status": "LICENSE_CONFIRMATION_REQUIRED"
+      "seconds": 256.54,
+      "smoke_records": 64,
+      "state_objects": 8,
+      "state_smoke_status": "PASS",
+      "status": "ALREADY_ACQUIRED",
+      "traces": 6
     },
     {
       "cached_payload_bytes": null,

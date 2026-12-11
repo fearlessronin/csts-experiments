@@ -247,6 +247,8 @@ def run_dataset(dataset, args, endpoint):
         if b"Attribution-NonCommercial 4.0 International" not in license_text:
             raise ValueError("pinned license does not match confirmed terms")
         schema["license_sha256"] = hashlib.sha256(license_text).hexdigest()
+    if dataset == "phishing_pot":
+        staging = artifact
     manifest = freeze(dataset, source, artifact)
     inventory = {"artifacts": manifest.artifacts, "bytes": artifact.stat().st_size,
                  "published_md5_verified": bool(source.md5)}
@@ -255,7 +257,8 @@ def run_dataset(dataset, args, endpoint):
     if dataset == "llm_phishing_2026" and not schema["message_csv_supported"]:
         status["status"] = "FEATURE_ONLY_BENCHMARK"
         return status, inventory, schema, canonical
-    derived_version = f"portfolio-v1-sample-{args.limit}" if args.limit else "portfolio-v1"
+    mapping_version = "portfolio-v2" if dataset == "phishing_pot" else "portfolio-v1"
+    derived_version = f"{mapping_version}-sample-{args.limit}" if args.limit else mapping_version
     output = ROOT / "data/csts/email" / dataset / f"{source.release}--{derived_version}"
     if args.ingest and not output.exists():
         smoke = STAGE / "smoke" / f"{dataset}-{uuid4().hex}"

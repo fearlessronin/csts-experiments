@@ -124,19 +124,44 @@ def duplicate_groups(index, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--snapshot-root", type=Path, required=True)
+    parser.add_argument("--snapshot-root", type=Path)
+    parser.add_argument("--base-index", type=Path, help="Reuse the private five-corpus fingerprint index")
+    parser.add_argument("--phishing-pot", type=Path, help="Verified extracted Phishing Pot directory")
     parser.add_argument("--report-dir", type=Path, required=True)
     parser.add_argument("--include-enron", action="store_true")
     args = parser.parse_args()
-    private = STAGE / "duplicate-groups"
+    private = STAGE / ("duplicate-groups-six" if args.phishing_pot else "duplicate-groups")
     private.mkdir(parents=True, exist_ok=True)
     args.report_dir.mkdir(parents=True, exist_ok=True)
     from uuid import uuid4
     staging = private / ("pending-" + uuid4().hex)
     staging.mkdir()
     pending = staging / "fingerprints.csv"
-    build_index(pending, args.snapshot_root, include_enron=args.include_enron)
+    if args.base_index:
+        import shutil
+        shutil.copyfile(args.base_index, pending)
+    elif args.snapshot_root:
+        build_index(pending, args.snapshot_root, include_enron=args.include_enron)
+    else:
+        parser.error("--snapshot-root or --base-index is required")
+    if args.phishing_pot:
+        with pending.open("a", encoding="utf-8", newline="") as handle:
+            writer = csv.writer(handle)
+            for ordinal, (name, raw, _, _) in enumerate(records("phishing_pot", args.phishing_pot)):
+                writer.writerow(["phishing_pot", name, ordinal, digest(raw), *eml_fingerprints(raw)])
     results = duplicate_groups(pending, staging)
+    if args.phishing_pot:
+        data = pl.scan_csv(pending)
+        for peer in ("phishing_merged_2025", "llm_phishing_2026"):
+            for field in ("normalized", "template"):
+                active = data.filter(pl.col("dataset").is_in(["phishing_pot", peer])).drop_nulls(field)
+                groups = active.group_by(field).agg(pl.col("dataset").n_unique().alias("datasets"),
+                                                    pl.col("normalized").n_unique().alias("texts"))
+                shared = groups.filter(pl.col("datasets") == 2)
+                if field == "template":
+                    shared = shared.filter(pl.col("texts") > 1)
+                results.append(dict(comparison="pairwise_" + field, dataset="phishing_pot",
+                                    comparison_dataset=peer, groups=shared.select(pl.len()).collect().item()))
     for artifact in staging.iterdir():
         artifact.replace(private / artifact.name)
     staging.rmdir()

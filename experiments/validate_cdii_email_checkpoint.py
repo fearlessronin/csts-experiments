@@ -127,7 +127,7 @@ def summarize_events(frame, scope):
     return summary, history_counts
 
 
-def sample_states(directory, scope, frame, seconds, ranked):
+def sample_states(directory, scope, frame, seconds, ranked, *, dataset="enron"):
     keys = ["identity", "peer"] if scope == "pair" else ["identity"]
     edges = pl.scan_parquet(directory / "edges.parquet")
     builders = {"sender": build_sender_state, "recipient": build_recipient_state,
@@ -153,10 +153,10 @@ def sample_states(directory, scope, frame, seconds, ranked):
         valid = []
         for start in selected:
             end = start + (timedelta(seconds=seconds) if seconds else timedelta(microseconds=1))
-            state = builders[scope](*identity, start, end, rows, dataset="enron", snapshot=directory.name)
+            state = builders[scope](*identity, start, end, rows, dataset=dataset, snapshot=directory.name)
             if not state.provenance_references or set(state.summaries["message_ids"]) != set(windows[start]):
                 raise ValueError(f"invalid sample window for {scope}/{scale}")
-            metadata = TraceMetadata(dataset="enron", snapshot=directory.name, mode="fixed_grid" if seconds else "irregular",
+            metadata = TraceMetadata(dataset=dataset, snapshot=directory.name, mode="fixed_grid" if seconds else "irregular",
                                      window_seconds=seconds, stride_seconds=seconds,
                                      recording_segment="occupied_window_sample")
             valid.append(replace(state, trace_metadata=metadata))

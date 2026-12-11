@@ -1,11 +1,11 @@
-dataset,artifacts,canonical_tables_present,bytes,published_md5_verified
-epvme,"[{""filename"": ""EPVME_1.zip"", ""sha256"": ""3e4e18371f2dc08a9668b1c0309c91e19a612a5068021e245cb6005e92958b97""}, {""filename"": ""EPVME_2.zip"", ""sha256"": ""6e47779c7810aa02bac83e064abc6bef1ad5d599b9d32d0744d4595dc19caeac""}, {""filename"": ""EPVME_3.zip"", ""sha256"": ""6c3993b1624b42d9832ee4f4119b4dc05702f1d6ece4f644b69abf9b15973e95""}, {""filename"": ""EPVME_4.zip"", ""sha256"": ""c58075919e1b2e349515f78529b9099e727ea70aca4790523604e1b3f10e9fcc""}, {""filename"": ""EPVME_5.zip"", ""sha256"": ""e3ede08059236238c2c8815ea57c6afab6dd0af05834d93d97949f1dccb9b800""}, {""filename"": ""EPVME_6.zip"", ""sha256"": ""4d0bb77d6a21ec80a31f714e704dbfcb2c035bd5318527621409f11ffa0990a2""}, {""filename"": ""EPVME_7.zip"", ""sha256"": ""7ce8668590f66a86bcd79301ebaefce7101adfb469b4ad70b7e339b3d01ace8f""}, {""filename"": ""EPVME_8.zip"", ""sha256"": ""45204efa6841b43580860ae28c3d002e26fedb38098ff52cc0fa5ffd7afe41ca""}, {""filename"": ""LICENSE"", ""sha256"": ""230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809""}, {""filename"": ""README.md"", ""sha256"": ""d1868a34e783ca118dd785aabb7155b09f8f4b4c765cc74695aebfcba322f6ea""}]",True,,
-major,"[{""filename"": ""Phishing_Email.csv"", ""sha256"": ""18ef4fff1acb8986f0ab01e83ede6025420c829656af5a377560fce17e153b97""}, {""filename"": ""README.md"", ""sha256"": ""433abee5b8fee6517d324165b4d33d2605496d62d3ac492bcfc5195d2875908c""}]",True,,
-enron,"[{""filename"": ""enron_mail_20150507.tar.gz"", ""sha256"": ""b3da1b3fe0369ec3140bb4fbce94702c33b7da810ec15d718b3fadf5cd748ca7""}]",,443254787,False
-phishing_merged_2025,"[{""filename"": ""Merged_Dataset.csv"", ""sha256"": ""36ad1e443835f275eab1e7e383114dc6981578506d723eef7d0803b4bb02210f""}]",,391009420,True
-llm_phishing_2026,"[{""filename"": ""cross-model-phishing.zip"", ""sha256"": ""8366769dd18e8c10a78dc5f30389caa70491116deeda8dd5ec27a361717c2d2d""}]",,7283980,True
-phishing_pot,,,,
-sting9,,,,
-cambridge_phishing,,,,
-cambridge_spam,,,,
-cambridge_abusix,,,,
+artifacts,canonical_tables_present,dataset,bytes,published_md5_verified
+"[{""filename"": ""EPVME_1.zip"", ""sha256"": ""3e4e18371f2dc08a9668b1c0309c91e19a612a5068021e245cb6005e92958b97""}, {""filename"": ""EPVME_2.zip"", ""sha256"": ""6e47779c7810aa02bac83e064abc6bef1ad5d599b9d32d0744d4595dc19caeac""}, {""filename"": ""EPVME_3.zip"", ""sha256"": ""6c3993b1624b42d9832ee4f4119b4dc05702f1d6ece4f644b69abf9b15973e95""}, {""filename"": ""EPVME_4.zip"", ""sha256"": ""c58075919e1b2e349515f78529b9099e727ea70aca4790523604e1b3f10e9fcc""}, {""filename"": ""EPVME_5.zip"", ""sha256"": ""e3ede08059236238c2c8815ea57c6afab6dd0af05834d93d97949f1dccb9b800""}, {""filename"": ""EPVME_6.zip"", ""sha256"": ""4d0bb77d6a21ec80a31f714e704dbfcb2c035bd5318527621409f11ffa0990a2""}, {""filename"": ""EPVME_7.zip"", ""sha256"": ""7ce8668590f66a86bcd79301ebaefce7101adfb469b4ad70b7e339b3d01ace8f""}, {""filename"": ""EPVME_8.zip"", ""sha256"": ""45204efa6841b43580860ae28c3d002e26fedb38098ff52cc0fa5ffd7afe41ca""}, {""filename"": ""LICENSE"", ""sha256"": ""230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809""}, {""filename"": ""README.md"", ""sha256"": ""d1868a34e783ca118dd785aabb7155b09f8f4b4c765cc74695aebfcba322f6ea""}]",True,epvme,,
+"[{""filename"": ""Phishing_Email.csv"", ""sha256"": ""18ef4fff1acb8986f0ab01e83ede6025420c829656af5a377560fce17e153b97""}, {""filename"": ""README.md"", ""sha256"": ""433abee5b8fee6517d324165b4d33d2605496d62d3ac492bcfc5195d2875908c""}]",True,major,,
+"[{""filename"": ""enron_mail_20150507.tar.gz"", ""sha256"": ""b3da1b3fe0369ec3140bb4fbce94702c33b7da810ec15d718b3fadf5cd748ca7""}]",,enron,443254787,False
+"[{""filename"": ""Merged_Dataset.csv"", ""sha256"": ""36ad1e443835f275eab1e7e383114dc6981578506d723eef7d0803b4bb02210f""}]",,phishing_merged_2025,391009420,True
+"[{""filename"": ""cross-model-phishing.zip"", ""sha256"": ""8366769dd18e8c10a78dc5f30389caa70491116deeda8dd5ec27a361717c2d2d""}]",,llm_phishing_2026,7283980,True
+"[{""filename"": ""phishing-pot.zip"", ""sha256"": ""265099f4af7315b66d72230e9eba3e8db6f065ba3a955a9751d6e57efea88280""}]",,phishing_pot,1059562534,False
+,,sting9,,
+,,cambridge_phishing,,
+,,cambridge_spam,,
+,,cambridge_abusix,,

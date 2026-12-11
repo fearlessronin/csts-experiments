@@ -47,3 +47,30 @@ def test_mime_fingerprints_decode_body_without_attachment_text():
         b"--test\r\nContent-Type: text/plain\r\nContent-Disposition: attachment\r\n\r\nextra\r\n--test--\r\n"
     )
     assert eml_fingerprints(raw) == fingerprints("abc")
+
+def test_phishing_pot_has_stable_sender_and_redacted_recipient(tmp_path):
+    from experiments.cdii_ingestion import ingest_batches
+    staging = tmp_path / "raw"
+    staging.mkdir()
+    for index in range(2):
+        (staging / f"{index}.eml").write_bytes(
+            f"From: sender@example.test\nTo: hidden@example.test\nMessage-ID: <{index}@example.test>\n\nFixture".encode())
+    target = tmp_path / "canonical"
+    ingest_batches("phishing_pot", "fixture", staging, target)
+    edges = pl.read_parquet(target / "edges.parquet")
+    assert edges.filter(pl.col("rel_type") == "SENT_BY")["dst_id"].n_unique() == 1
+    assert edges.filter(pl.col("rel_type") == "SENT_TO").is_empty()
+    entities = pl.read_parquet(target / "entities.parquet")
+    assert entities.filter(pl.col("entity_type") == "Mailbox")["attrs_json"].unique().to_list() == [
+        '{"address": "HASHED"}']
+
+def test_phishing_pot_zip_streams_eml_only(tmp_path):
+    import zipfile
+    from experiments.cdii_ingestion import records
+
+    archive = tmp_path / "fixture.zip"
+    with zipfile.ZipFile(archive, "w") as handle:
+        handle.writestr("email/a.eml", b"Subject: fixture\n\nMessage")
+        handle.writestr("script.py", b"raise AssertionError")
+    assert list(records("phishing_pot", archive)) == [
+        ("email/a.eml", b"Subject: fixture\n\nMessage", {}, None)]

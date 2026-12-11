@@ -107,6 +107,25 @@
     },
     "eml_files": 0
   },
-  "phishing_pot": {},
+  "phishing_pot": {
+    "csv_fields": {},
+    "eml_files": 12863,
+    "header_message_counts": {
+      "arc-authentication-results": 4375,
+      "arc-message-signature": 4356,
+      "arc-seal": 4356,
+      "authentication-results": 12826,
+      "dkim-signature": 7114,
+      "from": 12862,
+      "in-reply-to": 902,
+      "message-id": 12849,
+      "received": 12856,
+      "received-spf": 12764,
+      "references": 774,
+      "reply-to": 3588,
+      "return-path": 12833
+    },
+    "license_sha256": "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0"
+  },
   "sting9": {}
 }

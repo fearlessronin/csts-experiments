@@ -35,6 +35,18 @@ def records(dataset, staging):
                     with archive.extractfile(member) as handle:
                         yield member.name + ".eml", handle.read(), {}, None
         return
+    if dataset == "phishing_pot" and staging.is_file():
+        import zipfile
+        from experiments.cdii_archive import MAX_MEMBER, safe_member
+        with zipfile.ZipFile(staging) as archive:
+            for member in sorted(archive.infolist(), key=lambda item: item.filename):
+                if member.is_dir() or not member.filename.lower().endswith(".eml"):
+                    continue
+                safe_member(member.filename)
+                if member.file_size > MAX_MEMBER:
+                    raise ValueError("archive member size limit exceeded")
+                yield member.filename, archive.read(member), {}, None
+        return
     if dataset in {"enron", "phishing_pot"}:
         for path in sorted(staging.rglob("*.eml")):
             yield path.relative_to(staging).as_posix(), path.read_bytes(), {}, None
@@ -271,7 +283,7 @@ def profile(directory):
 def state_smoke(directory, dataset, snapshot, *, export_root=None):
     """Exercise a bounded canonical message neighborhood and persist its views."""
     from datetime import timedelta
-    from csts.domains.email import (build_authentication_state, build_domain_state,
+    from csts.domains.email import (build_authentication_state, build_domain_state, build_message_state,
                                     build_email_motif_state, build_mailbox_state,
                                     build_recipient_state, build_sender_recipient_state, build_sender_state)
     from csts.learning import TraceMetadata, to_temporal_traces
@@ -300,7 +312,7 @@ def state_smoke(directory, dataset, snapshot, *, export_root=None):
         pl.col("subject_id") == mid).collect().to_dicts()
     args = (start, end, edges, observations)
     scope = dict(dataset=dataset, snapshot=snapshot, entities=[message])
-    states = []
+    states = [build_message_state(mid, *args, dataset=dataset, snapshot=snapshot)]
     if senders:
         states.extend([build_sender_state(senders[0], *args, **scope),
                        build_mailbox_state(senders[0], *args, **scope),

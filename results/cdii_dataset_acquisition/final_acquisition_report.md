@@ -83,3 +83,24 @@ python -m experiments.refresh_cdii_checkpoint_reports --snapshot-root "<prior ch
 ```
 
 The checkpoint regression suite passed **87 tests**.
+
+## Six-corpus integration
+
+Phishing Pot revision `78be141545ed9e56eefb857808ac78e83eb81b81` was acquired for authorized noncommercial academic research. Credit Rafael Peixoto and the Phishing Pot project under CC BY-NC 4.0. [Dataset and attribution](outstanding_access_requirements.md)
+
+The verified archive is 1,059,562,534 bytes. All 12,864 EML records parsed, and provenance and artifacts preserve all source records. The materialization has 12,857 unique canonical messages, seven exact-byte duplicates, 261 conflicting Message-ID candidates, and 203 canonical message rows with parser warnings. Referential integrity passed. The complete portfolio contains **821,219 canonical messages** across six corpora. These counts include overlapping evidence.
+
+Phishing Pot contains 32,783 SPF, 20,330 DKIM, 18,249 DMARC, and 8,931 ARC reported observations. There are 12,841 messages with evidence, 79,658 strict time-eligible observations, 5,202 messages with receiver metadata, and zero explicit alignment observations. The compatibility audit found 7,311 SPF–DKIM, 6,697 SPF–DMARC, 6,678 DKIM–DMARC, and 6,675 three-mechanism contexts. Twenty contexts contain conflicts. No receiver trust policy was applied and no outcomes were independently validated. [Authentication summary](phishing_pot_authentication_summary.csv)
+
+The 12,706 eligible message timestamps support 952 repeated sender and 1,078 repeated domain histories. Of these, 905 sender and 1,039 domain histories contain distinct times. The multi-scale smoke generated 300 sample states, 30 multi-observation histories across sampled scope-scale combinations, and 270 adjacencies with zero verified continuous adjacencies. The neighborhood smoke also exercised message and authentication states and a structural motif. Recipient and directed-pair scopes are unsupported under redaction. Collection times and verified campaign progression remain unavailable. [Full validation](phishing_pot_validation.json) · [History lengths](phishing_pot_history_length_distribution.csv) · [Temporal scales](phishing_pot_temporal_scale_feasibility.csv)
+
+The six-corpus audit found 30,906 shared normalized text groups and 1,232 candidate template groups. Phishing Pot had zero measured text or template matches with either Zenodo corpus. The historical five-corpus measurement remains in the audit. [Overlap audit](dataset_overlap_audit.csv)
+
+```powershell
+python -m experiments.acquire_cdii_email_portfolio --dataset phishing_pot --confirm-noncommercial --resume --ingest --profile --report-dir data/staged/pot-acquisition
+python -m experiments.validate_phishing_pot --canonical data/csts/email/phishing_pot/78be141545ed9e56eefb857808ac78e83eb81b81--portfolio-v2 --staging data/raw/phishing_pot/78be141545ed9e56eefb857808ac78e83eb81b81/phishing-pot.zip --acquisition data/staged/pot-acquisition --report-dir data/staged/pot-validation
+python -m experiments.prepare_cdii_overlap_groups --base-index data/staged/cdii-acquisition/duplicate-groups/fingerprints.csv --phishing-pot data/raw/phishing_pot/78be141545ed9e56eefb857808ac78e83eb81b81/phishing-pot.zip --report-dir data/staged/pot-overlap
+python -m experiments.integrate_cdii_phishing_pot --acquisition data/staged/pot-acquisition --validation data/staged/pot-validation --overlap data/staged/pot-overlap/duplicate_group_summary.csv
+```
+
+Enron supplies behavioral macrostate histories and descriptive adjacency for random-walk, coupled-dynamics, regime, and forecasting experiments. Phishing Pot supplies partial reported authentication evidence and repeated sender and domain contexts for coherence analysis. Stability, metastability, large deviations, and first-passage or recovery analyses require an explicit observation model and justified trajectory and episode definitions. Control and intervention experiments require intervention evidence or explicit simulation assumptions. EPVME supplies controlled scenarios. The static corpora support overlap-aware classification and origin-shift benchmarks. These are acquisition and validation results. Scientific computations follow this checkpoint.

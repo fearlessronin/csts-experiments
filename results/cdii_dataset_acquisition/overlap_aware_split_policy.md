@@ -23,4 +23,6 @@ Keep the frozen publisher records and their original labels. Derive split assign
 python -m experiments.prepare_cdii_overlap_groups --snapshot-root "<prior checkout>" --report-dir data/staged/cdii-overlap --include-enron
 ```
 
+The six-corpus audit adds Phishing Pot from the verified pinned ZIP. Reuse the private five-corpus fingerprint index with `--base-index <ignored index> --phishing-pot <frozen ZIP>`. Six-corpus group files are written separately in the ignored `duplicate-groups-six` directory. Label disagreements across Phishing Pot and the CSV corpora are unavailable because the honeypot release provides corpus membership rather than comparable per-message ground truth.
+
 The previous acquisition measurements and methods remain accessible at commit `78e7a45ad8af802e20dd7596d43b1fa5b664d721`.

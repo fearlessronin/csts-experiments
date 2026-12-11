@@ -1,11 +1,11 @@
-dataset,evidence_scope,messages_with_evidence,reported_observations,legacy_observed_results_unclassified,strict_legacy_results_unclassified,messages_with_receiver,messages_with_alignment,complete_spf_dkim_dmarc_contexts,conflicting_contexts,independently_validated_messages,strict_reported_observations,repeated_strict_reported_histories
-epvme,FULL,38,{},"{""ARC_RESULT"": 4, ""DKIM_RESULT"": 18, ""DMARC_RESULT"": 16, ""SPF_RESULT"": 46}",50,0,0,0,0,0,0,"{""pair"": 0, ""recipient"": 0, ""sender"": 0}"
-major,FULL,0,{},{},0,0,0,0,0,0,0,"{""pair"": 0, ""recipient"": 0, ""sender"": 0}"
-enron,FULL,0,{},{},0,0,0,0,0,0,0,"{""pair"": 0, ""recipient"": 0, ""sender"": 0}"
-phishing_merged_2025,FULL,0,{},{},0,0,0,0,0,0,0,"{""pair"": 0, ""recipient"": 0, ""sender"": 0}"
-llm_phishing_2026,FULL,0,{},{},0,0,0,0,0,0,0,"{""pair"": 0, ""recipient"": 0, ""sender"": 0}"
-phishing_pot,UNAVAILABLE,,,,,,,,,,,
-sting9,UNAVAILABLE,,,,,,,,,,,
-cambridge_phishing,UNAVAILABLE,,,,,,,,,,,
-cambridge_spam,UNAVAILABLE,,,,,,,,,,,
-cambridge_abusix,UNAVAILABLE,,,,,,,,,,,
+complete_spf_dkim_dmarc_contexts,conflicting_contexts,dataset,evidence_scope,independently_validated_messages,legacy_observed_results_unclassified,messages_with_alignment,messages_with_evidence,messages_with_receiver,repeated_strict_reported_histories,reported_observations,strict_legacy_results_unclassified,strict_reported_observations,compatible_tuple_contexts,context_field_message_counts,contexts_with_receiver_and_header,messages_with_multiple_reports,messages_without_report,observation_masks,strict_messages_with_compatible_pair,strict_messages_with_report,trusted_receiver_status
+0,0,epvme,FULL,0,"{""ARC_RESULT"": 4, ""DKIM_RESULT"": 18, ""DMARC_RESULT"": 16, ""SPF_RESULT"": 46}",0,38,0,"{""pair"": 0, ""recipient"": 0, ""sender"": 0}",{},50,0,,,,,,,,,
+0,0,major,FULL,0,{},0,0,0,"{""pair"": 0, ""recipient"": 0, ""sender"": 0}",{},0,0,,,,,,,,,
+0,0,enron,FULL,0,{},0,0,0,"{""pair"": 0, ""recipient"": 0, ""sender"": 0}",{},0,0,,,,,,,,,
+0,0,phishing_merged_2025,FULL,0,{},0,0,0,"{""pair"": 0, ""recipient"": 0, ""sender"": 0}",{},0,0,,,,,,,,,
+0,0,llm_phishing_2026,FULL,0,{},0,0,0,"{""pair"": 0, ""recipient"": 0, ""sender"": 0}",{},0,0,,,,,,,,,
+6675,20,phishing_pot,FULL,0,{},0,12841,5202,"{""pair"": 0, ""recipient"": 0, ""sender"": 952}","{""ARC_RESULT"": 8931, ""DKIM_RESULT"": 20330, ""DMARC_RESULT"": 18249, ""SPF_RESULT"": 32783}",0,79658,"{""DKIM_RESULT+DMARC_RESULT"": 6678, ""SPF_RESULT+DKIM_RESULT"": 7311, ""SPF_RESULT+DKIM_RESULT+DMARC_RESULT"": 6675, ""SPF_RESULT+DMARC_RESULT"": 6697}","{""alignment_state"": 0, ""evaluated_domain"": 12839, ""evaluated_identity"": 12839, ""receiver"": 5202, ""selector_id"": 263, ""source_ip_id"": 8523}",10416,12823,16,"{""ARC_RESULT+DKIM_RESULT+DMARC_RESULT"": 1, ""ARC_RESULT+DKIM_RESULT+DMARC_RESULT+SPF_RESULT"": 4374, ""ARC_RESULT+DKIM_RESULT+SPF_RESULT"": 23, ""ARC_RESULT+DMARC_RESULT+SPF_RESULT"": 7, ""DKIM_RESULT"": 3, ""DKIM_RESULT+DMARC_RESULT+SPF_RESULT"": 7894, ""DKIM_RESULT+SPF_RESULT"": 494, ""DMARC_RESULT+SPF_RESULT"": 21, ""SPF_RESULT"": 24}",5071,12700,NO_TRUST_POLICY_APPLIED
+,,sting9,UNAVAILABLE,,,,,,,,,,,,,,,,,,
+,,cambridge_phishing,UNAVAILABLE,,,,,,,,,,,,,,,,,,
+,,cambridge_spam,UNAVAILABLE,,,,,,,,,,,,,,,,,,
+,,cambridge_abusix,UNAVAILABLE,,,,,,,,,,,,,,,,,,

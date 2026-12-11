@@ -181,7 +181,7 @@ See the [trace and export contracts](docs/cyberdynamics_ii_readiness/temporal_tr
 | [MeAJOR](https://huggingface.co/datasets/zefang-liu/phishing-email-dataset) | `hf-34085a0-20260903`, frozen raw and canonical verified | Static labels and text. No eligible event time, persistent sender/recipient identity, or authentication evidence |
 | [Enron](https://www.cs.cmu.edu/~enron/) | CMU May 2015, complete archive frozen locally | 517,401 canonical messages, 517,397 time-eligible events, and repeated sender, recipient, directed-pair, and domain histories. Recording continuity remains unverified |
 | [Sting9](https://sting9.org/research/api-docs) | Export pending under noncommercial terms | Campaign candidate. Time, identity and authentication fields unverified |
-| [Phishing Pot](https://github.com/rf-peixoto/phishing_pot) | Pinned archive reachable, noncommercial use confirmation pending | Honeypot EML candidate. Recipient identities are anonymized, report coverage unverified |
+| [Phishing Pot](https://github.com/rf-peixoto/phishing_pot) | Pinned revision `78be141545ed9e56eefb857808ac78e83eb81b81`, frozen and validated under CC BY-NC 4.0 | 12,857 canonical messages, 12,706 time-eligible. Sender hashes and domains support repeated histories. Recipients are redacted |
 | [2025 merged phishing](https://zenodo.org/records/17314806) | Zenodo v2, frozen and ingested locally on the acquisition branch | 213,189 static message records. No structured event time, identities or authentication in the published CSV |
 | [2026 LLM phishing](https://zenodo.org/records/20250116) | Zenodo v1, frozen and ingested locally on the acquisition branch | 9,986 message records. Origin retained as evaluation metadata. No temporal or identity coverage |
 | [Cambridge phishing](https://www.cambridgecybercrime.uk/datasets.html) | Restricted, no authorized snapshot | Collection chronology candidate, actual fields unverified |
@@ -207,7 +207,7 @@ python -m experiments.profile_email_datasets
 The portfolio runner probes publishers, reuses verified frozen snapshots, stages public
 downloads, and supports versioned canonical ingestion and aggregate reports. See the
 [acquisition report](results/cdii_dataset_acquisition/final_acquisition_report.md)
-for measured availability and commands. The checkpoint also documents observed Enron
+for measured availability and commands. Six validated corpora contain 821,219 canonical messages. Phishing Pot supplies 6,675 compatible reported SPF–DKIM–DMARC contexts and 952 repeated sender histories with eligible authentication reports. Receiver trust and recording continuity remain unverified. The six-corpus audit found 30,906 shared exact normalized groups and 1,232 template candidates. The integration regression suite passed 89 tests. The checkpoint also documents observed Enron
 history lengths, recording coverage, authentication evidence, and overlap-aware evaluation splits.
 
 ## 17. Existing LM and ZDT experiments
