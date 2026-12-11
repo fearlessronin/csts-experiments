@@ -4,7 +4,7 @@ The audit verifies pinned local raw bytes against SHA-256 and compares the local
 
 ```powershell
 $env:PYTHONPATH = (Resolve-Path src).Path
-python -m experiments.audit_email_readiness --snapshot-root 'C:\Users\fearl\AppData\Roaming\Code\User\workspaceStorage\bf9d8daa6e081457a62075d910b75b5a\openai.chatgpt\virtual-workspaces\5c2af856d635a33e'
+python -m experiments.audit_email_readiness --snapshot-root $snapshotRoot --output data/staged/cdii-audit-rerun
 ```
 
 ## Validated snapshots

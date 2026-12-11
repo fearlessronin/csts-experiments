@@ -1,6 +1,6 @@
 # Repository inventory
 
-The audit used `C:\fearlessronin\csts-experiments`. Before the checkpoint, local `main` and live GitHub `main` pointed to `99f9d5b6250de1e9880bbc37e441bdd249956186` (0 ahead, 0 behind). The checkout was clean with zero untracked files. Fetch and push URL: `https://github.com/fearlessronin/csts-experiments.git`.
+The audit used the primary local checkout. Before the checkpoint, local `main` and live GitHub `main` pointed to `99f9d5b6250de1e9880bbc37e441bdd249956186` (0 ahead, 0 behind). The checkout was clean with zero untracked files. Fetch and push URL: `https://github.com/fearlessronin/csts-experiments.git`.
 
 Local branches at inspection: `main`. Remote branches: `main`, `feat/paper-figure-redesign` (`67d8bd08a36e89f82a0437c61e86f8ac961a3aec`). `origin/HEAD` points to `origin/main`. Created `feat/csts-cyberdynamics-ii-readiness` from that baseline. The separate VS Code checkout had 30 local changes and was inspected read-only.
 
