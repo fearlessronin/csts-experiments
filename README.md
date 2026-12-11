@@ -179,7 +179,7 @@ See the [trace and export contracts](docs/cyberdynamics_ii_readiness/temporal_tr
 |---|---|---|
 | [EPVME](https://github.com/sunknighteric/EPVME-Dataset) | `git-f559178d-20260903`, frozen raw and canonical verified | Partial time, record-scoped identities, sparse reports. Controlled synthetic scenario evidence |
 | [MeAJOR](https://huggingface.co/datasets/zefang-liu/phishing-email-dataset) | `hf-34085a0-20260903`, frozen raw and canonical verified | Static labels and text. No eligible event time, persistent sender/recipient identity, or authentication evidence |
-| [Enron](https://www.cs.cmu.edu/~enron/) | CMU May 2015, complete archive frozen locally | A 2,000-record sample validates timestamps and repeating identities. Recording continuity remains unverified |
+| [Enron](https://www.cs.cmu.edu/~enron/) | CMU May 2015, complete archive frozen locally | 517,401 canonical messages, 517,397 time-eligible events, and repeated sender, recipient, directed-pair, and domain histories. Recording continuity remains unverified |
 | [Sting9](https://sting9.org/research/api-docs) | Export pending under noncommercial terms | Campaign candidate. Time, identity and authentication fields unverified |
 | [Phishing Pot](https://github.com/rf-peixoto/phishing_pot) | Pinned archive reachable, noncommercial use confirmation pending | Honeypot EML candidate. Recipient identities are anonymized, report coverage unverified |
 | [2025 merged phishing](https://zenodo.org/records/17314806) | Zenodo v2, frozen and ingested locally on the acquisition branch | 213,189 static message records. No structured event time, identities or authentication in the published CSV |
@@ -207,7 +207,8 @@ python -m experiments.profile_email_datasets
 The portfolio runner probes publishers, reuses verified frozen snapshots, stages public
 downloads, and supports versioned canonical ingestion and aggregate reports. See the
 [acquisition report](results/cdii_dataset_acquisition/final_acquisition_report.md)
-for measured availability and commands.
+for measured availability and commands. The checkpoint also documents observed Enron
+history lengths, recording coverage, authentication evidence, and overlap-aware evaluation splits.
 
 ## 17. Existing LM and ZDT experiments
 

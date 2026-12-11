@@ -1,4 +1,11 @@
-dataset,comparison_dataset,exact_normalized_text_overlap,distinct_texts_left,distinct_texts_right,near_duplicate_template_candidates,near_duplicate_status
-llm_phishing_2026,major,0,9974,17514,0,TEMPLATE_HEURISTIC
-llm_phishing_2026,phishing_merged_2025,4403,9974,205649,421,TEMPLATE_HEURISTIC
-major,phishing_merged_2025,280,17514,205649,190,TEMPLATE_HEURISTIC
+dataset,comparison_dataset,exact_normalized_text_overlap,distinct_texts_left,distinct_texts_right,near_duplicate_template_candidates,near_duplicate_status,comparison,groups,record_memberships
+llm_phishing_2026,major,0,9974,17514,0,TEMPLATE_HEURISTIC,,,
+llm_phishing_2026,phishing_merged_2025,4403,9974,205649,421,TEMPLATE_HEURISTIC,,,
+major,phishing_merged_2025,280,17514,205649,190,TEMPLATE_HEURISTIC,,,
+enron,,,,,,,within_corpus_exact,0,0
+epvme,,,,,,,within_corpus_exact,0,0
+llm_phishing_2026,,,,,,,within_corpus_exact,8,18
+major,,,,,,,within_corpus_exact,476,1588
+phishing_merged_2025,,,,,,,within_corpus_exact,3024,7921
+indexed_portfolio,,,,,,,cross_corpus_normalized,30906,78026
+indexed_portfolio,,,,,,,cross_corpus_template,1232,10176

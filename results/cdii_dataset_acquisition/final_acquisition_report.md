@@ -1,8 +1,10 @@
 # Cyber Dynamics II email portfolio acquisition
 
+Full Enron ingestion passed for **517,401 canonical messages** with zero exact-byte duplicates, parser failures, or conflicting Message-IDs. Thirty-one messages were retained with parser warnings. The 443,254,787-byte archive produced 328,902,137 bytes of canonical output. Acquisition and initial validation took 3,186.693 seconds, followed by 360.629 seconds for the detailed validation.
+
 Three publisher files totaling **841,548,187 bytes** were downloaded successfully and frozen in the local checkout. Both Zenodo releases passed full canonical validation. Enron's complete archive passed integrity checks and contains 517,401 mail files. The Enron canonical measurements in this checkpoint cover a separately versioned sample of 2,000 records.
 
-## Dataset results
+## Initial acquisition checkpoint
 
 | Dataset | Connectivity and acquisition | Canonical evidence and research use |
 |---|---|---|
@@ -41,3 +43,43 @@ python -m pytest -q
 ```
 
 The regression suite passed **84 tests**. For subsequent analysis, use EPVME for controlled inputs, Enron for descriptive longitudinal structure after full validation, MeAJOR and the 2025 merged release for overlap-aware static experiments, and the 2026 LLM release for defensive origin comparisons. Reassess authentication trajectories after obtaining authorized data with stable identity and compatible authentication context.
+
+## Final validation checkpoint
+
+The historical acquisition measurements above are preserved at Git commit
+`78e7a45ad8af802e20dd7596d43b1fa5b664d721`. The refreshed aggregate files describe
+the current validation scope. [Enron validation](enron_full_validation.json)
+distinguishes source records, parser warnings, successful canonical materialization,
+and distinct source checksums. There were 517,397 strict-eligible time observations and four implausible observations. Among eligible messages, 524 date before 1997 and six after 2005. The 522 observations dated January 1, 1980 form a concentration worth separating in sensitivity analyses. [History lengths](enron_history_length_distribution.csv)
+include all measured identities within the input scope. [Temporal scale feasibility](enron_temporal_scale_feasibility.csv)
+uses up to three identities per scope and the first ten occupied windows per identity.
+The event scale coalesces coincident messages into one state. Fixed windows align to
+UTC, with weeks starting Monday. Empty windows have unknown coverage. The full-input smoke produced 600 sampled states, 60 multi-observation histories across the tested combinations, and 540 adjacencies. Zero had verified continuity.
+
+| Scope | Measured identities | Repeated histories | Histories with distinct times | Zero-time successive gaps |
+|---|---:|---:|---:|---:|
+| Sender | 20,324 | 13,122 | 10,032 | 269,295 |
+| Recipient | 78,475 | 59,365 | 41,092 | 2,294,228 |
+| Directed pair | 363,362 | 271,309 | 154,160 | 2,289,132 |
+| Domain | 13,952 | 11,021 | 7,731 | 498,472 |
+
+Zero-time gaps are between distinct canonical messages with the same timestamp within a scope. Exact source-byte duplication accounts for none of them. The distributions count the same message in each applicable scope. Use Enron for descriptive structural and timing analysis, EPVME for controlled scenarios, MeAJOR and the merged corpus for overlap-aware static evaluation, and the LLM corpus for held-out origin comparisons.
+
+[Authentication coverage](authentication_coverage.csv) separates explicit reports,
+unclassified legacy results, and independently validated outcomes. EPVME contains
+84 unclassified legacy observations across 38 messages, including 50 time-eligible
+observations. Its frozen records lack verification-basis metadata. The other
+currently measured inputs contain no observed authentication results. No complete
+SPF–DKIM–DMARC receiver context or independently validated outcome was established.
+
+[Overlap-aware split policy](overlap_aware_split_policy.md) documents the separate
+private manifests and evaluation rules. The original CSV pairwise overlap estimates
+remain in the refreshed aggregate alongside the private-manifest group totals. The five indexed corpora share 30,906 exact normalized text groups and 1,232 candidate template groups across corpus boundaries. The independent source-byte audit found zero exact EML duplicates in Enron.
+
+```powershell
+python -m experiments.validate_cdii_email_checkpoint --enron --canonical data/csts/email/enron/cmu-20150507--portfolio-v1 --archive-message-count 517401 --report-dir data/staged/cdii-final
+python -m experiments.prepare_cdii_overlap_groups --snapshot-root "<prior checkout>" --include-enron --report-dir data/staged/cdii-overlap
+python -m experiments.refresh_cdii_checkpoint_reports --snapshot-root "<prior checkout>" --enron-reports data/staged/cdii-final --overlap-summary data/staged/cdii-overlap/duplicate_group_summary.csv
+```
+
+The checkpoint regression suite passed **87 tests**.
