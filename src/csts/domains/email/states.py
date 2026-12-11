@@ -2,7 +2,8 @@
 from __future__ import annotations
 from datetime import datetime
 from typing import Any,Iterable,Mapping
-from csts.learning.builders import build_entity_state,build_interaction_state,build_motif_state,build_subgraph_state
+from csts.learning.builders import build_entity_state,build_interaction_state,build_subgraph_state
+from .motifs import EMAIL_MOTIFS, build_email_motif_state
 from .auth_states import build_authentication_state
 from .behavior import (build_domain_state, build_mailbox_state, build_recipient_state,
                        build_sender_recipient_state, build_sender_state)
@@ -18,8 +19,3 @@ def build_email_interaction_state(src_id: str,dst_id: str,relation_type: str,sta
         return build_sender_recipient_state(src_id, dst_id, start, end, relations, observations, **context)
     return _with(build_interaction_state(src_id,dst_id,relation_type,start,end,relations,observations,policy="email_interaction_v1"),**context)
 def build_email_subgraph_state(focal_id: str,start: datetime,end: datetime,entities: Iterable[Mapping[str,Any]],relations: Iterable[Mapping[str,Any]],hop_depth: int=2,**context: Any): return _with(build_subgraph_state(focal_id,start,end,entities,relations,hop_depth=hop_depth,policy="email_subgraph_v1"),**context)
-
-EMAIL_MOTIFS={"sender_fan_out","repeated_sender_recipient","domain_many_mailboxes","repeated_url_domain","authentication_instability","repeated_message_domain"}
-def build_email_motif_state(motif_type: str,focal_id: str,start: datetime,end: datetime,relations: Iterable[Mapping[str,Any]],observations: Iterable[Mapping[str,Any]]=(),**context: Any):
-    if motif_type not in EMAIL_MOTIFS: raise ValueError(f"unsupported email motif template: {motif_type}")
-    return _with(build_motif_state(motif_type,focal_id,start,end,relations,observations,policy="email_motif_v1"),**context)

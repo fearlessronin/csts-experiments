@@ -39,8 +39,8 @@ def _novelty(current, previous):
 
 
 def _state(window, focal, role, messages, summaries, *, history=None, historical_messages=(), pair=None,
-           identity_context=None):
-    rows = window.evidence(messages)
+           identity_context=None, extra_rows=()):
+    rows = window.evidence(messages) + list(extra_rows)
     if history is not None:
         rows.extend(history.evidence(historical_messages))
     evidence = {}
