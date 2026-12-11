@@ -1,0 +1,21 @@
+scale,measurement_scope,scope,scope_sample_size,valid_states,multi_observation_histories,temporal_adjacencies,elapsed_seconds,history_length,verified_continuous_adjacencies,continuity_status,coverage
+event,REPRESENTATIVE_SAMPLE,sender,3,30,3,27,"{""max"": 215104.0, ""median"": 28461.0, ""min"": 10.0}","{""max"": 10, ""median"": 10, ""min"": 10}",0,"{""gap"": 27}",OCCUPIED_WINDOWS_ONLY_CONTINUITY_UNKNOWN
+hour,REPRESENTATIVE_SAMPLE,sender,3,30,3,27,"{""max"": 1213200.0, ""median"": 79200.0, ""min"": 3600.0}","{""max"": 10, ""median"": 10, ""min"": 10}",0,"{""coverage_unknown"": 1, ""gap"": 26}",OCCUPIED_WINDOWS_ONLY_CONTINUITY_UNKNOWN
+six_hours,REPRESENTATIVE_SAMPLE,sender,3,30,3,27,"{""max"": 1231200.0, ""median"": 64800.0, ""min"": 21600.0}","{""max"": 10, ""median"": 10, ""min"": 10}",0,"{""coverage_unknown"": 6, ""gap"": 21}",OCCUPIED_WINDOWS_ONLY_CONTINUITY_UNKNOWN
+day,REPRESENTATIVE_SAMPLE,sender,3,30,3,27,"{""max"": 1209600.0, ""median"": 86400.0, ""min"": 86400.0}","{""max"": 10, ""median"": 10, ""min"": 10}",0,"{""coverage_unknown"": 16, ""gap"": 11}",OCCUPIED_WINDOWS_ONLY_CONTINUITY_UNKNOWN
+week,REPRESENTATIVE_SAMPLE,sender,3,30,3,27,"{""max"": 1209600.0, ""median"": 604800.0, ""min"": 604800.0}","{""max"": 10, ""median"": 10, ""min"": 10}",0,"{""coverage_unknown"": 25, ""gap"": 2}",OCCUPIED_WINDOWS_ONLY_CONTINUITY_UNKNOWN
+event,UNSUPPORTED,recipient,,,,,,,,,
+hour,UNSUPPORTED,recipient,,,,,,,,,
+six_hours,UNSUPPORTED,recipient,,,,,,,,,
+day,UNSUPPORTED,recipient,,,,,,,,,
+week,UNSUPPORTED,recipient,,,,,,,,,
+event,UNSUPPORTED,pair,,,,,,,,,
+hour,UNSUPPORTED,pair,,,,,,,,,
+six_hours,UNSUPPORTED,pair,,,,,,,,,
+day,UNSUPPORTED,pair,,,,,,,,,
+week,UNSUPPORTED,pair,,,,,,,,,
+event,REPRESENTATIVE_SAMPLE,domain,3,30,3,27,"{""max"": 28503076.0, ""median"": 61388.0, ""min"": 10.0}","{""max"": 10, ""median"": 10, ""min"": 10}",0,"{""gap"": 27}",OCCUPIED_WINDOWS_ONLY_CONTINUITY_UNKNOWN
+hour,REPRESENTATIVE_SAMPLE,domain,3,30,3,27,"{""max"": 28501200.0, ""median"": 162000.0, ""min"": 3600.0}","{""max"": 10, ""median"": 10, ""min"": 10}",0,"{""coverage_unknown"": 1, ""gap"": 26}",OCCUPIED_WINDOWS_ONLY_CONTINUITY_UNKNOWN
+six_hours,REPRESENTATIVE_SAMPLE,domain,3,30,3,27,"{""max"": 28512000.0, ""median"": 151200.0, ""min"": 21600.0}","{""max"": 10, ""median"": 10, ""min"": 10}",0,"{""coverage_unknown"": 3, ""gap"": 24}",OCCUPIED_WINDOWS_ONLY_CONTINUITY_UNKNOWN
+day,REPRESENTATIVE_SAMPLE,domain,3,30,3,27,"{""max"": 28512000.0, ""median"": 259200.0, ""min"": 86400.0}","{""max"": 10, ""median"": 10, ""min"": 10}",0,"{""coverage_unknown"": 10, ""gap"": 17}",OCCUPIED_WINDOWS_ONLY_CONTINUITY_UNKNOWN
+week,REPRESENTATIVE_SAMPLE,domain,3,30,3,27,"{""max"": 28425600.0, ""median"": 604800.0, ""min"": 604800.0}","{""max"": 10, ""median"": 10, ""min"": 10}",0,"{""coverage_unknown"": 19, ""gap"": 8}",OCCUPIED_WINDOWS_ONLY_CONTINUITY_UNKNOWN

@@ -1,0 +1,327 @@
+{
+  "acquisition_validation_seconds": 3186.693,
+  "auth_header_messages": 0,
+  "authentication": {
+    "complete_spf_dkim_dmarc_contexts": 0,
+    "conflicting_contexts": 0,
+    "independently_validated_messages": 0,
+    "legacy_observed_results_unclassified": {},
+    "messages_with_alignment": 0,
+    "messages_with_evidence": 0,
+    "messages_with_receiver": 0,
+    "repeated_strict_reported_histories": {
+      "pair": 0,
+      "recipient": 0,
+      "sender": 0
+    },
+    "reported_observations": {},
+    "strict_legacy_results_unclassified": 0,
+    "strict_reported_observations": 0
+  },
+  "authentication_observations": {},
+  "batches": 259,
+  "calendar_audit": {
+    "after_2005": 6,
+    "before_1997": 524,
+    "on_1980_01_01": 522
+  },
+  "canonical_counts": {
+    "annotations": 0,
+    "artifacts": 517401,
+    "attribute_history": 0,
+    "edges": 8566454,
+    "entities": 5822353,
+    "observations": 2587005,
+    "provenance": 517401
+  },
+  "canonical_directory_bytes": 328902137,
+  "canonical_message_checksum_distinctness": 517401,
+  "canonical_messages": 517401,
+  "canonical_payload_bytes": 328901853,
+  "conflicting_message_ids": 0,
+  "distinct_body_or_message_hashes": 517401,
+  "distinct_model_categories": 0,
+  "distinct_source_categories": 0,
+  "event_scale_policy": "Coalesce simultaneous events into one state with all message evidence.",
+  "event_span": [
+    "1980-01-01T00:00:00+00:00",
+    "2024-05-26T10:49:57+00:00"
+  ],
+  "evidence_classes": {
+    "OBSERVED": 517401
+  },
+  "exact_duplicates": 0,
+  "independently_annotated_security_episodes": null,
+  "infrastructure_edges": 0,
+  "label_counts": {},
+  "longitudinal": {
+    "pair": {
+      "authentication_reports_per_repeated_sequence": {
+        "max": 0,
+        "median": 0,
+        "min": 0
+      },
+      "candidate_repeated_sequences": 271309,
+      "compatible_joint_messages_per_repeated_sequence": null,
+      "continuous_recording_verified": false,
+      "eligible_messages_per_repeated_sequence": {
+        "max": 9141,
+        "median": 4,
+        "min": 2
+      },
+      "identities_with_eligible_messages": 363362,
+      "independent_trajectories_verified": false,
+      "messages_per_identity": {
+        "max": 9141,
+        "median": 3.0,
+        "min": 1
+      },
+      "occupied_utc_days_per_repeated_sequence": {
+        "max": 295,
+        "median": 2,
+        "min": 1
+      },
+      "sequences_with_multiple_occupied_days": 140693,
+      "span_seconds_per_repeated_sequence": {
+        "max": 707090548.0,
+        "median": 64500.0,
+        "min": 0.0
+      },
+      "successive_gap_seconds": {
+        "max": 701115793.0,
+        "median": 0.0,
+        "min": 0.0
+      }
+    },
+    "recipient": {
+      "authentication_reports_per_repeated_sequence": {
+        "max": 0,
+        "median": 0,
+        "min": 0
+      },
+      "candidate_repeated_sequences": 59365,
+      "compatible_joint_messages_per_repeated_sequence": null,
+      "continuous_recording_verified": false,
+      "eligible_messages_per_repeated_sequence": {
+        "max": 18984,
+        "median": 5,
+        "min": 2
+      },
+      "identities_with_eligible_messages": 78475,
+      "independent_trajectories_verified": false,
+      "messages_per_identity": {
+        "max": 18984,
+        "median": 3,
+        "min": 1
+      },
+      "occupied_utc_days_per_repeated_sequence": {
+        "max": 729,
+        "median": 2,
+        "min": 1
+      },
+      "sequences_with_multiple_occupied_days": 38264,
+      "span_seconds_per_repeated_sequence": {
+        "max": 1094362299.0,
+        "median": 1865520.0,
+        "min": 0.0
+      },
+      "successive_gap_seconds": {
+        "max": 698110453.0,
+        "median": 0.0,
+        "min": 0.0
+      }
+    },
+    "sender": {
+      "authentication_reports_per_repeated_sequence": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "candidate_repeated_sequences": 13122,
+      "compatible_joint_messages_per_repeated_sequence": null,
+      "continuous_recording_verified": false,
+      "eligible_messages_per_repeated_sequence": {
+        "max": 16735,
+        "median": 5.0,
+        "min": 2
+      },
+      "identities_with_eligible_messages": 20324,
+      "independent_trajectories_verified": false,
+      "messages_per_identity": {
+        "max": 16735,
+        "median": 3.0,
+        "min": 1
+      },
+      "occupied_utc_days_per_repeated_sequence": {
+        "max": 582,
+        "median": 2.0,
+        "min": 1
+      },
+      "sequences_with_multiple_occupied_days": 9318,
+      "span_seconds_per_repeated_sequence": {
+        "max": 717180145.0,
+        "median": 2927920.5,
+        "min": 0.0
+      },
+      "successive_gap_seconds": {
+        "max": 661910400.0,
+        "median": 0.0,
+        "min": 0.0
+      }
+    }
+  },
+  "parse_failures": 0,
+  "parse_warning_messages": 31,
+  "parsed_messages": 517401,
+  "referential_integrity": "PASS",
+  "reply_edges": 0,
+  "reply_to_header_messages": 0,
+  "scope": "FULL",
+  "scope_distributions": [
+    {
+      "at_least_10": 4167,
+      "at_least_100": 642,
+      "at_least_25": 2057,
+      "at_least_50": 1170,
+      "at_least_500": 136,
+      "distinct_time_histories": 10032,
+      "identities": 20324,
+      "interarrival_seconds": {
+        "max": 661910400,
+        "median": 0,
+        "min": 0
+      },
+      "length": {
+        "max": 16735,
+        "median": 3.0,
+        "min": 1
+      },
+      "occupied_days": {
+        "max": 582,
+        "median": 2.0,
+        "min": 1
+      },
+      "repeated_histories": 13122,
+      "scope": "sender",
+      "span_seconds": {
+        "max": 717180145,
+        "median": 2927920.5,
+        "min": 0
+      },
+      "zero_time_adjacencies": 269295
+    },
+    {
+      "at_least_10": 20032,
+      "at_least_100": 4776,
+      "at_least_25": 11617,
+      "at_least_50": 7468,
+      "at_least_500": 1509,
+      "distinct_time_histories": 41092,
+      "identities": 78475,
+      "interarrival_seconds": {
+        "max": 698110453,
+        "median": 0,
+        "min": 0
+      },
+      "length": {
+        "max": 18984,
+        "median": 3,
+        "min": 1
+      },
+      "occupied_days": {
+        "max": 729,
+        "median": 2,
+        "min": 1
+      },
+      "repeated_histories": 59365,
+      "scope": "recipient",
+      "span_seconds": {
+        "max": 1094362299,
+        "median": 1865520,
+        "min": 0
+      },
+      "zero_time_adjacencies": 2294228
+    },
+    {
+      "at_least_10": 63725,
+      "at_least_100": 4772,
+      "at_least_25": 23564,
+      "at_least_50": 10446,
+      "at_least_500": 470,
+      "distinct_time_histories": 154160,
+      "identities": 363362,
+      "interarrival_seconds": {
+        "max": 701115793,
+        "median": 0,
+        "min": 0
+      },
+      "length": {
+        "max": 9141,
+        "median": 3.0,
+        "min": 1
+      },
+      "occupied_days": {
+        "max": 295,
+        "median": 2,
+        "min": 1
+      },
+      "repeated_histories": 271309,
+      "scope": "pair",
+      "span_seconds": {
+        "max": 707090548,
+        "median": 64500,
+        "min": 0
+      },
+      "zero_time_adjacencies": 2289132
+    },
+    {
+      "at_least_10": 3562,
+      "at_least_100": 669,
+      "at_least_25": 1881,
+      "at_least_50": 1144,
+      "at_least_500": 139,
+      "distinct_time_histories": 7731,
+      "identities": 13952,
+      "interarrival_seconds": {
+        "max": 704307351,
+        "median": 0,
+        "min": 0
+      },
+      "length": {
+        "max": 492429,
+        "median": 3.0,
+        "min": 1
+      },
+      "occupied_days": {
+        "max": 1329,
+        "median": 2,
+        "min": 1
+      },
+      "repeated_histories": 11021,
+      "scope": "domain",
+      "span_seconds": {
+        "max": 1293742426,
+        "median": 2782800,
+        "min": 0
+      },
+      "zero_time_adjacencies": 498472
+    }
+  ],
+  "source_records": 517401,
+  "strict_authentication_reports": 0,
+  "strict_compatible_spf_dkim_messages": null,
+  "strict_eligible_messages": 517397,
+  "thread_header_messages": 0,
+  "timestamp_quality_observations": {
+    "IMPLAUSIBLE": 4,
+    "PLAUSIBLE": 517397
+  },
+  "unique_recipients": 78475,
+  "unique_senders": 20324,
+  "validation_seconds": 360.629,
+  "verified_archive_message_files": 517401,
+  "verified_continuous_recording": false,
+  "verified_post_episode_coverage": null,
+  "verified_pre_episode_coverage": null,
+  "zero_time_interpretation": "Distinct canonical messages within one identity and timestamp. Exact source-byte duplicates are accounted for before mapping."
+}

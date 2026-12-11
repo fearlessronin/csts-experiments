@@ -1,0 +1,11 @@
+dataset,smoke_records,state_smoke_status,state_objects,traces,adjacency,continuous_adjacency,multi_observation_traces,input_scope,measurement_scope,verified_continuous_adjacencies,valid_states,multi_observation_histories,temporal_adjacencies,neighborhood_states
+epvme,,PASS,6,6,0,0,0,,,,,,,
+major,,NO_ELIGIBLE_MESSAGE_IN_SAMPLE,,,,,,,,,,,,
+enron,,PASS,,,,,,FULL,REPRESENTATIVE_SAMPLE,0,600,60,540,
+phishing_merged_2025,,NO_ELIGIBLE_MESSAGE_IN_SAMPLE,,,,,,,,,,,,
+llm_phishing_2026,,NO_ELIGIBLE_MESSAGE_IN_SAMPLE,,,,,,,,,,,,
+phishing_pot,,PASS,,,,,,FULL,REPRESENTATIVE_SAMPLE,0,300,30,270,9
+sting9,,,,,,,,,,,,,,
+cambridge_phishing,,,,,,,,,,,,,,
+cambridge_spam,,,,,,,,,,,,,,
+cambridge_abusix,,,,,,,,,,,,,,

@@ -44,7 +44,8 @@ def _map_parsed(bundle: EmailCSTSBundle, parsed: ParsedEmail, raw: bytes, *, dat
     bundle.observations.append(Observation(canonical_id("observation",message=msg_id,type="TIMESTAMP_QUALITY"),"TIMESTAMP_QUALITY",msg_id,parsed.date,value={"quality":timestamp.quality.value,"reason_codes":timestamp.reason_codes,"source_value":parsed.date_raw},evidence=parsed.date_raw,provenance_id=prov_id,confidence=1.0).to_record())
     for role,addresses in (("SENT_BY",parsed.senders),("SENT_TO",parsed.to+parsed.cc+parsed.bcc)):
         for index,address in enumerate(addresses):
-            mailbox_id,stored=mailbox_identity(address,privacy,dataset=dataset,source_key=f"{source_record_id}:{role}:{index}")
+            role_privacy = MailboxPrivacyPolicy.HASH if dataset == "phishing_pot" and role == "SENT_BY" else privacy
+            mailbox_id,stored=mailbox_identity(address,role_privacy,dataset=dataset,source_key=f"{source_record_id}:{role}:{index}")
             if mailbox_id:
                 bundle.entities.append(_entity(mailbox_id,"Mailbox",{"address":stored},prov_id,observability="OBSERVED" if stored not in {"HASHED"} else "REDACTED")); bundle.edges.append(_edge(msg_id,mailbox_id,role,prov_id,parsed.date))
                 if "@" in address:

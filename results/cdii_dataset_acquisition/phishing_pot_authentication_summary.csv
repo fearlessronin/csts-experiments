@@ -1,0 +1,5 @@
+mechanism,observations,messages,outcome_counts
+SPF_RESULT,32783,12837,"{""fail"": 9410, ""neutral"": 65, ""none"": 7663, ""pass"": 13898, ""permerror"": 88, ""softfail"": 1214, ""temperror"": 445}"
+DKIM_RESULT,20330,12789,"{""fail"": 2434, ""none"": 7898, ""pass"": 9992, ""permerror"": 6}"
+DMARC_RESULT,18249,12297,"{""fail"": 967, ""none"": 11737, ""pass"": 4479, ""permerror"": 1008, ""temperror"": 58}"
+ARC_RESULT,8931,4405,"{""fail"": 1199, ""none"": 4314, ""pass"": 3418}"
